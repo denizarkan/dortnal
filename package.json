@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
-    "build": "next build",
+    "build": "npm run build:cloudflare",
+    "build:next": "next build",
     "build:cloudflare": "opennextjs-cloudflare build",
     "preview:cloudflare": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "deploy": "opennextjs-cloudflare deploy",
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint . && npm run check:colors",
     "typecheck": "tsc --noEmit",

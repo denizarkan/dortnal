@@ -20,8 +20,11 @@
   ],
   "images": { "binding": "IMAGES" },
   "hyperdrive": [
-    { "binding": "HYPERDRIVE", "id": "484f306ecea440dd8b481ddcf3af4341" }
+    {
+      "binding": "HYPERDRIVE",
+      "id": "484f306ecea440dd8b481ddcf3af4341",
+      "localConnectionString": "postgres://postgres:postgres@127.0.0.1:5432/dortnal"
+    }
   ],
-  "build": { "command": "npm run build:cloudflare" },
   "observability": { "enabled": true }
 }

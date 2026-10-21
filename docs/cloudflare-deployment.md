@@ -7,14 +7,23 @@ The Worker name is `dortnal` in `wrangler.jsonc`.
 
 Use these settings in Cloudflare's build configuration:
 
-- Build command: leave empty. If the dashboard requires one, use `npm run typecheck`.
+- Build command: `npm run build`.
 - Deploy command: `npm run deploy`.
 - Root directory: the repository root.
 
-Wrangler's custom build runs `npm run build:cloudflare`. OpenNext invokes the
-normal Next.js build, prepares the middleware trace, and produces the Worker.
-There is no need to run an automatic migration during deployment. The previous
-`npm run build` / `npx wrangler deploy` settings also work, but build Next.js twice.
+`npm run build` runs the complete OpenNext build and creates both
+`.open-next/worker.js` and `.open-next/.build/open-next.config.edge.mjs`.
+OpenNext's explicit `buildCommand` invokes Next.js directly, supplies the public
+build variables, and prepares the middleware trace; it never invokes
+`npm run build` recursively. `npm run build:next` is available for Node.js-only
+builds and does not produce a deployable Cloudflare Worker.
+
+Deployment is a separate step that consumes those artifacts. The dashboard's
+existing `npx wrangler deploy` command also works after this full build: Wrangler
+detects OpenNext and delegates to its deploy command. Do not rely on a Wrangler
+custom build hook: in Wrangler 4.151.3 that delegation happens before the hook,
+which caused the missing compiled-config failure. No database migration runs
+automatically during deployment.
 
 Commit `package.json`, `package-lock.json`, `wrangler.jsonc`, `open-next.config.ts`,
 the preparation script, and `public/_headers`. Generated `.next`, `.open-next`,
@@ -24,10 +33,11 @@ and `.wrangler` directories remain ignored.
 
 ```sh
 npm ci
+npm run build
 npm run deploy -- --dry-run
 ```
 
-The dry run builds and bundles locally without uploading a Worker. To preview
+The dry run bundles the completed build without uploading a Worker. To preview
 in the Workers runtime, run `npm run preview:cloudflare`. To publish deliberately,
 run `npm run deploy` after authenticating with Cloudflare.
 
@@ -84,6 +94,15 @@ restricted origin login, verifies Supabase's CA and hostname, and has SQL respon
 caching disabled so permission changes and admin edits are read immediately.
 The Worker does not need a duplicate `DATABASE_URL` secret. Regular Node.js
 hosting continues to use `DATABASE_URL`.
+
+OpenNext's deploy command also initializes Wrangler's local binding proxies to
+read configuration. Hyperdrive requires a `localConnectionString` even though
+that deploy step performs no database queries. The checked-in localhost URL
+satisfies this requirement without exposing a production credential; deployed
+Workers still use the origin configured in Hyperdrive. For a local Workers
+preview, run a development PostgreSQL database at that URL or override it with
+`CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`. A remote preview
+(`npx wrangler dev --remote`) uses the real Hyperdrive binding instead.
 
 The driver must remain in `serverExternalPackages` with its `postgres/cf` files
 included in the server trace. Worker clients are request-scoped and closed by

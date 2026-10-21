@@ -1,0 +1,247 @@
+{
+  "id": "da3a7c21-39c0-467d-8884-f9eaf35d9ce9",
+  "prevId": "f4798186-a0d8-4a3e-a20b-b524d7ab7f2f",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "dortnal.admin_access": {
+      "name": "admin_access",
+      "schema": "dortnal",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "active": {
+          "name": "active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "dortnal.events": {
+      "name": "events",
+      "schema": "dortnal",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "event_type": {
+          "name": "event_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'special'"
+        },
+        "title_tr": {
+          "name": "title_tr",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title_en": {
+          "name": "title_en",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description_tr": {
+          "name": "description_tr",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description_en": {
+          "name": "description_en",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description_rich_tr": {
+          "name": "description_rich_tr",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "description_rich_en": {
+          "name": "description_rich_en",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "poster_url": {
+          "name": "poster_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "poster_alt_tr": {
+          "name": "poster_alt_tr",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "poster_alt_en": {
+          "name": "poster_alt_en",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date": {
+          "name": "date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "start_time": {
+          "name": "start_time",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "end_time": {
+          "name": "end_time",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "end_next_day": {
+          "name": "end_next_day",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "weekly": {
+          "name": "weekly",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "recurrence_enabled": {
+          "name": "recurrence_enabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "price_kurus": {
+          "name": "price_kurus",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "events_schedule_idx": {
+          "name": "events_schedule_idx",
+          "columns": [
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "weekly",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "recurrence_enabled",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "event_price": {
+          "name": "event_price",
+          "value": "\"dortnal\".\"events\".\"price_kurus\" is null or \"dortnal\".\"events\".\"price_kurus\" between 0 and 100000000"
+        },
+        "event_titles": {
+          "name": "event_titles",
+          "value": "length(trim(\"dortnal\".\"events\".\"title_tr\")) between 1 and 160 and length(trim(\"dortnal\".\"events\".\"title_en\")) between 1 and 160"
+        },
+        "event_times": {
+          "name": "event_times",
+          "value": "\"dortnal\".\"events\".\"start_time\" ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' and \"dortnal\".\"events\".\"end_time\" ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'"
+        },
+        "event_duration": {
+          "name": "event_duration",
+          "value": "(\"dortnal\".\"events\".\"end_next_day\" and \"dortnal\".\"events\".\"end_time\" <= \"dortnal\".\"events\".\"start_time\") or (not \"dortnal\".\"events\".\"end_next_day\" and \"dortnal\".\"events\".\"end_time\" > \"dortnal\".\"events\".\"start_time\")"
+        },
+        "event_version": {
+          "name": "event_version",
+          "value": "\"dortnal\".\"events\".\"version\" > 0"
+        },
+        "event_type": {
+          "name": "event_type",
+          "value": "\"dortnal\".\"events\".\"event_type\" in ('longNights', 'filmTherapy', 'karaoke', 'longTable', 'special')"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {
+    "dortnal": "dortnal"
+  },
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

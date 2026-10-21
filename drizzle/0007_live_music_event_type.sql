@@ -1,0 +1,2 @@
+ALTER TABLE "dortnal"."events" DROP CONSTRAINT "event_type";--> statement-breakpoint
+ALTER TABLE "dortnal"."events" ADD CONSTRAINT "event_type" CHECK ("dortnal"."events"."event_type" in ('longNights', 'filmTherapy', 'karaoke', 'longTable', 'liveMusic', 'special'));

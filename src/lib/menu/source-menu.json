@@ -1,0 +1,3834 @@
+[
+  {
+    "nameTr": "Soğuk Mezeler",
+    "nameEn": "Cold Meze",
+    "group": "food",
+    "descriptionTr": "Ege’nin zeytinyağı, yerel üreticiden gelen taze malzemeler ve odun ateşinin lezzetiyle hazırlanan mezelerimiz, ana yemek öncesi damağınızı şenlendiriyor. Paylaştıkça lezzeti artan, tamamen bize özel tarifler — hikaye daha yeni başlıyor.",
+    "descriptionEn": "Our meze bring together Aegean olive oil, fresh local ingredients and wood-fire flavour. Original recipes that taste even better shared — the story is just beginning.",
+    "noteTr": "Dörtnal mutfağında mezeler vitrinde beklemez; lezzetini ve ferahlığını koruması için tüm mezelerimiz sipariş anında taptaze hazırlanmaktadır.",
+    "noteEn": "Our meze never wait in a display case; each is freshly prepared to order to preserve its flavour and freshness.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Dilim Peynir (Ezine Beyaz / Ezine Keçi)",
+        "nameEn": "Sliced Cheese (Ezine White / Ezine Goat)",
+        "descriptionTr": "Çanakkale Ayvacık’tan, coğrafi işaretli hakiki Ezine; tam yağlı, aromatik ve asil.",
+        "descriptionEn": "Authentic, geographically protected Ezine cheese from Ayvacık, Çanakkale; full-fat, aromatic and refined.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 150
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003e8"
+      },
+      {
+        "nameTr": "Müzeyyen",
+        "nameEn": "Müzeyyen",
+        "descriptionTr": "Odun ateşinde közlediğimiz patlıcan, tahinli yoğurt, kavrulmuş susam ve kurutulmuş domates ile.",
+        "descriptionEn": "Wood-roasted aubergine with tahini yoghurt, toasted sesame and sun-dried tomatoes.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 450
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003e9"
+      },
+      {
+        "nameTr": "Köz Patlıcan",
+        "nameEn": "Roasted Aubergine",
+        "descriptionTr": "Odun ateşinde közlediğimiz patlıcan, zeytinyağ, limon.",
+        "descriptionEn": "Wood-roasted aubergine, olive oil and lemon.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003ea"
+      },
+      {
+        "nameTr": "Arpacık Soğan Mezesi",
+        "nameEn": "Shallot Meze",
+        "descriptionTr": "Odun ateşinde güveçte pişmiş soğan ve sarımsak, sumak, nar ekşisi, zeytinyağ, süzme yoğurt.",
+        "descriptionEn": "Onion and garlic cooked in a clay pot over a wood fire, with sumac, pomegranate molasses, olive oil and strained yoghurt.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007d0"
+      },
+      {
+        "nameTr": "Zeytinyağlı Enginar Kalbi",
+        "nameEn": "Artichoke Hearts in Olive Oil",
+        "descriptionTr": "Limon ve sızma zeytinyağının ferahlığıyla marine edilmiş, özenle seçilmiş yumuşacık enginar kalpleri.",
+        "descriptionEn": "Carefully selected tender artichoke hearts marinated with refreshing lemon and extra virgin olive oil.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 850
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003eb"
+      },
+      {
+        "nameTr": "Humus",
+        "nameEn": "Hummus",
+        "descriptionTr": "Kendi mutfağımızın özel bir lezzeti, nohut ve tahinin ipeksi uyumu; zeytinyağı ve kimyon dokunuşuyla.",
+        "descriptionEn": "Our kitchen’s silky blend of chickpeas and tahini, finished with olive oil and cumin.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003ec"
+      },
+      {
+        "nameTr": "Korkuteli Usulü Piyaz",
+        "nameEn": "Korkuteli-Style Bean Salad",
+        "descriptionTr": "Antalya’nın geleneksel tarifiyle; kuru fasulye, haşlanmış yumurta, domates, soğan ve maydanoz ile; tahinli-sirkeli sos eşliğinde.",
+        "descriptionEn": "Antalya’s traditional white bean salad with boiled egg, tomato, onion and parsley, served with a tahini and vinegar dressing.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 450
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007d1"
+      },
+      {
+        "nameTr": "Atom",
+        "nameEn": "Atom",
+        "descriptionTr": "Süzme yoğurt yatağında, kavrulmuş acı atom biberleri.",
+        "descriptionEn": "Roasted hot atom peppers on strained yoghurt.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003ee"
+      },
+      {
+        "nameTr": "Kuru Biber",
+        "nameEn": "Dried Peppers",
+        "descriptionTr": "Sarımsaklı süzme yoğurda daldırılmış; zeytinyağı ile çıtırdatılmış tatlı kuru biberler.",
+        "descriptionEn": "Sweet dried peppers crisped in olive oil and dipped in garlic strained yoghurt.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003ef"
+      },
+      {
+        "nameTr": "Kuru Cacık",
+        "nameEn": "Thick Cacık",
+        "descriptionTr": "Süzme yoğurt, körpe salatalık ve sarımsağın ferah buluşması; sızma zeytinyağı ve nane dokunuşuyla.",
+        "descriptionEn": "Strained yoghurt, tender cucumber and garlic, finished with extra virgin olive oil and mint.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003f0"
+      },
+      {
+        "nameTr": "Çiroz",
+        "nameEn": "Dried Mackerel",
+        "descriptionTr": "Geleneksel uskumru çirozu; kırmızı soğan, dereotu ve sirkeli zeytinyağı sosu eşliğinde.",
+        "descriptionEn": "Traditional dried mackerel with red onion, dill and an olive oil and vinegar dressing.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 450
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003f1"
+      },
+      {
+        "nameTr": "Ortaya",
+        "nameEn": "Meze to Share",
+        "descriptionTr": "Şefin seçtiği, Dörtnal’ın en sevilen 5 çeşit meze tadım tabağı, bir veya iki kişilik.",
+        "descriptionEn": "A chef’s selection of five favourite Dörtnal meze, for one or two people.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003f2"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000001"
+  },
+  {
+    "nameTr": "Bahçeden",
+    "nameEn": "From the Garden",
+    "group": "food",
+    "descriptionTr": "Bazen yan karakterler unutulmaz olur. Bahçeden gelen tazelik, tezgahtan gelen zenginlik — biri ana yemeğe, biri kadehe eşlik eder, ikisi de sahneyi çalar.",
+    "descriptionEn": "Sometimes the supporting characters are unforgettable. Freshness from the garden and abundance from the counter — one accompanies your meal, the other your glass, and both steal the scene.",
+    "noteTr": "Tulum peynirimiz Bergama yaylalarından, sızma zeytinyağımız Bakırçay havzasından, yeşilliklerimiz ise Urla güneşiyle olgunlaşan mevsimin en taze mahsullerindendir.",
+    "noteEn": "Our tulum cheese comes from the Bergama highlands, our extra virgin olive oil from the Bakırçay basin, and our seasonal greens ripen under the Urla sun.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Greek Salad",
+        "nameEn": "Greek Salad",
+        "descriptionTr": "İri doğranmış domates, salatalık ve biberlerin; kapari, kırma yeşil zeytin ve sızma zeytinyağıyla buluşması. Üzerinde iki dilim coğrafi işaretli Ezine peynir ile servis edilir.",
+        "descriptionEn": "Chunky tomatoes, cucumber and peppers with capers, cracked green olives and extra virgin olive oil, topped with two slices of geographically protected Ezine cheese.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 500
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003f3"
+      },
+      {
+        "nameTr": "Roka Salata",
+        "nameEn": "Rocket Salad",
+        "descriptionTr": "Bergama tulum peyniri ve taze çileklerin tatlı-tuzlu uyumu; kavrulmuş susam, körpe roka ve balzamik sos eşliğinde.",
+        "descriptionEn": "Bergama tulum cheese and fresh strawberries with toasted sesame, tender rocket and balsamic dressing.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 450
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003f4"
+      },
+      {
+        "nameTr": "Narlı Salata",
+        "nameEn": "Pomegranate Salad",
+        "descriptionTr": "Domates, soğan, nar, roka, maydanoz, sumak, ceviz, nar ekşisi ve zeytinyağ eşliğinde. Nar mevsiminde servis edilir.",
+        "descriptionEn": "Tomato, onion, pomegranate, rocket, parsley, sumac and walnuts with pomegranate molasses and olive oil. Served during pomegranate season.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 450
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007d2"
+      },
+      {
+        "nameTr": "Enginarlı Salata",
+        "nameEn": "Artichoke Salad",
+        "descriptionTr": "Limon soslu enginar kalpleri, yeşil elma ve portakal dilimlerinin narenciye ferahlığı; mevsim yeşillikleri yatağında.",
+        "descriptionEn": "Lemon-dressed artichoke hearts, green apple and orange slices on seasonal greens.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 950
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003f6"
+      },
+      {
+        "nameTr": "Burrata Salata",
+        "nameEn": "Burrata Salad",
+        "descriptionTr": "Roka, fesleğen, mevsim yeşillikleri ve meyvelerin birlikte uyumu; ceviz kırıntıları, balzamik sos ve zeytinyağ ile.",
+        "descriptionEn": "Rocket, basil, seasonal greens and fruit with walnut pieces, balsamic dressing and olive oil.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1100
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007d3"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000002"
+  },
+  {
+    "nameTr": "Eşlikçiler",
+    "nameEn": "Accompaniments",
+    "group": "food",
+    "descriptionTr": "Bazen yan karakterler unutulmaz olur. Bahçeden gelen tazelik, tezgahtan gelen zenginlik — biri ana yemeğe, biri kadehe eşlik eder, ikisi de sahneyi çalar.",
+    "descriptionEn": "Sometimes the supporting characters are unforgettable. Freshness from the garden and abundance from the counter — one accompanies your meal, the other your glass, and both steal the scene.",
+    "noteTr": "Tulum peynirimiz Bergama yaylalarından, sızma zeytinyağımız Bakırçay havzasından, yeşilliklerimiz ise Urla güneşiyle olgunlaşan mevsimin en taze mahsullerindendir.",
+    "noteEn": "Our tulum cheese comes from the Bergama highlands, our extra virgin olive oil from the Bakırçay basin, and our seasonal greens ripen under the Urla sun.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Soğuk Et & Peynir Tabağı",
+        "nameEn": "Cold Cuts & Cheese Platter",
+        "descriptionTr": "Pastırma, dana füme, kavurma, Parmesan, eski kaşar ve seçkin peynir çeşitleri. Yanında marine kuru domates, kuruyemiş ve kıtır grissini eşliğinde.",
+        "descriptionEn": "Pastırma, smoked beef, slow-cooked beef, Parmesan, aged kaşar and selected cheeses, with marinated sun-dried tomatoes, nuts and crisp grissini.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1600
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Porsiyonu zenginleştir / ürün ekle",
+            "labelEn": "Add an extra product",
+            "price": 250
+          }
+        ],
+        "id": "10000000-0000-4000-8000-0000000003f7"
+      },
+      {
+        "nameTr": "Dana Füme & Burrata",
+        "nameEn": "Smoked Beef & Burrata",
+        "descriptionTr": "İçi akışkan bütün Burrata peyniri; etrafında incecik dilimlenmiş dana füme et, taze fesleğen yaprakları ve sızma zeytinyağı dokunuşuyla.",
+        "descriptionEn": "Whole creamy burrata surrounded by thinly sliced smoked beef, fresh basil and extra virgin olive oil.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003f8"
+      },
+      {
+        "nameTr": "Burrata Caprese",
+        "nameEn": "Burrata Caprese",
+        "descriptionTr": "İçi akışkan bütün Burrata, zeytinyağında ağır ağır pişmiş konfi çeri domatesler, taze fesleğen, kızarmış ekmek dilimleri ve balzamik glazür.",
+        "descriptionEn": "Whole creamy burrata, cherry tomatoes slowly confited in olive oil, fresh basil, toasted bread and balsamic glaze.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 950
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003f5"
+      },
+      {
+        "nameTr": "Peynir & Meyve Tabağı",
+        "nameEn": "Cheese & Fruit Platter",
+        "descriptionTr": "Bergama tulumu, coğrafi işaretli Ezine ve keçi peyniri, Parmesan, eski kaşar seçkisi ile taze çilek, yeşil elma dilimleri, kuruyemiş.",
+        "descriptionEn": "Bergama tulum, geographically protected Ezine and goat cheese, Parmesan and aged kaşar, with fresh strawberries, green apple slices and nuts.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1300
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007d4"
+      },
+      {
+        "nameTr": "Turşu",
+        "nameEn": "Pickles",
+        "descriptionTr": "Mevsimine göre geleneksel yöntemlerle yapılmış karışık turşu tabağı.",
+        "descriptionEn": "A platter of mixed seasonal pickles made using traditional methods.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007d5"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000003"
+  },
+  {
+    "nameTr": "Atıştırmalık",
+    "nameEn": "Snacks",
+    "group": "food",
+    "descriptionTr": "Fragman, filmin ruhunu yansıtır. Bu tabaklarda da aynı emek, aynı özen var — ister tek başına izleyin, ister sofranın geri kalanına eşlik etsin. Taş fırından fokurdayarak gelen ara sıcaklar ve lezzetli atıştırmalıklarla tempo yükseliyor.",
+    "descriptionEn": "A trailer captures the spirit of a film. The same care goes into these plates, enjoyed alone or alongside the rest of the table. Bubbling hot starters from the stone oven and delicious snacks pick up the pace.",
+    "noteTr": "Sandviç ekmeklerimiz taş fırınımızdan taze taze çıkmakta; tüm soğuk/sıcak mezelerimiz, eşlikçilerimiz ve güveçlerimiz sipariş anında taptaze hazırlanarak, odun ateşinin isli ve doğal aromasını sofranıza taşımaktadır.",
+    "noteEn": "Our sandwich bread comes fresh from the stone oven. All cold and hot meze, accompaniments and clay-pot dishes are freshly prepared to order, bringing the natural smoky aroma of wood fire to your table.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Parmesanlı Izgara Beybi Patates",
+        "nameEn": "Grilled Baby Potatoes with Parmesan",
+        "descriptionTr": "Izgara beybi patates, Parmesan, maydanoz ve soslar.",
+        "descriptionEn": "Grilled baby potatoes, Parmesan, parsley and sauces.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003fb"
+      },
+      {
+        "nameTr": "Sosis Tabağı",
+        "nameEn": "Sausage Plate",
+        "descriptionTr": "90 gr Frankfurter, turşu, ızgara beybi patates.",
+        "descriptionEn": "90 g Frankfurter, pickles and grilled baby potatoes.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 750
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003fc"
+      },
+      {
+        "nameTr": "Dörtnal Sandviç — Köfteli",
+        "nameEn": "Dörtnal Sandwich — Meatballs",
+        "descriptionTr": "Taş fırından çıkan sıcak pizza hamuru arasında; odun ateşinde mühürlenmiş (200 gr) kasap köfte; taze domates, ince kıyım maydanoz ve sokak lezzetinin ruhu sumaklı soğanın klasik uyumuyla.",
+        "descriptionEn": "In warm pizza bread fresh from the stone oven: 200 g butcher’s meatballs seared over wood fire, fresh tomato, finely chopped parsley and sumac onions.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 850
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007d6"
+      },
+      {
+        "nameTr": "Dörtnal Sandviç — Burratalı",
+        "nameEn": "Dörtnal Sandwich — Burrata",
+        "descriptionTr": "Taş fırından çıkan sıcak pizza hamuru arasında; içi akışkan taptaze (150 gr) Burrata peyniri; pesto sos, güneşte kurutulmuş domates ve körpe mevsim yeşilliklerinin ferahlığıyla.",
+        "descriptionEn": "In warm pizza bread fresh from the stone oven: 150 g fresh creamy burrata, pesto, sun-dried tomatoes and tender seasonal greens.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1100
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007d7"
+      },
+      {
+        "nameTr": "Dörtnal Sandviç — Sosisli",
+        "nameEn": "Dörtnal Sandwich — Frankfurter",
+        "descriptionTr": "Taş fırında hamurun arasında (90 gr) Frankfurter sosis; domates sos, karamelize soğan, beybi patates, turşu ve soslar.",
+        "descriptionEn": "90 g Frankfurter in stone-oven bread, with tomato sauce, caramelised onion, baby potatoes, pickles and sauces.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 850
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007d8"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000019"
+  },
+  {
+    "nameTr": "Ara Sıcak",
+    "nameEn": "Hot Starters",
+    "group": "food",
+    "descriptionTr": "Fragman, filmin ruhunu yansıtır. Bu tabaklarda da aynı emek, aynı özen var — ister tek başına izleyin, ister sofranın geri kalanına eşlik etsin. Taş fırından fokurdayarak gelen ara sıcaklar ve lezzetli atıştırmalıklarla tempo yükseliyor.",
+    "descriptionEn": "A trailer captures the spirit of a film. The same care goes into these plates, enjoyed alone or alongside the rest of the table. Bubbling hot starters from the stone oven and delicious snacks pick up the pace.",
+    "noteTr": "Sandviç ekmeklerimiz taş fırınımızdan taze taze çıkmakta; tüm soğuk/sıcak mezelerimiz, eşlikçilerimiz ve güveçlerimiz sipariş anında taptaze hazırlanarak, odun ateşinin isli ve doğal aromasını sofranıza taşımaktadır.",
+    "noteEn": "Our sandwich bread comes fresh from the stone oven. All cold and hot meze, accompaniments and clay-pot dishes are freshly prepared to order, bringing the natural smoky aroma of wood fire to your table.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Şarap Soslu Karides",
+        "nameEn": "Prawns in Wine Sauce",
+        "descriptionTr": "150 gr kabuklu iri karides, özel hazırladığımız şarap sosu, tereyağ, mor soğan ile lezzetlendiriyoruz. Yanında eldiven ile servis yapılır.",
+        "descriptionEn": "150 g large shell-on prawns with our special wine sauce, butter and red onion. Served with gloves.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 750
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003f9"
+      },
+      {
+        "nameTr": "Pastırmalı Humus",
+        "nameEn": "Hummus with Pastırma",
+        "descriptionTr": "İpeksi humusun, kızgın tereyağı ve çıtır (50 gr) pastırma ile sıcacık buluşması.",
+        "descriptionEn": "Silky hummus served hot with sizzling butter and 50 g crisp pastırma.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 600
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003ed"
+      },
+      {
+        "nameTr": "Kızarmış Peynir",
+        "nameEn": "Fried Cheese",
+        "descriptionTr": "Bakır sahanda, tereyağı, meyvelerle karamelize edilmiş (120 gr) hellim peynirinin üzerine bal gezdirilerek servis edilir.",
+        "descriptionEn": "120 g halloumi caramelised with butter and fruit in a copper pan, finished with a drizzle of honey.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 450
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003fa"
+      },
+      {
+        "nameTr": "Sıcak Ege Ot Tabağı",
+        "nameEn": "Warm Aegean Greens",
+        "descriptionTr": "Sızma zeytinyağı ve sarımsakla hafifçe sotelenmiş mevsimin en taze Ege otları; süzme yoğurt ve hafif baharat dengesiyle.",
+        "descriptionEn": "Fresh seasonal Aegean greens lightly sautéed with extra virgin olive oil and garlic, served with strained yoghurt and gentle seasoning.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 500
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007d9"
+      },
+      {
+        "nameTr": "Taş Fırında Peynirli Mantar",
+        "nameEn": "Stone-Oven Mushrooms with Cheese",
+        "descriptionTr": "Toprak kapta, taş fırının odun ateşiyle kendi suyunda demlenmiş taze mantarlar; üzerinde nar gibi kızarmış Mozzarella peyniriyle.",
+        "descriptionEn": "Fresh mushrooms cooked in their own juices in a clay pot in the wood-fired stone oven, topped with golden mozzarella.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 450
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007da"
+      },
+      {
+        "nameTr": "Kiremitte Kasap Sucuk",
+        "nameEn": "Butcher’s Sucuk in a Clay Pot",
+        "descriptionTr": "150 gr Bergama’dan özel kasap sucuğu; toprak güveçte kendi yağıyla fokurdayan, taş fırının isli kokusu ve çıtır pide eşliğinde.",
+        "descriptionEn": "150 g special butcher’s sucuk from Bergama, bubbling in its own fat in a clay pot, with smoky stone-oven flavour and crisp pide.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 650
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007db"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-00000000001a"
+  },
+  {
+    "nameTr": "Odun Ateşinde",
+    "nameEn": "Wood-Fired",
+    "group": "food",
+    "descriptionTr": "Dana, kuzu ya da balık — her biri odun ateşinde kendi süresini buluyor. Kimi saatlerce sabırla pişiyor, kimi kısa sürede hazır oluyor; hepsi ateşin izini taşıyor. Menünün başrolü burada.",
+    "descriptionEn": "Beef, lamb or fish — each finds its own time over the wood fire. Some cook patiently for hours, others are ready quickly; all bear the fire’s signature. Here is the star of the menu.",
+    "noteTr": "Etlerimiz, Bergama’daki yerel kasabımızdan özel besi olarak seçilmekte ve günlük işlenmektedir.\nMenüde belirtilen gramajlar, ürünlerin pişirme öncesi (çiğ) ağırlıklarıdır. Etlerimiz odun ateşinde lezzetini bulurken suyunu ve ağırlığını çeker.",
+    "noteEn": "Our specially raised meat is selected from our local butcher in Bergama and prepared daily.\nStated weights are raw weights before cooking. Meat loses moisture and weight as it cooks over wood fire.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Brisket",
+        "nameEn": "Brisket",
+        "descriptionTr": "250 gr | Şefin özel marinasyonuyla 8 saat ağır ateşte demlenip tereyağında lezzetlendirilen dana eti; ılık humus yatağında.",
+        "descriptionEn": "250 g | Beef in the chef’s special marinade, slow-cooked for eight hours and finished with butter, on warm hummus.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1200
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003fe"
+      },
+      {
+        "nameTr": "Odun Ateşinde Köfte",
+        "nameEn": "Wood-Fired Meatballs",
+        "descriptionTr": "200 gr | Bergama’dan gelen etlerle hazırladığımız kasap köfte; tahinli yoğurt, kekikli domates sos ve yağlı pide yatağında.",
+        "descriptionEn": "200 g | Butcher’s meatballs made with beef from Bergama, with tahini yoghurt and thyme tomato sauce on buttered pide.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 950
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000003ff"
+      },
+      {
+        "nameTr": "Antrikot",
+        "nameEn": "Rib-Eye Steak",
+        "descriptionTr": "300 gr | Bergama’dan özel besi, kendi sosunda dinlendirilmiş dana antrikot; taze baharatlı ızgara bebek patates eşliğinde.",
+        "descriptionEn": "300 g | Specially raised Bergama beef rib-eye rested in its own sauce, with grilled baby potatoes and fresh herbs.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 2800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000401"
+      },
+      {
+        "nameTr": "Yayla Usulü Kavurma",
+        "nameEn": "Highland-Style Kavurma",
+        "descriptionTr": "250 gr | Rize’den özel olarak getirtilen hakiki dana kavurma; bakır tavada domates, biber ve soğan ile harmanlanmış geleneksel lezzet.",
+        "descriptionEn": "250 g | Authentic slow-cooked beef from Rize, served in a copper pan with tomato, peppers and onion.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000402"
+      },
+      {
+        "nameTr": "Lokum Bonfile",
+        "nameEn": "Tenderloin Medallions",
+        "descriptionTr": "180 gr | Odun ateşinde mühürlenmiş, lokum kıvamında dana bonfile dilimleri; kremalı ve mantarlı risotto yatağında.",
+        "descriptionEn": "180 g | Tender beef fillet slices seared over wood fire, on creamy mushroom risotto.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1600
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000403"
+      },
+      {
+        "nameTr": "Dana Şaşlık",
+        "nameEn": "Beef Shashlik",
+        "descriptionTr": "180 gr | Özel krema ve soğan marinasyonunda dinlendirilmiş yumuşacık dana şiş; köz domates, biber ve yağlı pide eşliğinde.",
+        "descriptionEn": "180 g | Tender beef skewers rested in a special cream and onion marinade, with roasted tomato, peppers and buttered pide.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1600
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000404"
+      },
+      {
+        "nameTr": "Kuzu İncik",
+        "nameEn": "Lamb Shank",
+        "descriptionTr": "400 gr (çiğ, kemikli) | Ağır ateşte pişirilmiş yumuşacık kuzu incik; köz patlıcanlı beğendi yatağında.",
+        "descriptionEn": "400 g (raw, bone-in) | Tender slow-cooked lamb shank on creamy roasted aubergine beğendi.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1900
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007dc"
+      },
+      {
+        "nameTr": "Odun Ateşinde Somon",
+        "nameEn": "Wood-Fired Salmon",
+        "descriptionTr": "180 gr | Odun ateşinde Norveç somon; mevsim yeşillikleri ve limon ile tatlandırılmış özel salata eşliğinde.",
+        "descriptionEn": "180 g | Wood-fired Norwegian salmon with a special lemon-dressed seasonal green salad.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000406"
+      },
+      {
+        "nameTr": "Odun Ateşinde Levrek",
+        "nameEn": "Wood-Fired Sea Bass",
+        "descriptionTr": "400–600 gr (fileto öncesi bütün ağırlık) | Odun ateşinde levrek fileto; limon sos, fırın patates, kış aylarında kereviz ızgara.",
+        "descriptionEn": "400–600 g (whole weight before filleting) | Wood-fired sea bass fillet with lemon sauce and baked potatoes; grilled celeriac in winter.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 1200
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007dd"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000004"
+  },
+  {
+    "nameTr": "Taş Fırında Pizza",
+    "nameEn": "Stone-Oven Pizza",
+    "group": "food",
+    "descriptionTr": "Kült filmlerden ilham alan isimleriyle pizzalarımız, taş fırında pişiyor. Beş gün soğuk fermantasyonla dinlenen hamurumuz, gurme malzemelerle buluşup hafif ve çıtır bir hal alıyor — her biri kendi gişesinde rekor kırıyor.",
+    "descriptionEn": "Named after cult films, our pizzas bake in a stone oven. Dough cold-fermented for five days meets gourmet ingredients for a light, crisp result — each a box-office hit.",
+    "noteTr": "Pizzalarımızda suda Mozzarella, Buffa marka Burrata, Rize kavurması, Bergama kasap sucuğu gibi yöresel ve en seçkin ürünleri bir araya getiriyoruz.\nÜrünlerimiz glüten ve laktoz içermektedir; belirli pizzalarımızda kuruyemiş ve çilek mevcuttur. Olası alerjen hassasiyetleriniz için lütfen servis ekibimize bilgi veriniz.",
+    "noteEn": "Our pizzas bring together fine local ingredients, including mozzarella in brine, Buffa burrata, Rize kavurma and Bergama butcher’s sucuk.\nOur products contain gluten and lactose; certain pizzas contain nuts and strawberries. Please tell our service team about any allergies or sensitivities.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Il Maestro e Margherita",
+        "nameEn": "Il Maestro e Margherita",
+        "descriptionTr": "Özel domates sosu, taze İtalyan Mozzarella ve fesleğenin sade uyumu. Arzuya göre pesto sos. Ustalara saygı duruşu.",
+        "descriptionEn": "Our special tomato sauce, fresh Italian mozzarella and basil, with pesto on request. A tribute to the masters.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 650
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000407"
+      },
+      {
+        "nameTr": "Bir Yaz Gecesi Rüyası",
+        "nameEn": "A Midsummer Night’s Dream",
+        "descriptionTr": "Beyaz sos tabanında Ege peynirleri — Ezine, Tulum, Lor — ceviz ve taze roka ile; uyanmak istemeyeceğiniz bir rüya.",
+        "descriptionEn": "Aegean Ezine, tulum and lor cheeses on a white sauce base, with walnuts and fresh rocket. A dream you will not want to wake from.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000040f"
+      },
+      {
+        "nameTr": "La Dolce Vita",
+        "nameEn": "La Dolce Vita",
+        "descriptionTr": "İncecik dana füme et, taze roka, Parmesan; domates sos ve Mozzarella tabanında: Roma’da bir gece kadar unutulmaz!",
+        "descriptionEn": "Thinly sliced smoked beef, fresh rocket and Parmesan on a tomato and mozzarella base. As unforgettable as a night in Rome.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 850
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000408"
+      },
+      {
+        "nameTr": "Sonsuzluk ve Bir Gün",
+        "nameEn": "Eternity and a Day",
+        "descriptionTr": "Trüflü beyaz sos, dana füme et, mantar ve karamelize soğan; Mozzarella ile fırınlanmış. Tadı damağınızda sonsuza dek kalacak.",
+        "descriptionEn": "Truffled white sauce, smoked beef, mushrooms and caramelised onion, baked with mozzarella. A taste that lingers for an eternity.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 850
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000409"
+      },
+      {
+        "nameTr": "Rüzgar Bizi Sürükleyecek",
+        "nameEn": "The Wind Will Carry Us",
+        "descriptionTr": "Domates sos üzerinde bütün Burrata peyniri; taze çilek, roka, ceviz ve İtalyan Balsamico sos eşleşmesi, bırakın lezzet sizi sürüklesin.",
+        "descriptionEn": "Whole burrata on tomato sauce, with fresh strawberries, rocket, walnuts and Italian balsamic dressing. Let the flavour carry you away.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 950
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000040a"
+      },
+      {
+        "nameTr": "Alev Almış Bir Genç Kızın Portresi",
+        "nameEn": "Portrait of a Lady on Fire",
+        "descriptionTr": "Domates soslu tabanda bütün Burrata; çeri domatesler, taze roka, ceviz ve pesto sos. Ateşin resmettiği en güzel portre.",
+        "descriptionEn": "Whole burrata on a tomato sauce base with cherry tomatoes, fresh rocket, walnuts and pesto. A beautiful portrait painted by fire.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 950
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000040b"
+      },
+      {
+        "nameTr": "Burjuvazinin Gizli Çekiciliği",
+        "nameEn": "The Discreet Charm of the Bourgeoisie",
+        "descriptionTr": "Özel Rize kavurması, köz patlıcan ve mor soğan; domates sos ve Mozzarella tabanında. Bu sofradan hiç kalkmak istemeyeceksiniz.",
+        "descriptionEn": "Special Rize slow-cooked beef, roasted aubergine and red onion on tomato sauce and mozzarella. A table you will never want to leave.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 950
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000040c"
+      },
+      {
+        "nameTr": "Selvi Boylum Al Yazmalım",
+        "nameEn": "The Girl with the Red Scarf",
+        "descriptionTr": "Kasap sucuk, çemensiz pastırma, mantar ve siyah zeytin; domates sos ve Mozzarella ile Asya kadar güzel.",
+        "descriptionEn": "Butcher’s sucuk, pastırma without its spice coating, mushrooms and black olives with tomato sauce and mozzarella. As beautiful as Asya.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 850
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000040d"
+      },
+      {
+        "nameTr": "Arzunun Kanatları",
+        "nameEn": "Wings of Desire",
+        "descriptionTr": "Trüflü beyaz sos, mantar ve karamelize soğan üzerine; bir melek dokunuşuyla parçalara ayrılmış taze Burrata.",
+        "descriptionEn": "Truffled white sauce, mushrooms and caramelised onion, topped with torn fresh burrata — an angel’s touch.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 950
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000040e"
+      },
+      {
+        "nameTr": "İtalyan İşi",
+        "nameEn": "The Italian Job",
+        "descriptionTr": "Hafif sarımsaklı zeytinyağlı sos, Mozzarella, kapari taneleri, kuzu cotto; zar gibi kırmızı soğan, taze roka yaprakları ve rende Bergama tulumu ile tamamlanan kusursuz bir İtalyan kurgusu.",
+        "descriptionEn": "A lightly garlicky olive oil sauce, mozzarella, capers and lamb cotto, finished with finely diced red onion, fresh rocket and grated Bergama tulum. A perfectly plotted Italian job.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 950
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007de"
+      },
+      {
+        "nameTr": "Sadece Aşıklar Hayatta Kalır",
+        "nameEn": "Only Lovers Left Alive",
+        "descriptionTr": "Beyaz sos üzerinde mor incir, mor üzüm ve mor soğan. Sadece Ağustos ve Eylül aylarında servis edilir. Ölümsüz bir lezzet arayanlara.",
+        "descriptionEn": "Purple figs, purple grapes and red onion on white sauce. Served only in August and September. For those seeking an immortal flavour.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 850
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000410"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000005"
+  },
+  {
+    "nameTr": "Tatlı & Meyve",
+    "nameEn": "Dessert & Fruit",
+    "group": "food",
+    "descriptionTr": "Perde kapanmadan önce son bir sahne: imza tatlılarımız, taze kahve kokusuyla buluşuyor. Kendinizi şımartın, filmin en tatlı anı şimdi başlıyor.",
+    "descriptionEn": "One last scene before the curtain falls: our signature desserts meet the aroma of fresh coffee. Treat yourself — the sweetest part of the film is beginning.",
+    "noteTr": "",
+    "noteEn": "",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "İtalyan Usulü Tiramisu",
+        "nameEn": "Italian-Style Tiramisu",
+        "descriptionTr": "Dörtnal’ın imza reçetesi; meşhur İtalyan Savoiardi bisküvileri, gerçek Mascarpone ile yapılan ipeksi kreması ve espressonun likörle kusursuz dengesi sayesinde bildiğiniz tüm Tiramisuları unutturacak bir klasik.",
+        "descriptionEn": "Dörtnal’s signature recipe: Italian Savoiardi biscuits, silky cream made with real mascarpone, and a perfect balance of espresso and liqueur. A classic to redefine tiramisu.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 450
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000411"
+      },
+      {
+        "nameTr": "Charlie’nin Çikolata Fabrikası",
+        "nameEn": "Charlie and the Chocolate Factory",
+        "descriptionTr": "Taş fırından çıkan sıcak ve çıtır pizza hamurunun arasında; akışkan Nutella, taze çilek, muz ve ceviz parçalarının baş döndüren dansı. Kendinizi Altın Bilet’i bulmuş gibi hissedeceksiniz.",
+        "descriptionEn": "Warm, crisp pizza dough from the stone oven filled with flowing Nutella, fresh strawberries, banana and walnut pieces. Like finding the Golden Ticket.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 750
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000413"
+      },
+      {
+        "nameTr": "Meyve Tabağı",
+        "nameEn": "Fruit Platter",
+        "descriptionTr": "Mevsimin en taze, en sulu ve özenle seçilmiş meyveleriyle ferahlatıcı bir final.",
+        "descriptionEn": "A refreshing finale of carefully selected, fresh and juicy seasonal fruit.",
+        "variants": [
+          {
+            "labelTr": "2 kişilik",
+            "labelEn": "For 2",
+            "price": 450
+          },
+          {
+            "labelTr": "4 kişilik",
+            "labelEn": "For 4",
+            "price": 750
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000412"
+      },
+      {
+        "nameTr": "Dilim Kavun",
+        "nameEn": "Melon Slice",
+        "descriptionTr": "Mevsiminde servis edilir.",
+        "descriptionEn": "Served in season.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 150
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007df"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000006"
+  },
+  {
+    "nameTr": "Sıcak İçecekler",
+    "nameEn": "Hot Drinks",
+    "group": "drinks",
+    "descriptionTr": "Perde kapanmadan önce son bir sahne: imza tatlılarımız, taze kahve kokusuyla buluşuyor. Kendinizi şımartın, filmin en tatlı anı şimdi başlıyor.",
+    "descriptionEn": "One last scene before the curtain falls: our signature desserts meet the aroma of fresh coffee. Treat yourself — the sweetest part of the film is beginning.",
+    "noteTr": "Dörtnal’da hesabınıza servis, kuver, etkinlik bedeli eklemiyoruz; memnuniyetinizi ekibimize yansıtmayı tamamen size bırakıyoruz.",
+    "noteEn": "At Dörtnal we add no service, cover or event charge to your bill; expressing your appreciation to our team is entirely up to you.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Demleme Bitki Çayı",
+        "nameEn": "Herbal Tea",
+        "descriptionTr": "Papatya / Ihlamur / Adaçayı / Hatmi / Gül / Hibiskus",
+        "descriptionEn": "Chamomile / Linden / Sage / Marshmallow flower / Rose / Hibiscus",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 250
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000424"
+      },
+      {
+        "nameTr": "Türk Kahvesi",
+        "nameEn": "Turkish Coffee",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 140
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Kahve şurubu ilavesi",
+            "labelEn": "Coffee syrup",
+            "price": 80
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000425"
+      },
+      {
+        "nameTr": "Türk Kahvesi / Nane Likörü Eşliğinde",
+        "nameEn": "Turkish Coffee with Mint Liqueur",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 280
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Kahve şurubu ilavesi",
+            "labelEn": "Coffee syrup",
+            "price": 80
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000426"
+      },
+      {
+        "nameTr": "Espresso",
+        "nameEn": "Espresso",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 160
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Kahve şurubu ilavesi",
+            "labelEn": "Coffee syrup",
+            "price": 80
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000427"
+      },
+      {
+        "nameTr": "Double Espresso",
+        "nameEn": "Double Espresso",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 240
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Kahve şurubu ilavesi",
+            "labelEn": "Coffee syrup",
+            "price": 80
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000428"
+      },
+      {
+        "nameTr": "Americano",
+        "nameEn": "Americano",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 200
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Kahve şurubu ilavesi",
+            "labelEn": "Coffee syrup",
+            "price": 80
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000429"
+      },
+      {
+        "nameTr": "Cappuccino",
+        "nameEn": "Cappuccino",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 250
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Kahve şurubu ilavesi",
+            "labelEn": "Coffee syrup",
+            "price": 80
+          }
+        ],
+        "id": "10000000-0000-4000-8000-00000000042a"
+      },
+      {
+        "nameTr": "Latte",
+        "nameEn": "Latte",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 250
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Kahve şurubu ilavesi",
+            "labelEn": "Coffee syrup",
+            "price": 80
+          }
+        ],
+        "id": "10000000-0000-4000-8000-00000000042b"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000009"
+  },
+  {
+    "nameTr": "Soğuk İçecekler",
+    "nameEn": "Cold Drinks",
+    "group": "drinks",
+    "descriptionTr": "Bazen Urla’nın serin bir rüzgarı, bazen buz gibi bir yudumun ferahlığı. İster yemeğin yanında, ister keyifli bir sohbetin ortasında; zamanı biraz olsun yavaşlatmak için...",
+    "descriptionEn": "Sometimes a cool Urla breeze, sometimes the refreshment of an ice-cold sip. Alongside your meal or in the middle of a good conversation — a moment to slow down.",
+    "noteTr": "Menümüzde; kadın üreticilerin elinden çıkan şifalı Kvass, organik meyve suları ve mevsimin en taze meyveleriyle günlük hazırlanan ev yapımı reçeteler başrolü oynuyor.",
+    "noteEn": "Our menu puts women-produced Kvass, organic juices and homemade recipes freshly prepared with seasonal fruit in the spotlight.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Kvass Fermente Pancar Suyu",
+        "nameEn": "Kvass Fermented Beetroot Juice",
+        "descriptionTr": "330 ml | Probiyotik kaynağı; kadın üretici elinden, butik ve şifalı bir lezzet. Acılı / Sade.",
+        "descriptionEn": "330 ml | A source of probiotics, made in small batches by a woman producer. Spicy / Plain.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 240
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000414"
+      },
+      {
+        "nameTr": "T-Premium Ice Tea",
+        "nameEn": "T-Premium Iced Tea",
+        "descriptionTr": "250 ml | Bergamut / Mandalina / Hibiskus + Nar + Karadut",
+        "descriptionEn": "250 ml | Bergamot / Mandarin / Hibiscus + Pomegranate + Black Mulberry",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 240
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007e0"
+      },
+      {
+        "nameTr": "Benorganic Meyve Suları",
+        "nameEn": "Benorganic Fruit Juices",
+        "descriptionTr": "250 ml | Çeşitleri garsona sorunuz.",
+        "descriptionEn": "250 ml | Please ask your server for varieties.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 240
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000415"
+      },
+      {
+        "nameTr": "Coca Cola",
+        "nameEn": "Coca Cola",
+        "descriptionTr": "200 ml cam şişe",
+        "descriptionEn": "200 ml glass bottle",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 180
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000416"
+      },
+      {
+        "nameTr": "Coca Cola Zero",
+        "nameEn": "Coca Cola Zero",
+        "descriptionTr": "200 ml cam şişe",
+        "descriptionEn": "200 ml glass bottle",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 180
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000417"
+      },
+      {
+        "nameTr": "Fanta",
+        "nameEn": "Fanta",
+        "descriptionTr": "200 ml cam şişe",
+        "descriptionEn": "200 ml glass bottle",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 180
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000418"
+      },
+      {
+        "nameTr": "Ice Tea",
+        "nameEn": "Iced Tea",
+        "descriptionTr": "330 ml kutu | Şeftali / Limon",
+        "descriptionEn": "330 ml can | Peach / Lemon",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 180
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000041a"
+      },
+      {
+        "nameTr": "Sprite",
+        "nameEn": "Sprite",
+        "descriptionTr": "200 ml cam şişe",
+        "descriptionEn": "200 ml glass bottle",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 180
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000419"
+      },
+      {
+        "nameTr": "Schweppes Tonik",
+        "nameEn": "Schweppes Tonic",
+        "descriptionTr": "250 ml cam şişe",
+        "descriptionEn": "250 ml glass bottle",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 120
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000041b"
+      },
+      {
+        "nameTr": "Sarıkız Soda",
+        "nameEn": "Sarıkız Mineral Water",
+        "descriptionTr": "250 ml cam şişe",
+        "descriptionEn": "250 ml glass bottle",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 150
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000041c"
+      },
+      {
+        "nameTr": "San Pellegrino Doğal Mineralli Su",
+        "nameEn": "San Pellegrino Natural Mineral Water",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "250 ml",
+            "labelEn": "250 ml",
+            "price": 220
+          },
+          {
+            "labelTr": "750 ml",
+            "labelEn": "750 ml",
+            "price": 600
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000041d"
+      },
+      {
+        "nameTr": "Erikli Cam Şişe Su",
+        "nameEn": "Erikli Water in a Glass Bottle",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "330 ml",
+            "labelEn": "330 ml",
+            "price": 60
+          },
+          {
+            "labelTr": "750 ml",
+            "labelEn": "750 ml",
+            "price": 140
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000041e"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000007"
+  },
+  {
+    "nameTr": "Taze Hazırlanan İçecekler",
+    "nameEn": "Freshly Prepared Drinks",
+    "group": "drinks",
+    "descriptionTr": "Bazen Urla’nın serin bir rüzgarı, bazen buz gibi bir yudumun ferahlığı. İster yemeğin yanında, ister keyifli bir sohbetin ortasında; zamanı biraz olsun yavaşlatmak için...",
+    "descriptionEn": "Sometimes a cool Urla breeze, sometimes the refreshment of an ice-cold sip. Alongside your meal or in the middle of a good conversation — a moment to slow down.",
+    "noteTr": "Menümüzde; kadın üreticilerin elinden çıkan şifalı Kvass, organik meyve suları ve mevsimin en taze meyveleriyle günlük hazırlanan ev yapımı reçeteler başrolü oynuyor.",
+    "noteEn": "Our menu puts women-produced Kvass, organic juices and homemade recipes freshly prepared with seasonal fruit in the spotlight.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Frozen Ev Yapımı Taze Meyve Suyu",
+        "nameEn": "Homemade Fresh Fruit Frozen",
+        "descriptionTr": "Mevsim meyveleriyle, güne özel hazırlanır.",
+        "descriptionEn": "Prepared daily with seasonal fruit.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000041f"
+      },
+      {
+        "nameTr": "Yaz Limonatası Ev Yapımı",
+        "nameEn": "Homemade Summer Lemonade",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 250
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000420"
+      },
+      {
+        "nameTr": "Ev Yapımı Ayran",
+        "nameEn": "Homemade Ayran",
+        "descriptionTr": "Süzme yoğurttan siparişe göre taze olarak hazırlanır.",
+        "descriptionEn": "Freshly made to order with strained yoghurt.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 250
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007e1"
+      },
+      {
+        "nameTr": "Churchill",
+        "nameEn": "Churchill",
+        "descriptionTr": "Soda, taze sıkılmış limon suyu, tuz.",
+        "descriptionEn": "Mineral water, freshly squeezed lemon juice and salt.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 250
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000421"
+      },
+      {
+        "nameTr": "Ice Americano",
+        "nameEn": "Iced Americano",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 220
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Kahve şurubu ilavesi",
+            "labelEn": "Coffee syrup",
+            "price": 80
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000422"
+      },
+      {
+        "nameTr": "Ice Latte",
+        "nameEn": "Iced Latte",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 280
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Kahve şurubu ilavesi",
+            "labelEn": "Coffee syrup",
+            "price": 80
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000423"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000008"
+  },
+  {
+    "nameTr": "Taze Fıçı Biralar",
+    "nameEn": "Fresh Draught Beers",
+    "group": "drinks",
+    "descriptionTr": "Bazen en güçlü sahne, en yakın kadrajda saklıdır. Fıçının kremamsı akışı, şişenin keskin karakteri — her detay buzlu bardaklarda netleşiyor. Kadraj dar, odak tam üstünde — keyfiniz hiç bölünmesin.",
+    "descriptionEn": "Sometimes the strongest scene lies in the closest frame. The creamy flow of draught and the crisp character of bottled beer come into focus in chilled glasses. Enjoy every detail without interruption.",
+    "noteTr": "Biranızın yanına eşlik eden ikramımız ve keyfiniz hiç bölünmesin diye belirlediğimiz ulaşılabilir fiyat politikamızla; Dörtnal’da kadehler hep havada!",
+    "noteEn": "With a complimentary accompaniment to your beer and accessible prices to keep the good times flowing, glasses stay raised at Dörtnal!",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Carlsberg Draft",
+        "nameEn": "Carlsberg Draft",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "33 cl",
+            "labelEn": "33 cl",
+            "price": 260
+          },
+          {
+            "labelTr": "50 cl",
+            "labelEn": "50 cl",
+            "price": 320
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-00000000043b"
+      },
+      {
+        "nameTr": "Blanc Draft",
+        "nameEn": "Blanc Draft",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "33 cl",
+            "labelEn": "33 cl",
+            "price": 280
+          },
+          {
+            "labelTr": "50 cl",
+            "labelEn": "50 cl",
+            "price": 360
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-00000000043c"
+      },
+      {
+        "nameTr": "Weihenstephan Draft",
+        "nameEn": "Weihenstephan Draft",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "33 cl",
+            "labelEn": "33 cl",
+            "price": 330
+          },
+          {
+            "labelTr": "50 cl",
+            "labelEn": "50 cl",
+            "price": 480
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-00000000043d"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-00000000000b"
+  },
+  {
+    "nameTr": "Şişe Bira",
+    "nameEn": "Bottled Beer",
+    "group": "drinks",
+    "descriptionTr": "Bazen en güçlü sahne, en yakın kadrajda saklıdır. Fıçının kremamsı akışı, şişenin keskin karakteri — her detay buzlu bardaklarda netleşiyor. Kadraj dar, odak tam üstünde — keyfiniz hiç bölünmesin.",
+    "descriptionEn": "Sometimes the strongest scene lies in the closest frame. The creamy flow of draught and the crisp character of bottled beer come into focus in chilled glasses. Enjoy every detail without interruption.",
+    "noteTr": "Biranızın yanına eşlik eden ikramımız ve keyfiniz hiç bölünmesin diye belirlediğimiz ulaşılabilir fiyat politikamızla; Dörtnal’da kadehler hep havada!",
+    "noteEn": "With a complimentary accompaniment to your beer and accessible prices to keep the good times flowing, glasses stay raised at Dörtnal!",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Frederik (Tüm Çeşitler)",
+        "nameEn": "Frederik (All Varieties)",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "35 cl",
+            "labelEn": "35 cl",
+            "price": 400
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-0000000007e2"
+      },
+      {
+        "nameTr": "Guinness",
+        "nameEn": "Guinness",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "44 cl",
+            "labelEn": "44 cl",
+            "price": 450
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-00000000043e"
+      },
+      {
+        "nameTr": "Weihenstephan",
+        "nameEn": "Weihenstephan",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "33 cl",
+            "labelEn": "33 cl",
+            "price": 380
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-00000000043f"
+      },
+      {
+        "nameTr": "Weihenstephan Vitus",
+        "nameEn": "Weihenstephan Vitus",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "33 cl",
+            "labelEn": "33 cl",
+            "price": 420
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-0000000007e3"
+      },
+      {
+        "nameTr": "Desperados",
+        "nameEn": "Desperados",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "33 cl",
+            "labelEn": "33 cl",
+            "price": 400
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000440"
+      },
+      {
+        "nameTr": "Sol",
+        "nameEn": "Sol",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "33 cl",
+            "labelEn": "33 cl",
+            "price": 360
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000441"
+      },
+      {
+        "nameTr": "Blanc",
+        "nameEn": "Blanc",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "33 cl",
+            "labelEn": "33 cl",
+            "price": 320
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000442"
+      },
+      {
+        "nameTr": "Carlsberg",
+        "nameEn": "Carlsberg",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "50 cl",
+            "labelEn": "50 cl",
+            "price": 340
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000443"
+      },
+      {
+        "nameTr": "Carlsberg Luna",
+        "nameEn": "Carlsberg Luna",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "50 cl",
+            "labelEn": "50 cl",
+            "price": 360
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000444"
+      },
+      {
+        "nameTr": "Tuborg Gold",
+        "nameEn": "Tuborg Gold",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "50 cl",
+            "labelEn": "50 cl",
+            "price": 310
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000445"
+      },
+      {
+        "nameTr": "Tuborg Filtresiz",
+        "nameEn": "Tuborg Unfiltered",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "50 cl",
+            "labelEn": "50 cl",
+            "price": 340
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000446"
+      },
+      {
+        "nameTr": "Tuborg Ice",
+        "nameEn": "Tuborg Ice",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "33 cl",
+            "labelEn": "33 cl",
+            "price": 260
+          }
+        ],
+        "extras": [
+          {
+            "labelTr": "Mexican (limon + tuz)",
+            "labelEn": "Mexican (lemon + salt)",
+            "price": 50
+          },
+          {
+            "labelTr": "Michelada (limon + tuz + acı sos)",
+            "labelEn": "Michelada (lemon + salt + hot sauce)",
+            "price": 50
+          }
+        ],
+        "id": "10000000-0000-4000-8000-000000000447"
+      },
+      {
+        "nameTr": "Karışık Çerez",
+        "nameEn": "Mixed Nuts & Dried Fruit",
+        "descriptionTr": "Kaju, badem, beyaz nohut, tuzlu fıstık, kuru meyveler.",
+        "descriptionEn": "Cashews, almonds, roasted white chickpeas, salted peanuts and dried fruit.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000448"
+      },
+      {
+        "nameTr": "Tuzlu Fıstık",
+        "nameEn": "Salted Peanuts",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 200
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007e4"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-00000000000c"
+  },
+  {
+    "nameTr": "Kült Kokteyller",
+    "nameEn": "Cult Cocktails",
+    "group": "drinks",
+    "descriptionTr": "Her kadeh bir sahne, her yudum ayrı bir hikaye... Almodovar’ın tutkusundan Hitchcock’un gizemine, sinema tarihinin kült yapımlarından ilham aldık. Sadece bir içki değil; karakteri, ruhu ve hikayesi olan imza reçeteler. Bardağınızdaki senaryoyu yaşamaya hazır mısınız? Sahne sizin.",
+    "descriptionEn": "Every glass a scene, every sip a story. From Almodóvar’s passion to Hitchcock’s mystery, cult cinema inspires our signature recipes, each with character, spirit and a story. Ready to live the screenplay in your glass? The stage is yours.",
+    "noteTr": "Kokteyllerimizde hazır karışım yok. Sadece taze meyve, el yapımı soslar ve Vegan Köpük... Bizim senaryomuzda başrol doğallığın!",
+    "noteEn": "No ready-made mixes in our cocktails. Just fresh fruit, handmade sauces and vegan foam. Natural ingredients take the lead in our screenplay!",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Aşkın Metafiziği",
+        "nameEn": "The Metaphysics of Love",
+        "descriptionTr": "Vodka · Dry Martini · Zeytin · Taze Limon Suyu\nSade ama derin; ilk yudumda çözülen bir soru.",
+        "descriptionEn": "Vodka · Dry Martini · Olive · Fresh Lemon Juice\nSimple yet profound; a question answered at the first sip.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 750
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000042c"
+      },
+      {
+        "nameTr": "Vanilla Sky",
+        "nameEn": "Vanilla Sky",
+        "descriptionTr": "Vodka · Vanilya Likörü · Şeftali Suyu · Taze Limon Suyu · Vegan Köpük\nRüya gibi tatlı, uyanışı ise ferah.",
+        "descriptionEn": "Vodka · Vanilla Liqueur · Peach Juice · Fresh Lemon Juice · Vegan Foam\nDreamily sweet, with a refreshing awakening.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 700
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000042d"
+      },
+      {
+        "nameTr": "Ağlayan Çayır",
+        "nameEn": "The Weeping Meadow",
+        "descriptionTr": "Vodka · Kavun Likörü · Soda · Taze Limon Suyu · Vegan Köpük\nAdı ağıt gibi, tadı hafif ve serin bir çayır.",
+        "descriptionEn": "Vodka · Melon Liqueur · Soda Water · Fresh Lemon Juice · Vegan Foam\nA lament in name, a light and cool meadow in flavour.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 700
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000042e"
+      },
+      {
+        "nameTr": "Ağustosta Rapsodi",
+        "nameEn": "Rhapsody in August",
+        "descriptionTr": "Vodka · Çilek Püresi · Taze Limon Suyu · Vegan Köpük\nBir yaz rapsodisi, iniş çıkışlı — tatlı başlar, ekşilikle tamamlanır.",
+        "descriptionEn": "Vodka · Strawberry Purée · Fresh Lemon Juice · Vegan Foam\nA summer rhapsody with twists and turns — a sweet beginning and a tart finish.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 700
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000042f"
+      },
+      {
+        "nameTr": "Maria Margarita",
+        "nameEn": "Maria Margarita",
+        "descriptionTr": "Tekila · Triple Sec · Taze Limon Suyu · Vegan Köpük\nKlasik bir karakter, tanıdık ama hiç eskimeyen.",
+        "descriptionEn": "Tequila · Triple Sec · Fresh Lemon Juice · Vegan Foam\nA classic character, familiar and timeless.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 750
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000430"
+      },
+      {
+        "nameTr": "Sarhoş Atlar Zamanı",
+        "nameEn": "A Time for Drunken Horses",
+        "descriptionTr": "Gin · Tonik · Taze Limon Suyu\nZorlu bir coğrafya gibi sert, net ve yalın.",
+        "descriptionEn": "Gin · Tonic · Fresh Lemon Juice\nLike a rugged landscape: strong, clear and direct.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 750
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000432"
+      },
+      {
+        "nameTr": "Vertigo",
+        "nameEn": "Vertigo",
+        "descriptionTr": "Gin · Beyaz Rom · Gold Rom · Çilek Suyu · Vegan Köpük\nZemin sağlam, tadı ise o meşhur merdiven gibi baş döndürücü.",
+        "descriptionEn": "Gin · White Rum · Gold Rum · Strawberry Juice · Vegan Foam\nFirm ground beneath you, a flavour as dizzying as that famous staircase.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 850
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000433"
+      },
+      {
+        "nameTr": "Puslu Manzaralar",
+        "nameEn": "Landscape in the Mist",
+        "descriptionTr": "Dry Martini · Espresso · Vegan Köpük\nAcı ve gizemli, ağır ağır açılan bir manzara.",
+        "descriptionEn": "Dry Martini · Espresso · Vegan Foam\nBitter and mysterious, a landscape slowly revealed.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 700
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000434"
+      },
+      {
+        "nameTr": "Sürüklenen Bulutlar",
+        "nameEn": "Drifting Clouds",
+        "descriptionTr": "Whiskey · Taze Limon · Portakal Suyu · Zencefil · Vegan Köpük\nFinlandiya’nın durgun bulutları, zencefille birden savrulmaya başlar.",
+        "descriptionEn": "Whiskey · Fresh Lemon · Orange Juice · Ginger · Vegan Foam\nFinland’s still clouds suddenly drift on a gust of ginger.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 750
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000435"
+      },
+      {
+        "nameTr": "Tabutta Rövaşata",
+        "nameEn": "Somersault in a Coffin",
+        "descriptionTr": "Whiskey · Campari · Dry Vermouth · Dilim Portakal\nTıpkı filmdeki gibi sert bir mücadele — acı ve keskin bir final.",
+        "descriptionEn": "Whiskey · Campari · Dry Vermouth · Orange Slice\nA tough struggle, just like the film — with a bitter, sharp finale.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 850
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000436"
+      },
+      {
+        "nameTr": "The Shining",
+        "nameEn": "The Shining",
+        "descriptionTr": "Rom · Campari · Vermouth · Dilim Portakal\n237 numaralı oda kadar akılda kalıcı; tatlı başlar, sert biter.",
+        "descriptionEn": "Rum · Campari · Vermouth · Orange Slice\nAs memorable as Room 237; a sweet start and a strong finish.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 850
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000437"
+      },
+      {
+        "nameTr": "Volver",
+        "nameEn": "Volver",
+        "descriptionTr": "Aperol · Beyaz/Rose Şarap · Soda\nGeçmişe tatlı bir dönüş — ferah ve tanıdık.",
+        "descriptionEn": "Aperol · White/Rosé Wine · Soda Water\nA sweet return to the past — refreshing and familiar.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 850
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000439"
+      },
+      {
+        "nameTr": "Dublör",
+        "nameEn": "The Stunt Double",
+        "descriptionTr": "Tonik ile ekşi/tatlı hazırlanır; alkolsüz kokteyl (mocktail).\nSahnede alkol yok, ama performans aynı.",
+        "descriptionEn": "An alcohol-free cocktail (mocktail), prepared sweet or sour with tonic.\nNo alcohol on stage, but the same performance.",
+        "variants": [
+          {
+            "labelTr": "",
+            "labelEn": "",
+            "price": 550
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000043a"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-00000000000a"
+  },
+  {
+    "nameTr": "Rakılar",
+    "nameEn": "Rakı",
+    "group": "drinks",
+    "descriptionTr": "Beyaza dönen kadehler, koyulaşan sohbetler... Buzun bardağa değdiği an zaman yavaşlıyor, kalan tek şey muhabbet. Gecenin en uzun metrajlı filmi başlıyor — acelemiz yok.",
+    "descriptionEn": "Glasses turning white, conversations deepening. Time slows when ice meets the glass, leaving only conversation. The night’s longest feature begins — there is no hurry.",
+    "noteTr": "Dörtnal’da hesabınıza servis, kuver, etkinlik bedeli eklemiyoruz; memnuniyetinizi ekibimize yansıtmayı tamamen size bırakıyoruz.",
+    "noteEn": "At Dörtnal we add no service, cover or event charge to your bill; expressing your appreciation to our team is entirely up to you.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Beylerbeyi Mavi 3 Distile",
+        "nameEn": "Beylerbeyi Mavi Triple Distilled",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "Tek · 4 cl",
+            "labelEn": "Single · 4 cl",
+            "price": 350
+          },
+          {
+            "labelTr": "İkisi ortası · 6 cl",
+            "labelEn": "In between · 6 cl",
+            "price": 450
+          },
+          {
+            "labelTr": "Duble · 8 cl",
+            "labelEn": "Double · 8 cl",
+            "price": 550
+          },
+          {
+            "labelTr": "20 cl",
+            "labelEn": "20 cl",
+            "price": 1100
+          },
+          {
+            "labelTr": "35 cl",
+            "labelEn": "35 cl",
+            "price": 1900
+          },
+          {
+            "labelTr": "50 cl",
+            "labelEn": "50 cl",
+            "price": 2600
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 3200
+          },
+          {
+            "labelTr": "100 cl",
+            "labelEn": "100 cl",
+            "price": 3800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000449"
+      },
+      {
+        "nameTr": "Sarı Zeybek 3 Meşe",
+        "nameEn": "Sarı Zeybek 3 Meşe",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "20 cl",
+            "labelEn": "20 cl",
+            "price": 1600
+          },
+          {
+            "labelTr": "35 cl",
+            "labelEn": "35 cl",
+            "price": 2600
+          },
+          {
+            "labelTr": "50 cl",
+            "labelEn": "50 cl",
+            "price": 3600
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 4400
+          },
+          {
+            "labelTr": "100 cl",
+            "labelEn": "100 cl",
+            "price": 5200
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000044a"
+      },
+      {
+        "nameTr": "Mercan Göbek 3 Distile",
+        "nameEn": "Mercan Göbek 3 Distile",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "20 cl",
+            "labelEn": "20 cl",
+            "price": 1100
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000044b"
+      },
+      {
+        "nameTr": "Kara Efe 3 Distile",
+        "nameEn": "Kara Efe 3 Distile",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "20 cl",
+            "labelEn": "20 cl",
+            "price": 1100
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000044c"
+      },
+      {
+        "nameTr": "Efe Gold",
+        "nameEn": "Efe Gold",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "20 cl",
+            "labelEn": "20 cl",
+            "price": 950
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000044d"
+      },
+      {
+        "nameTr": "Yeni Rakı",
+        "nameEn": "Yeni Rakı",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "20 cl",
+            "labelEn": "20 cl",
+            "price": 800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000044e"
+      },
+      {
+        "nameTr": "Yeni Rakı Yeni Seri",
+        "nameEn": "Yeni Rakı Yeni Seri",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "20 cl",
+            "labelEn": "20 cl",
+            "price": 900
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000044f"
+      },
+      {
+        "nameTr": "Beylerbeyi Göbek 3 Distile",
+        "nameEn": "Beylerbeyi Göbek Triple Distilled",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "20 cl",
+            "labelEn": "20 cl",
+            "price": 1350
+          },
+          {
+            "labelTr": "35 cl",
+            "labelEn": "35 cl",
+            "price": 2100
+          },
+          {
+            "labelTr": "50 cl",
+            "labelEn": "50 cl",
+            "price": 2750
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 3500
+          },
+          {
+            "labelTr": "100 cl",
+            "labelEn": "100 cl",
+            "price": 4100
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000450"
+      },
+      {
+        "nameTr": "Beylerbeyi Teragold 3 Distile",
+        "nameEn": "Beylerbeyi Teragold Triple Distilled",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "20 cl",
+            "labelEn": "20 cl",
+            "price": 1200
+          },
+          {
+            "labelTr": "35 cl",
+            "labelEn": "35 cl",
+            "price": 2000
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 3300
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000451"
+      },
+      {
+        "nameTr": "Kulüp Rakı",
+        "nameEn": "Kulüp Rakı",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 3000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000452"
+      },
+      {
+        "nameTr": "Tekirdağ Göbek",
+        "nameEn": "Tekirdağ Göbek",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 3000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000453"
+      },
+      {
+        "nameTr": "Beylerbeyi Kalecik Karası 3 Distile",
+        "nameEn": "Beylerbeyi Kalecik Karası Triple Distilled",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 3900
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000454"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-00000000000d"
+  },
+  {
+    "nameTr": "Shotlar",
+    "nameEn": "Shots",
+    "group": "drinks",
+    "descriptionTr": "Kurgusu hızlı, etkisi güçlü... Bazı sahneler uzun çekim ister, bazıları tek kareye sığar. Shots menümüz, o kısa ama etkili anlar için var — kestirmeden, doğrudan konuya girenlere. Motor!",
+    "descriptionEn": "Fast editing, powerful impact. Some scenes need a long take, others fit in a single frame. Our shots are for brief yet memorable moments, getting straight to the point. Action!",
+    "noteTr": "Shot menümüzde sıradan şişelere yer yok. Kadehinizde sadece %100 Agave tekilalar, orijinal Mezcals ve dünyanın en prestijli damıtımevlerinin premium imzaları var.",
+    "noteEn": "Our shots list has no room for ordinary bottles: only 100% agave tequilas, original mezcals and premium signatures from prestigious distilleries.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "El Jimador",
+        "nameEn": "El Jimador",
+        "descriptionTr": "Tekila",
+        "descriptionEn": "Tequila",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 300
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000475"
+      },
+      {
+        "nameTr": "Herradura Plata",
+        "nameEn": "Herradura Plata",
+        "descriptionTr": "Tekila",
+        "descriptionEn": "Tequila",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000476"
+      },
+      {
+        "nameTr": "Herradura Anejo",
+        "nameEn": "Herradura Anejo",
+        "descriptionTr": "Tekila",
+        "descriptionEn": "Tequila",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000477"
+      },
+      {
+        "nameTr": "Casamigos Blanco",
+        "nameEn": "Casamigos Blanco",
+        "descriptionTr": "Tekila",
+        "descriptionEn": "Tequila",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000478"
+      },
+      {
+        "nameTr": "Casamigos Anejo",
+        "nameEn": "Casamigos Anejo",
+        "descriptionTr": "Tekila",
+        "descriptionEn": "Tequila",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000479"
+      },
+      {
+        "nameTr": "Casamigos Mezcal",
+        "nameEn": "Casamigos Mezcal",
+        "descriptionTr": "Mezcal",
+        "descriptionEn": "Mezcal",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000047a"
+      },
+      {
+        "nameTr": "Don Julio Blanco",
+        "nameEn": "Don Julio Blanco",
+        "descriptionTr": "Tekila",
+        "descriptionEn": "Tequila",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000047b"
+      },
+      {
+        "nameTr": "Don Julio Anejo",
+        "nameEn": "Don Julio Anejo",
+        "descriptionTr": "Tekila",
+        "descriptionEn": "Tequila",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 450
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000047c"
+      },
+      {
+        "nameTr": "Jägermeister",
+        "nameEn": "Jägermeister",
+        "descriptionTr": "Likör",
+        "descriptionEn": "Liqueur",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000047d"
+      },
+      {
+        "nameTr": "Baby Guinness",
+        "nameEn": "Baby Guinness",
+        "descriptionTr": "Kokteyl",
+        "descriptionEn": "Cocktail",
+        "variants": [
+          {
+            "labelTr": "4 cl",
+            "labelEn": "4 cl",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000047e"
+      },
+      {
+        "nameTr": "Cinzano Vermouth",
+        "nameEn": "Cinzano Vermouth",
+        "descriptionTr": "Vermut",
+        "descriptionEn": "Vermouth",
+        "variants": [
+          {
+            "labelTr": "5 cl",
+            "labelEn": "5 cl",
+            "price": 400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000047f"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000012"
+  },
+  {
+    "nameTr": "Cinler",
+    "nameEn": "Gin",
+    "group": "drinks",
+    "descriptionTr": "",
+    "descriptionEn": "",
+    "noteTr": "",
+    "noteEn": "",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Malfy Gin",
+        "nameEn": "Malfy Gin",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 600
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1100
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 6400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000480"
+      },
+      {
+        "nameTr": "Tanqueray London Dry Gin",
+        "nameEn": "Tanqueray London Dry Gin",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 650
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1200
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 6800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000481"
+      },
+      {
+        "nameTr": "Tanqueray London Dry Gin No. Ten",
+        "nameEn": "Tanqueray London Dry Gin No. Ten",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 700
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1300
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 7200
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000482"
+      },
+      {
+        "nameTr": "Bombay Sapphire Gin",
+        "nameEn": "Bombay Sapphire Gin",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 700
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1300
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 7200
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000483"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000013"
+  },
+  {
+    "nameTr": "Votkalar",
+    "nameEn": "Vodka",
+    "group": "drinks",
+    "descriptionTr": "",
+    "descriptionEn": "",
+    "noteTr": "",
+    "noteEn": "",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Absolut Vodka",
+        "nameEn": "Absolut Vodka",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 550
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1000
+          },
+          {
+            "labelTr": "35 cl",
+            "labelEn": "35 cl",
+            "price": 2800
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 5400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000484"
+      },
+      {
+        "nameTr": "Haku Vodka",
+        "nameEn": "Haku Vodka",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 800
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1500
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007e5"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-00000000001b"
+  },
+  {
+    "nameTr": "Smoky & Peaty",
+    "nameEn": "Smoky & Peaty",
+    "group": "drinks",
+    "descriptionTr": "Zaman burada bir yönetmen. Fıçıda geçen her yıl, damakta bir sahne bırakıyor. Kesme yok, tekrar çekim yok — sadece saf hal.",
+    "descriptionEn": "Time is the director here. Every year in the cask leaves a scene on the palate. No cuts, no retakes — just the pure expression.",
+    "noteTr": "İsli İskoçya turba yataklarından Amerikan meşesine ve Fransa’nın kadim mahzenlerine uzanan kadehteki yolculuk. Menümüzün bu sayfasında sadece bir içki değil; ustaların, yılların ve Dörtnal ruhunun kusursuz bir harmanı var.",
+    "noteEn": "A journey in a glass from smoky Scottish peat bogs to American oak and France’s historic cellars. Here is a blend of craftsmanship, years and the spirit of Dörtnal.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Lagavulin 8 Years",
+        "nameEn": "Lagavulin 8 Years",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 950
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000485"
+      },
+      {
+        "nameTr": "Talisker Skye",
+        "nameEn": "Talisker Skye",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 800
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1500
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000486"
+      },
+      {
+        "nameTr": "Talisker 10 Years",
+        "nameEn": "Talisker 10 Years",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 900
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1700
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000487"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000014"
+  },
+  {
+    "nameTr": "Japanese Whisky",
+    "nameEn": "Japanese Whisky",
+    "group": "drinks",
+    "descriptionTr": "Zaman burada bir yönetmen. Fıçıda geçen her yıl, damakta bir sahne bırakıyor. Kesme yok, tekrar çekim yok — sadece saf hal.",
+    "descriptionEn": "Time is the director here. Every year in the cask leaves a scene on the palate. No cuts, no retakes — just the pure expression.",
+    "noteTr": "İsli İskoçya turba yataklarından Amerikan meşesine ve Fransa’nın kadim mahzenlerine uzanan kadehteki yolculuk. Menümüzün bu sayfasında sadece bir içki değil; ustaların, yılların ve Dörtnal ruhunun kusursuz bir harmanı var.",
+    "noteEn": "A journey in a glass from smoky Scottish peat bogs to American oak and France’s historic cellars. Here is a blend of craftsmanship, years and the spirit of Dörtnal.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Hibiki Japanese Harmony",
+        "nameEn": "Hibiki Japanese Harmony",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 900
+          },
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 1700
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 3100
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000488"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000015"
+  },
+  {
+    "nameTr": "Single Malts Scotch",
+    "nameEn": "Single Malt Scotch",
+    "group": "drinks",
+    "descriptionTr": "Zaman burada bir yönetmen. Fıçıda geçen her yıl, damakta bir sahne bırakıyor. Kesme yok, tekrar çekim yok — sadece saf hal.",
+    "descriptionEn": "Time is the director here. Every year in the cask leaves a scene on the palate. No cuts, no retakes — just the pure expression.",
+    "noteTr": "İsli İskoçya turba yataklarından Amerikan meşesine ve Fransa’nın kadim mahzenlerine uzanan kadehteki yolculuk. Menümüzün bu sayfasında sadece bir içki değil; ustaların, yılların ve Dörtnal ruhunun kusursuz bir harmanı var.",
+    "noteEn": "A journey in a glass from smoky Scottish peat bogs to American oak and France’s historic cellars. Here is a blend of craftsmanship, years and the spirit of Dörtnal.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "The Singleton 12 Years",
+        "nameEn": "The Singleton 12 Years",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 500
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 950
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000489"
+      },
+      {
+        "nameTr": "The Singleton 15 Years",
+        "nameEn": "The Singleton 15 Years",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 650
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1200
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000048a"
+      },
+      {
+        "nameTr": "Cardhu Gold Reserve",
+        "nameEn": "Cardhu Gold Reserve",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 700
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1300
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000048b"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000016"
+  },
+  {
+    "nameTr": "Blended Scotch",
+    "nameEn": "Blended Scotch",
+    "group": "drinks",
+    "descriptionTr": "Zaman burada bir yönetmen. Fıçıda geçen her yıl, damakta bir sahne bırakıyor. Kesme yok, tekrar çekim yok — sadece saf hal.",
+    "descriptionEn": "Time is the director here. Every year in the cask leaves a scene on the palate. No cuts, no retakes — just the pure expression.",
+    "noteTr": "İsli İskoçya turba yataklarından Amerikan meşesine ve Fransa’nın kadim mahzenlerine uzanan kadehteki yolculuk. Menümüzün bu sayfasında sadece bir içki değil; ustaların, yılların ve Dörtnal ruhunun kusursuz bir harmanı var.",
+    "noteEn": "A journey in a glass from smoky Scottish peat bogs to American oak and France’s historic cellars. Here is a blend of craftsmanship, years and the spirit of Dörtnal.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Johnnie Walker Black Label 12 Years",
+        "nameEn": "Johnnie Walker Black Label 12 Years",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 450
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 800
+          },
+          {
+            "labelTr": "35 cl",
+            "labelEn": "35 cl",
+            "price": 2400
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 4500
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000048c"
+      },
+      {
+        "nameTr": "Johnnie Walker Double Black",
+        "nameEn": "Johnnie Walker Double Black",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 500
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 950
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 5000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000048d"
+      },
+      {
+        "nameTr": "Johnnie Walker Black Ruby",
+        "nameEn": "Johnnie Walker Black Ruby",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 600
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1150
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000048e"
+      },
+      {
+        "nameTr": "Chivas Regal",
+        "nameEn": "Chivas Regal",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 450
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 800
+          },
+          {
+            "labelTr": "35 cl",
+            "labelEn": "35 cl",
+            "price": 2400
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 4500
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000048f"
+      },
+      {
+        "nameTr": "Chivas Regal Extra",
+        "nameEn": "Chivas Regal Extra",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "35 cl",
+            "labelEn": "35 cl",
+            "price": 2750
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000490"
+      },
+      {
+        "nameTr": "Dimple Golden Selection",
+        "nameEn": "Dimple Golden Selection",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 400
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 750
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000491"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000017"
+  },
+  {
+    "nameTr": "Bourbon & Tennessee",
+    "nameEn": "Bourbon & Tennessee",
+    "group": "drinks",
+    "descriptionTr": "Zaman burada bir yönetmen. Fıçıda geçen her yıl, damakta bir sahne bırakıyor. Kesme yok, tekrar çekim yok — sadece saf hal.",
+    "descriptionEn": "Time is the director here. Every year in the cask leaves a scene on the palate. No cuts, no retakes — just the pure expression.",
+    "noteTr": "İsli İskoçya turba yataklarından Amerikan meşesine ve Fransa’nın kadim mahzenlerine uzanan kadehteki yolculuk. Menümüzün bu sayfasında sadece bir içki değil; ustaların, yılların ve Dörtnal ruhunun kusursuz bir harmanı var.",
+    "noteEn": "A journey in a glass from smoky Scottish peat bogs to American oak and France’s historic cellars. Here is a blend of craftsmanship, years and the spirit of Dörtnal.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Jack Daniel’s",
+        "nameEn": "Jack Daniel’s",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 400
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 750
+          },
+          {
+            "labelTr": "35 cl",
+            "labelEn": "35 cl",
+            "price": 2100
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 4000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000492"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000018"
+  },
+  {
+    "nameTr": "Konyaklar",
+    "nameEn": "Cognac",
+    "group": "drinks",
+    "descriptionTr": "Zaman burada bir yönetmen. Fıçıda geçen her yıl, damakta bir sahne bırakıyor. Kesme yok, tekrar çekim yok — sadece saf hal.",
+    "descriptionEn": "Time is the director here. Every year in the cask leaves a scene on the palate. No cuts, no retakes — just the pure expression.",
+    "noteTr": "İsli İskoçya turba yataklarından Amerikan meşesine ve Fransa’nın kadim mahzenlerine uzanan kadehteki yolculuk. Menümüzün bu sayfasında sadece bir içki değil; ustaların, yılların ve Dörtnal ruhunun kusursuz bir harmanı var.",
+    "noteEn": "A journey in a glass from smoky Scottish peat bogs to American oak and France’s historic cellars. Here is a blend of craftsmanship, years and the spirit of Dörtnal.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Courvoisier VS",
+        "nameEn": "Courvoisier VS",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 350
+          },
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 550
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 5800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007e6"
+      },
+      {
+        "nameTr": "Courvoisier VSOP",
+        "nameEn": "Courvoisier VSOP",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 450
+          },
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 850
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 1550
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 8700
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007e7"
+      },
+      {
+        "nameTr": "Courvoisier XO",
+        "nameEn": "Courvoisier XO",
+        "descriptionTr": "",
+        "descriptionEn": "",
+        "variants": [
+          {
+            "labelTr": "3 cl",
+            "labelEn": "3 cl",
+            "price": 1200
+          },
+          {
+            "labelTr": "6 cl",
+            "labelEn": "6 cl",
+            "price": 2200
+          },
+          {
+            "labelTr": "12 cl",
+            "labelEn": "12 cl",
+            "price": 4000
+          },
+          {
+            "labelTr": "70 cl",
+            "labelEn": "70 cl",
+            "price": 22500
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007e8"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-00000000001c"
+  },
+  {
+    "nameTr": "Kadeh Şaraplar",
+    "nameEn": "Wines by the Glass",
+    "group": "drinks",
+    "descriptionTr": "Geceye zarif bir giriş yapmak veya Dörtnal’ın farklı lezzet sahneleri arasında geçişler kurgulamak isteyenler için ideal bir başlangıç. Dönem dönem yenilenen kadeh seçkimiz, masanızdaki hikayeye renk katacak keyifli bir fragman.",
+    "descriptionEn": "An elegant opening to the evening or a transition between Dörtnal’s flavours. Our changing selection by the glass is a delightful preview that adds colour to your table’s story.",
+    "noteTr": "",
+    "noteEn": "",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Asmadan Bağban",
+        "nameEn": "Asmadan Bağban",
+        "descriptionTr": "Kırmızı | Karasakız",
+        "descriptionEn": "Red | Karasakız",
+        "variants": [
+          {
+            "labelTr": "15 cl",
+            "labelEn": "15 cl",
+            "price": 400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000458"
+      },
+      {
+        "nameTr": "Con Un Par",
+        "nameEn": "Con Un Par",
+        "descriptionTr": "Kırmızı | Monastrell / İspanya",
+        "descriptionEn": "Red | Monastrell / Spain",
+        "variants": [
+          {
+            "labelTr": "15 cl",
+            "labelEn": "15 cl",
+            "price": 450
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007f2"
+      },
+      {
+        "nameTr": "Selendi Beyoba",
+        "nameEn": "Selendi Beyoba",
+        "descriptionTr": "Kırmızı | Cabernet Sauvignon - Merlot - Shiraz",
+        "descriptionEn": "Red | Cabernet Sauvignon - Merlot - Shiraz",
+        "variants": [
+          {
+            "labelTr": "15 cl",
+            "labelEn": "15 cl",
+            "price": 400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000459"
+      },
+      {
+        "nameTr": "Asmadan Vals",
+        "nameEn": "Asmadan Vals",
+        "descriptionTr": "Beyaz | Macabeo - Narince",
+        "descriptionEn": "White | Macabeo - Narince",
+        "variants": [
+          {
+            "labelTr": "15 cl",
+            "labelEn": "15 cl",
+            "price": 460
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000465"
+      },
+      {
+        "nameTr": "Asmadan Kayalıtepe",
+        "nameEn": "Asmadan Kayalıtepe",
+        "descriptionTr": "Beyaz | Beyaz Sek 2023",
+        "descriptionEn": "White | Dry White 2023",
+        "variants": [
+          {
+            "labelTr": "15 cl",
+            "labelEn": "15 cl",
+            "price": 400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007f3"
+      },
+      {
+        "nameTr": "Asmadan Gönülden",
+        "nameEn": "Asmadan Gönülden",
+        "descriptionTr": "Pembe | Blush",
+        "descriptionEn": "Pink | Blush",
+        "variants": [
+          {
+            "labelTr": "15 cl",
+            "labelEn": "15 cl",
+            "price": 350
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007f4"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-00000000001d"
+  },
+  {
+    "nameTr": "Kırmızı Şaraplar",
+    "nameEn": "Red Wines",
+    "group": "drinks",
+    "descriptionTr": "Her şarap, kendi toprağının hikayesini taşır. Urla’nın bereketli topraklarından başlayıp Anadolu’nun kadim bağlarına, oradan dünyanın prestijli şatolarına uzanan bu seçki; kırmızı halıya çıkmayı hak ediyor.",
+    "descriptionEn": "Every wine carries the story of its soil. From fertile Urla through Anatolia’s ancient vineyards to prestigious estates around the world, this selection deserves the red carpet.",
+    "noteTr": "Kavımızda; Urla Bağ Yolu’nun ödüllü üreticileri ve Anadolu’nun kadim bağlarından, İspanya’ya ve hatta dünyanın prestijli şatolarına uzanan özel bir seçki var. Coğrafyalar değişse de kalite tutkusu aynı kalıyor.",
+    "noteEn": "Our cellar spans award-winning producers on the Urla Wine Route, Anatolia’s ancient vineyards, Spain and prestigious estates around the world. The geography changes; the passion for quality remains.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Urla Vourla 37.5 cl",
+        "nameEn": "Urla Vourla 37.5 cl",
+        "descriptionTr": "Boğazkere - Merlot - Syrah - Cabernet Sauvignon 2024",
+        "descriptionEn": "Boğazkere - Merlot - Syrah - Cabernet Sauvignon 2024",
+        "variants": [
+          {
+            "labelTr": "37.5 cl",
+            "labelEn": "37.5 cl",
+            "price": 1800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000045a"
+      },
+      {
+        "nameTr": "Urla Vourla",
+        "nameEn": "Urla Vourla",
+        "descriptionTr": "Boğazkere - Merlot - Syrah - Cabernet Sauvignon 2024",
+        "descriptionEn": "Boğazkere - Merlot - Syrah - Cabernet Sauvignon 2024",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 3100
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000045b"
+      },
+      {
+        "nameTr": "Urla Nexus II",
+        "nameEn": "Urla Nexus II",
+        "descriptionTr": "Merlot - Nero d’Avola - Cabernet Franc 2023",
+        "descriptionEn": "Merlot - Nero d’Avola - Cabernet Franc 2023",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 3600
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000045c"
+      },
+      {
+        "nameTr": "Urla Tempus",
+        "nameEn": "Urla Tempus",
+        "descriptionTr": "Merlot - Syrah - Cabernet Sauvignon - Cabernet Franc - Petit Verdot 2023\nConcours International de Lyon – Médaille d’Argent; IWSC – Silver Medal",
+        "descriptionEn": "Merlot - Syrah - Cabernet Sauvignon - Cabernet Franc - Petit Verdot 2023\nConcours International de Lyon – Médaille d’Argent; IWSC – Silver Medal",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 4600
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000045d"
+      },
+      {
+        "nameTr": "Usca Sonnet 58",
+        "nameEn": "Usca Sonnet 58",
+        "descriptionTr": "Öküzgözü - Cabernet Sauvignon 2023",
+        "descriptionEn": "Öküzgözü - Cabernet Sauvignon 2023",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 2200
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007e9"
+      },
+      {
+        "nameTr": "Usca Sonnet 76",
+        "nameEn": "Usca Sonnet 76",
+        "descriptionTr": "Cabernet - Merlot, Reserve 2022",
+        "descriptionEn": "Cabernet - Merlot, Reserve 2022",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 3600
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007ea"
+      },
+      {
+        "nameTr": "Hus",
+        "nameEn": "Hus",
+        "descriptionTr": "Boğazkere 2024",
+        "descriptionEn": "Boğazkere 2024",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 2400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007eb"
+      },
+      {
+        "nameTr": "Statera Vineyards",
+        "nameEn": "Statera Vineyards",
+        "descriptionTr": "Cabernet Sauvignon - Syrah 2025\nAWC Vienna 2026 Spring Tasting Gold Medal",
+        "descriptionEn": "Cabernet Sauvignon - Syrah 2025\nAWC Vienna 2026 Spring Tasting Gold Medal",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 2900
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007ec"
+      },
+      {
+        "nameTr": "Statera GSM",
+        "nameEn": "Statera GSM",
+        "descriptionTr": "Grenache - Syrah - Mourvèdre 2023",
+        "descriptionEn": "Grenache - Syrah - Mourvèdre 2023",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 3200
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007ed"
+      },
+      {
+        "nameTr": "Nif Bağları Reserve",
+        "nameEn": "Nif Bağları Reserve",
+        "descriptionTr": "Shiraz 2021",
+        "descriptionEn": "Shiraz 2021",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 10200
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000045e"
+      },
+      {
+        "nameTr": "Con Un Par",
+        "nameEn": "Con Un Par",
+        "descriptionTr": "Monastrell / İspanya",
+        "descriptionEn": "Monastrell / Spain",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 2000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000463"
+      },
+      {
+        "nameTr": "Chateau Purcari Nocturne",
+        "nameEn": "Chateau Purcari Nocturne",
+        "descriptionTr": "Rara Neagra de Purcari 2022",
+        "descriptionEn": "Rara Neagra de Purcari 2022",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 2600
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000464"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-00000000000e"
+  },
+  {
+    "nameTr": "Beyaz Şaraplar",
+    "nameEn": "White Wines",
+    "group": "drinks",
+    "descriptionTr": "Beyazın ferahlığından rosenin zarafetine, köpüklerin canlılığına... Geniş bir kadro, tek bir sahnede buluşuyor. Perde açılıyor — her kadehte farklı bir coğrafya, aynı ferahlık.",
+    "descriptionEn": "From the freshness of white to the elegance of rosé and the liveliness of bubbles, a wide cast meets on one stage. The curtain rises — a different region in every glass, the same refreshment.",
+    "noteTr": "Urla güneşinden İtalya kıyılarına uzanan ferah bir rota... Kadehlerimizde bazen Ege’nin yerel üzümleri, bazen dünyanın en zarif baloncukları var. Ortak noktaları ise damağınızda bıraktıkları o eşsiz ferahlık.",
+    "noteEn": "A refreshing route from the Urla sun to Italy’s coast. Our glasses hold local Aegean grapes or some of the world’s most elegant bubbles, sharing an unmistakably fresh finish.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Asmadan Vals",
+        "nameEn": "Asmadan Vals",
+        "descriptionTr": "Füme Blanc",
+        "descriptionEn": "Fumé Blanc",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 2800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000467"
+      },
+      {
+        "nameTr": "Lermonos Rindera",
+        "nameEn": "Lermonos Rindera",
+        "descriptionTr": "Bornova Misket",
+        "descriptionEn": "Bornova Misket",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 2400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000046f"
+      },
+      {
+        "nameTr": "Usca Sonnet 5",
+        "nameEn": "Usca Sonnet 5",
+        "descriptionTr": "Bornova Misket",
+        "descriptionEn": "Bornova Misket",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 3000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007ee"
+      },
+      {
+        "nameTr": "Urla Chardonnay 37.5 cl",
+        "nameEn": "Urla Chardonnay 37.5 cl",
+        "descriptionTr": "Chardonnay 2024",
+        "descriptionEn": "Chardonnay 2024",
+        "variants": [
+          {
+            "labelTr": "37.5 cl",
+            "labelEn": "37.5 cl",
+            "price": 2000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000469"
+      },
+      {
+        "nameTr": "Urla Chardonnay",
+        "nameEn": "Urla Chardonnay",
+        "descriptionTr": "Chardonnay 2025",
+        "descriptionEn": "Chardonnay 2025",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 3200
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000046a"
+      },
+      {
+        "nameTr": "Urla Sauvignon Blanc",
+        "nameEn": "Urla Sauvignon Blanc",
+        "descriptionTr": "Sauvignon Blanc 2025",
+        "descriptionEn": "Sauvignon Blanc 2025",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 3000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007ef"
+      },
+      {
+        "nameTr": "Urla Symposium Bornova Misket 50 cl",
+        "nameEn": "Urla Symposium Bornova Misket 50 cl",
+        "descriptionTr": "Symposium Bornova Misket 2025",
+        "descriptionEn": "Symposium Bornova Misket 2025",
+        "variants": [
+          {
+            "labelTr": "50 cl",
+            "labelEn": "50 cl",
+            "price": 2400
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000046b"
+      },
+      {
+        "nameTr": "Statera Vineyards Fumé Blanc",
+        "nameEn": "Statera Vineyards Fumé Blanc",
+        "descriptionTr": "Sauvignon Blanc 2025",
+        "descriptionEn": "Sauvignon Blanc 2025",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 3000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007f0"
+      },
+      {
+        "nameTr": "Nif Bağları Solaris",
+        "nameEn": "Nif Bağları Solaris",
+        "descriptionTr": "Solaris",
+        "descriptionEn": "Solaris",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 3000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000046c"
+      },
+      {
+        "nameTr": "Nif Bağları Viognier",
+        "nameEn": "Nif Bağları Viognier",
+        "descriptionTr": "Viognier",
+        "descriptionEn": "Viognier",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 3000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000046d"
+      },
+      {
+        "nameTr": "Chateau Purcari 1827",
+        "nameEn": "Chateau Purcari 1827",
+        "descriptionTr": "Traminer 2023 (Limited Edition)",
+        "descriptionEn": "Traminer 2023 (Limited Edition)",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 2600
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-00000000046e"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-00000000000f"
+  },
+  {
+    "nameTr": "Rose & Blush",
+    "nameEn": "Rosé & Blush",
+    "group": "drinks",
+    "descriptionTr": "Beyazın ferahlığından rosenin zarafetine, köpüklerin canlılığına... Geniş bir kadro, tek bir sahnede buluşuyor. Perde açılıyor — her kadehte farklı bir coğrafya, aynı ferahlık.",
+    "descriptionEn": "From the freshness of white to the elegance of rosé and the liveliness of bubbles, a wide cast meets on one stage. The curtain rises — a different region in every glass, the same refreshment.",
+    "noteTr": "Urla güneşinden İtalya kıyılarına uzanan ferah bir rota... Kadehlerimizde bazen Ege’nin yerel üzümleri, bazen dünyanın en zarif baloncukları var. Ortak noktaları ise damağınızda bıraktıkları o eşsiz ferahlık.",
+    "noteEn": "A refreshing route from the Urla sun to Italy’s coast. Our glasses hold local Aegean grapes or some of the world’s most elegant bubbles, sharing an unmistakably fresh finish.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Asmadan Gönülden",
+        "nameEn": "Asmadan Gönülden",
+        "descriptionTr": "Blush",
+        "descriptionEn": "Blush",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 1800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000470"
+      },
+      {
+        "nameTr": "MMG Şatomet",
+        "nameEn": "MMG Şatomet",
+        "descriptionTr": "Kara Misket",
+        "descriptionEn": "Kara Misket",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 2800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-0000000007f1"
+      },
+      {
+        "nameTr": "Nif Bağları",
+        "nameEn": "Nif Bağları",
+        "descriptionTr": "Aegean Blush",
+        "descriptionEn": "Aegean Blush",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 2000
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000472"
+      },
+      {
+        "nameTr": "Chateau Purcari Nocturne",
+        "nameEn": "Chateau Purcari Nocturne",
+        "descriptionTr": "Rosé de Purcari",
+        "descriptionEn": "Rosé de Purcari",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 2600
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000471"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000010"
+  },
+  {
+    "nameTr": "Köpüren",
+    "nameEn": "Sparkling Wines",
+    "group": "drinks",
+    "descriptionTr": "Beyazın ferahlığından rosenin zarafetine, köpüklerin canlılığına... Geniş bir kadro, tek bir sahnede buluşuyor. Perde açılıyor — her kadehte farklı bir coğrafya, aynı ferahlık.",
+    "descriptionEn": "From the freshness of white to the elegance of rosé and the liveliness of bubbles, a wide cast meets on one stage. The curtain rises — a different region in every glass, the same refreshment.",
+    "noteTr": "Urla güneşinden İtalya kıyılarına uzanan ferah bir rota... Kadehlerimizde bazen Ege’nin yerel üzümleri, bazen dünyanın en zarif baloncukları var. Ortak noktaları ise damağınızda bıraktıkları o eşsiz ferahlık.",
+    "noteEn": "A refreshing route from the Urla sun to Italy’s coast. Our glasses hold local Aegean grapes or some of the world’s most elegant bubbles, sharing an unmistakably fresh finish.",
+    "visible": true,
+    "items": [
+      {
+        "nameTr": "Castillo Perelada | Spain Cava",
+        "nameEn": "Castillo Perelada | Spain Cava",
+        "descriptionTr": "Cava / İspanya",
+        "descriptionEn": "Cava / Spain",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 4800
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000473"
+      },
+      {
+        "nameTr": "Cinzano Prosecco",
+        "nameEn": "Cinzano Prosecco",
+        "descriptionTr": "Prosecco",
+        "descriptionEn": "Prosecco",
+        "variants": [
+          {
+            "labelTr": "75 cl",
+            "labelEn": "75 cl",
+            "price": 5500
+          }
+        ],
+        "extras": [],
+        "id": "10000000-0000-4000-8000-000000000474"
+      }
+    ],
+    "id": "10000000-0000-4000-8000-000000000011"
+  }
+]

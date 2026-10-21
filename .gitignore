@@ -1,0 +1,51 @@
+# Dependencies and package-manager caches
+/node_modules/
+/.npm-cache/
+
+# Generated Next.js files and build output
+/.next/
+/out/
+/dist/
+/.open-next/
+/next-env.d.ts
+*.tsbuildinfo
+
+# Environment variables and local deployment credentials
+.env*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*.p12
+*.pfx
+/.vercel/
+/.wrangler/
+
+# Test reports and coverage (keep tests themselves versioned)
+/coverage/
+/playwright-report/
+/test-results/
+/blob-report/
+
+# Logs
+*.log
+
+# Temporary work, screenshots, and visual-reference captures
+/tmp/
+/.reference/
+
+# Local event records, credentials, sessions, and uploaded posters
+/.local/
+
+# Local editor state, operating-system files, and backup files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*.bak
+*.orig
+*.rej
+*~

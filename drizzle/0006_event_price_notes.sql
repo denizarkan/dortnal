@@ -1,0 +1,2 @@
+ALTER TABLE "dortnal"."events" ADD COLUMN "price_notes" text DEFAULT '' NOT NULL;--> statement-breakpoint
+ALTER TABLE "dortnal"."events" ADD CONSTRAINT "event_price_notes" CHECK (length("dortnal"."events"."price_notes") <= 2000);

@@ -1,0 +1,88 @@
+:where(.button) {
+  --magnetic-glow-x: 50%;
+  --magnetic-glow-y: 100%;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 32px 13px;
+  border: 0;
+  background-color: var(--button-surface);
+  background-image: url("/assets/images/marble.webp");
+  background-position: center;
+  background-size: cover;
+  background-blend-mode: multiply;
+  color: var(--text-inverse-strong);
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: inset 0 0 0px 1px var(--button-border), 0 4px 14px var(--shadow-button);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.button::before, .button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle var(--magnetic-glow-size) at var(--magnetic-glow-x) var(--magnetic-glow-y),
+    var(--magnetic-glow-color), transparent 33%
+  );
+  transition: opacity 250ms ease;
+}
+
+.button::before {
+  z-index: -1;
+  filter: blur(18px);
+}
+
+.button::after {
+  z-index: 1;
+  padding: 1px;
+  mask: linear-gradient(var(--palette-white) 0 0) content-box, linear-gradient(var(--palette-white) 0 0);
+  mask-composite: exclude;
+}
+
+.button svg { width: 24px; height: 24px; flex-shrink: 0; pointer-events: none; }
+.button:focus-visible { outline: 1px solid var(--magnetic-glow-color); outline-offset: 5px; }
+.button:focus-visible::before { opacity: .3; }
+.button:focus-visible::after { opacity: 1; }
+.button:active { background-color: var(--button-surface-active); }
+.button:disabled, .button[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { background-color: var(--button-surface-hover); box-shadow: inset 0 0 0px 1px var(--button-border-hover), 0 6px 20px var(--shadow-button-hover); }
+  .button:hover::before { opacity: .4; }
+  .button:hover::after { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .button::before, .button::after { transition: none; }
+}
+
+@media (max-width: 1280px) {
+  .button { 
+    font-size: 1.125rem;
+  }
+  .button svg { width: 20px; height: 20px; }
+}
+
+@media (max-width: 640px) {
+  .button {
+    min-height: 44px;
+    gap: 10px;
+    padding: 10px 20px;
+    font-size: 0.875rem;
+  }
+  .button svg { width: 18px; height: 18px; }
+}

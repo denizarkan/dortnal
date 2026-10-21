@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   reactStrictMode: true,
+  images: { loader: "custom", loaderFile: "./src/lib/static-image-loader.ts" },
   // Preserve the incoming URL so locale rewrites stay on the local server.
   skipProxyUrlNormalize: true,
   // Let OpenNext select the database driver's Workers-specific transport.

@@ -6,7 +6,7 @@ import { upcomingEvents } from "../../src/lib/events/model";
 const state = vi.hoisted(() => ({ cookies: new Map<string, string>(), host: "localhost:3000", user: null as null | { id: string }, active: false }));
 vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({
-  cookies: async () => ({ get: (name: string) => state.cookies.has(name) ? { value: state.cookies.get(name) } : undefined, set: (name: string, value: string) => state.cookies.set(name, value), delete: (name: string) => state.cookies.delete(name) }),
+  cookies: async () => ({ get: (name: string) => state.cookies.has(name) ? { value: state.cookies.get(name) } : undefined, getAll: () => [...state.cookies].map(([name, value]) => ({ name, value })), set: (name: string, value: string) => state.cookies.set(name, value), delete: (name: string) => state.cookies.delete(name) }),
   headers: async () => new Headers({ host: state.host }),
 }));
 vi.mock("next/navigation", () => ({ redirect: (url: string) => { throw new Error(`redirect:${url}`); } }));
@@ -185,6 +185,8 @@ describe.sequential("local event administration", () => {
   it("requires an active provisioned admin for hosted access, not just a login", async () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co"); vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
     expect(mode.adminMode()).toBe("hosted");
+    await expect(access.requireAdmin()).rejects.toThrow("unauthorized");
+    state.cookies.set("sb-project-auth-token", "test-session");
     await expect(access.requireAdmin()).rejects.toThrow("unauthorized");
     state.user = { id: "8a5a16c2-8798-4f98-8642-6e6aa0064271" };
     await expect(access.requireAdmin()).rejects.toThrow("unauthorized");

@@ -1,6 +1,7 @@
 # Cloudflare deployment
 
 This project deploys to Cloudflare Workers using the pinned OpenNext adapter.
+`cloudflare-worker.mjs` wraps the generated Worker with a public response cache.
 The Worker name is `dortnal` in `wrangler.jsonc`.
 
 ## Git-connected Cloudflare builds
@@ -124,7 +125,40 @@ with `dortnalurla@gmail.com` and the password created in Supabase. Check both th
 public menu and events before editing production content. A password reset
 email and a new media upload have not been verified by the database checks.
 
-The `IMAGES` binding enables Cloudflare's image processing for normal Next images.
-The gallery continues to serve its pre-optimized WebP variants directly.
-Cache storage is not provisioned automatically; the default adapter cache is
-used until a shared production cache is configured separately.
+## Public performance
+
+`scripts/optimize-images.mjs` generates responsive, content-hashed WebP variants
+before Next.js builds. The custom image loader serves them as static assets,
+avoiding CPU-heavy `/_next/image` requests. Generated files under
+`public/assets/optimized` are ignored and recreated in CI. Commit the source
+images, generator, and `src/generated/image-manifest.json` together. New uploads
+that are absent from the build manifest retain their original URLs. The
+`IMAGES` binding remains available for old image URLs.
+
+Bundled event videos have small checked-in poster images and `preload="none"`:
+they download when played. After replacing a bundled video, run
+`node scripts/create-video-posters.mjs` locally with Playwright Chromium installed
+and commit its generated poster files and manifest. The hero prefers WebM,
+starts after the initial page load, and pauses offscreen. Reduced-motion and
+data-saving preferences prevent automatic startup. Public links do not prefetch
+additional server-rendered pages in the background.
+
+The custom Worker uses Cloudflare's Cache API for an explicit list of public
+pages only. HTML and RSC responses have separate keys containing Next's router
+variation headers and the build ID. Only successful responses with no private
+cookies or unsupported `Vary` headers are stored. Admin, auth, API, POST/action,
+authenticated, and custom query-string requests bypass this cache.
+Signed-out admin requests also reject missing session cookies before constructing
+the Supabase client. A cookie's presence never authorizes access: Supabase
+identity verification and the active database admin grant remain required.
+
+Public responses expire after 60 seconds in each Cloudflare location. Admin
+changes remain immediate for signed-in users; other visitors can see the previous
+public content for up to 60 seconds. This cache is separate from Next's
+`revalidatePath`/`updateTag`, which do not purge edge copies. Browser responses
+remain private/uncached. No new paid resources are required. Cache misses still
+execute Next.js and can exceed the Free plan's 10 ms CPU budget; this reduces
+that workload but does not remove the plan limit. In the remote preview, cached
+public responses worked while an uncached `/admin` request still exceeded the
+CPU limit. Authenticated administration has not been tested with the owner's
+password. A persistent Next data cache is still not provisioned.

@@ -2,6 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
+import { hasSupabaseSessionCookie } from "./lib/auth/session-cookie";
 
 const localize = createMiddleware(routing);
 export default async function proxy(request: NextRequest) {
@@ -14,7 +15,7 @@ export default async function proxy(request: NextRequest) {
   }
   const isAdmin = /^\/(?:tr\/|en\/)?admin(?:\/|$)/.test(request.nextUrl.pathname);
   const refreshed: { name: string; value: string; options: CookieOptions }[] = [];
-  if (isAdmin && process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+  if (isAdmin && hasSupabaseSessionCookie(request.cookies.getAll()) && process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
     const client = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
       cookies: {
         getAll: () => request.cookies.getAll(),

@@ -17,6 +17,11 @@ export function RestaurantGallery({ photos, label }: Props) {
     let revealTimer: number | undefined;
     let started = false;
     let revealed = false;
+    let inView = false;
+    let disposed = false;
+    const imagesReady = Promise.all(
+      Array.from(element.querySelectorAll("img"), image => image.decode().catch(() => undefined)),
+    );
 
     function cancelDelay() {
       window.clearTimeout(revealTimer);
@@ -32,8 +37,9 @@ export function RestaurantGallery({ photos, label }: Props) {
       observer?.disconnect();
     }
 
-    function beginEntrance() {
-      if (!element) return;
+    async function beginEntrance() {
+      await imagesReady;
+      if (!element || disposed || started || revealed || !inView) return;
       const card = element.querySelector<HTMLElement>(".restaurant-food-image");
       if (!card) {
         showGallery();
@@ -59,6 +65,7 @@ export function RestaurantGallery({ photos, label }: Props) {
     function configureSpread() {
       observer?.disconnect();
       cancelDelay();
+      inView = false;
       if (preference.matches || started || revealed || !("IntersectionObserver" in window)) {
         showGallery();
         return;
@@ -67,7 +74,8 @@ export function RestaurantGallery({ photos, label }: Props) {
       element.dataset.spread = "pending";
       const threshold = Math.min(.3, window.innerHeight * .5 / element.offsetHeight);
       observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= threshold)) {
+        inView = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= threshold);
+        if (inView) {
           if (revealTimer === undefined) revealTimer = window.setTimeout(beginEntrance, 600);
         } else {
           cancelDelay();
@@ -80,6 +88,7 @@ export function RestaurantGallery({ photos, label }: Props) {
     preference.addEventListener("change", configureSpread);
     window.addEventListener("resize", configureSpread);
     return () => {
+      disposed = true;
       observer?.disconnect();
       cancelDelay();
       preference.removeEventListener("change", configureSpread);
@@ -93,7 +102,7 @@ export function RestaurantGallery({ photos, label }: Props) {
     <div ref={gallery} className="restaurant-gallery" role="region" aria-label={label}>
       {photos.map((photo) => (
         <div key={photo.src} className="restaurant-food-image">
-          <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 2000px) 396px, 20vw" />
+          <Image src={photo.src} alt={photo.alt} fill loading="eager" sizes="(min-width: 2000px) 396px, 20vw" />
         </div>
       ))}
     </div>

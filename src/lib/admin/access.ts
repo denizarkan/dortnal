@@ -6,6 +6,7 @@ import { getDb } from "@/db";
 import { adminAccess } from "@/db/schema";
 import { adminMode } from "./mode";
 import { readLocalStore, sessionHash } from "./local-store";
+import { hasSupabaseSessionCookie } from "../auth/session-cookie";
 export const LOCAL_COOKIE = "dortnal-local-admin";
 export class AdminError extends Error {
   constructor(public code: "unauthorized" | "conflict" | "missing" | "upload" | "storage") { super(code); }
@@ -26,6 +27,7 @@ export async function requireAdmin() {
     return { id: "local-owner", mode };
   }
   if (mode !== "hosted") throw new AdminError("unauthorized");
+  if (!hasSupabaseSessionCookie((await cookies()).getAll())) throw new AdminError("unauthorized");
   const supabase = await createClient();
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) throw new AdminError("unauthorized");

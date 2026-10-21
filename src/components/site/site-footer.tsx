@@ -33,13 +33,13 @@ export async function SiteFooter() {
       <div className={styles.details}>
         <div className={styles.identity}>
           <div className={styles.brandLockup}>
-            <Link href="/" className={styles.logo} aria-label={brand("homeLabel")}><Image src="/assets/logos/logo.png" alt={brand("logoAlt")} width={2758} height={617} sizes="(max-width: 640px) 250px, 300px" /></Link>
+            <Link prefetch={false} href="/" className={styles.logo} aria-label={brand("homeLabel")}><Image src="/assets/logos/logo.png" alt={brand("logoAlt")} width={2758} height={617} sizes="(max-width: 640px) 250px, 300px" /></Link>
             <p className={styles.tagline}>{t("tagline")}</p>
           </div>
         </div>
         <nav className={styles.navigation} aria-label={t("navigation")}>
           <p className={styles.columnTitle}>{t("explore")}</p>
-          <ul>{navigationItems.map(item => <li key={item.key}><Link href={item.href} aria-current={item.key === "home" ? "page" : undefined}>{nav(item.key)}</Link></li>)}</ul>
+          <ul>{navigationItems.map(item => <li key={item.key}><Link prefetch={false} href={item.href} aria-current={item.key === "home" ? "page" : undefined}>{nav(item.key)}</Link></li>)}</ul>
         </nav>
         <div className={styles.contact}>
           <p className={styles.columnTitle}>{t("contact")}</p>
@@ -49,7 +49,7 @@ export async function SiteFooter() {
       </div>
       <div className={styles.bottom}>
         <p className={styles.copyright}>© {year} Dörtnal. {t("rights")}</p>
-        <nav className={styles.legal} aria-label={t("legalNavigation")}>{legalDocuments.map(document => <Link key={document.key} href={document.href}>{t(document.key)}</Link>)}</nav>
+        <nav className={styles.legal} aria-label={t("legalNavigation")}>{legalDocuments.map(document => <Link prefetch={false} key={document.key} href={document.href}>{t(document.key)}</Link>)}</nav>
         <a href="#page-top" className={styles.topLink}>{t("backToTop")}<ArrowUp size={15} aria-hidden="true" /></a>
       </div>
     </div>

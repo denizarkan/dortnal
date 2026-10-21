@@ -21,10 +21,10 @@ export async function Hero() {
           <p className="hero-description">{t("description")}</p>
           <div className="hero-actions">
             <MagneticGlowButton asChild className="hero-button" glowColor="var(--button-glow-warm)">
-              <Link href="/reservations">{t("reservationButton")}<ArrowUpRight aria-hidden="true" /></Link>
+              <Link prefetch={false} href="/reservations">{t("reservationButton")}<ArrowUpRight aria-hidden="true" /></Link>
             </MagneticGlowButton>
             <MagneticGlowButton asChild className="hero-button">
-              <Link href="/events">{t("eventsButton")}<ArrowUpRight aria-hidden="true" /></Link>
+              <Link prefetch={false} href="/events">{t("eventsButton")}<ArrowUpRight aria-hidden="true" /></Link>
             </MagneticGlowButton>
           </div>
         </div>

@@ -33,10 +33,10 @@ export async function RestaurantSection() {
       />
       <div className="restaurant-actions">
         <MagneticGlowButton asChild className="restaurant-button">
-          <Link href="/restaurant">{nav("restaurant")}<ArrowUpRight aria-hidden="true" /></Link>
+          <Link prefetch={false} href="/restaurant">{nav("restaurant")}<ArrowUpRight aria-hidden="true" /></Link>
         </MagneticGlowButton>
         <MagneticGlowButton asChild className="restaurant-button">
-          <Link href="/menu">{nav("menu")}<ArrowUpRight aria-hidden="true" /></Link>
+          <Link prefetch={false} href="/menu">{nav("menu")}<ArrowUpRight aria-hidden="true" /></Link>
         </MagneticGlowButton>
       </div>
     </section>

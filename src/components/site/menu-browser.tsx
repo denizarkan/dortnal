@@ -1,4 +1,5 @@
 "use client";
+import staticImageLoader from "@/lib/static-image-loader";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
@@ -162,7 +163,7 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
             const content = menuText(item, locale);
             return <article className={section === "food" ? styles.foodCard : styles.drinkRow} key={item.id}>
               {item.imageUrl && <div className={styles.photo}>{/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.imageUrl} alt={content.name} width={600} height={600} loading="lazy" />
+                <img src={staticImageLoader({ src: item.imageUrl, width: 640 })} alt={content.name} width={600} height={600} loading="lazy" decoding="async" />
               </div>}
               <div className={styles.itemCopy}><h3>{content.name}</h3>{content.description && <p>{content.description}</p>}</div>
               <div className={styles.itemPrices}>{options(item.variants)}{item.extras.length > 0 && <div className={styles.extras}><h4>{t("extras")}</h4>{options(item.extras, true)}</div>}</div>

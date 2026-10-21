@@ -1,4 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
+import staticImageLoader from "@/lib/static-image-loader";
 import type { MenuItem, PriceOption } from "@/lib/menu/model";
 import { menuText } from "@/lib/menu/model";
 import { formatPrice } from "@/lib/events/model";
@@ -42,7 +43,7 @@ export function DrinkTable({ items, allItems, locale, headingId, itemHeading, pr
           <tr data-has-extras={item.extras.length > 0 || undefined}>
             <th scope="row" colSpan={standalonePrice ? columns.length + 1 : undefined}><div className={standalonePrice ? styles.standaloneDrinkPrice : undefined}><div className={styles.drinkIdentity}>
               {item.imageUrl && <div className={styles.photo}>{/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.imageUrl} alt={text.name} width={600} height={600} loading="lazy" />
+                <img src={staticImageLoader({ src: item.imageUrl, width: 640 })} alt={text.name} width={600} height={600} loading="lazy" decoding="async" />
               </div>}
               <div className={styles.itemCopy}><h3>{text.name}</h3>{text.description && <p>{text.description}</p>}</div>
             </div>{standalonePrice && <span>{formatPrice(standalonePrice.priceKurus, locale)}</span>}</div></th>

@@ -274,7 +274,7 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
   }
 
   const logo = (
-    <Link href="/" className="site-brand" aria-label={brand("homeLabel")} onClick={closeMenuImmediately}>
+    <Link prefetch={false} href="/" className="site-brand" aria-label={brand("homeLabel")} onClick={closeMenuImmediately}>
       <Image src="/assets/logos/logo.png" alt={brand("logoAlt")} width={2758} height={617} sizes="(min-width: 2560px) 345px, (max-width: 640px) 150px, 240px" preload />
     </Link>
   );
@@ -282,7 +282,7 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
   const languages = (
     <nav className="language-switch" aria-label={ui("languageNavigation")}>
       {(["tr", "en"] as const).map((value) => (
-        <Link key={value} href={navigationItems.find(item => item.href === pathname)?.href ?? legalDocuments.find(item => item.href === pathname)?.href ?? "/"} locale={value} lang={value} aria-label={language(value)} aria-current={locale === value ? "true" : undefined} onClick={closeMenuImmediately}>
+        <Link prefetch={false} key={value} href={navigationItems.find(item => item.href === pathname)?.href ?? legalDocuments.find(item => item.href === pathname)?.href ?? "/"} locale={value} lang={value} aria-label={language(value)} aria-current={locale === value ? "true" : undefined} onClick={closeMenuImmediately}>
           {language(value === "tr" ? "trShort" : "enShort")}
         </Link>
       ))}
@@ -311,7 +311,7 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
         </div>
         <nav className="navigation-list" aria-label={ui("mainNavigation")}>
           {navigationItems.map((item, index) => (
-            <Link key={item.key} href={item.href} onClick={closeMenuImmediately}>
+            <Link prefetch={false} key={item.key} href={item.href} onClick={closeMenuImmediately}>
               <span className="navigation-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <span>{nav(item.key)}</span>
               <ArrowUpRight size={25} strokeWidth={1} aria-hidden="true" />

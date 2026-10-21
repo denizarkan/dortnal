@@ -10,7 +10,7 @@ vi.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) 
 vi.mock("../../src/components/site/refresh-events", () => ({ RefreshEvents: () => null }));
 vi.mock("@/i18n/navigation", async () => {
   const { createElement, forwardRef } = await import("react");
-  return { Link: forwardRef<HTMLAnchorElement, ComponentProps<"a">>((props, ref) => createElement("a", { ...props, ref })) };
+  return { Link: forwardRef<HTMLAnchorElement, ComponentProps<"a"> & { prefetch?: boolean }>((props, ref) => { const { prefetch, ...anchor } = props; void prefetch; return createElement("a", { ...anchor, ref }); }) };
 });
 
 describe("public admission notes", () => {

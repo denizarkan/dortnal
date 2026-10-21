@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Preserve the incoming URL so locale rewrites stay on the local server.
   skipProxyUrlNormalize: true,
+  // Let OpenNext select the database driver's Workers-specific transport.
+  serverExternalPackages: ["postgres"],
+  outputFileTracingIncludes: {
+    "/*": ["./node_modules/postgres/cf/**/*"],
+  },
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
 };
 

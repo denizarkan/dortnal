@@ -6,6 +6,11 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "keep_vars": true,
   "minify": true,
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://dortnal.dortnalurla.workers.dev",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://zmoxlzrvlnffolmvwsyd.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_MT8UpPmx6JZn1qC7Ja2_qA_w3wyRt5b"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -14,6 +19,9 @@
     { "binding": "WORKER_SELF_REFERENCE", "service": "dortnal" }
   ],
   "images": { "binding": "IMAGES" },
+  "hyperdrive": [
+    { "binding": "HYPERDRIVE", "id": "484f306ecea440dd8b481ddcf3af4341" }
+  ],
   "build": { "command": "npm run build:cloudflare" },
   "observability": { "enabled": true }
 }

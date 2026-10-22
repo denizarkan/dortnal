@@ -1,96 +1,100 @@
-# Event ticket coupon refinement — 2026-10-19
+# Homepage iteration 2 — 2026-10-22
 
-Source visual truth: C:/Users/Deniz/Desktop/f717ebd6b753c4661b81da38bc8ab84b.jpg, attached coupon reference (displayed at 736 x 1041 pixels). The selected details are a thick colored coupon frame, rounded cream panels, uppercase condensed titles, a pale dashed tear-off seam, paired large notches and repeating small edge perforations. The existing event title, date label/value and time label/value remain the informational content.
+final result: passed
 
-Implementation: src/components/site/upcoming-events.tsx, src/components/site/upcoming-events.module.css, and the ticket font variable in src/app/[locale]/layout.tsx. Existing event descriptions, admission notes, CTAs, poster media and event-list layout are retained.
+Latest owner-requested adjustment: hero poster removed and muted autoplay enabled. Browser verification confirmed no poster attribute, active automatic playback, looping, and working pause/resume controls. The design-comparison screenshots below predate this playback-only adjustment. Existing reduced-motion and data-saving preferences remain respected.
 
-Palette mapping: longNights coral/cobalt; filmTherapy periwinkle/red; karaoke teal/coral; longTable ochre/olive; special plum. The event's stored eventType selects the palette; the special palette is also the default. Barlow Condensed 800 is self-hosted by next/font and scoped through --font-ticket; other typography is unchanged. Decorative stars use the installed icon library and are hidden from assistive technology. The coupon outline and cream panels are native component CSS. Reference illustrations and barcode content are outside the user-specified title/date/time content.
+## Target and source evidence
 
-Implementation screenshot: not captured. The in-app browser was unavailable. The user explicitly selected "Implement without a browser preview" when asked about direct local browser verification. No Playwright browser check, browser screenshot, or visual comparison was performed for this iteration. Previous .local/ticket screenshots predate this change and do not verify it.
+User feedback: the first implementation did not follow https://www.labellevilloise.com/ closely enough. This iteration treats its composition and section proportions as the visual target, while retaining Dörtnal copy, palette, photography, contact information and event records.
 
-Viewport and density: not measured for this iteration. The implemented responsive rule moves the stub below the main panel at 1000 CSS px and narrower; this is code intent, not browser-verified behavior. Native implementation pixel dimensions, normalization, matching-state full-view comparison and focused-region comparison are unavailable.
+Reference evidence:
+- .local/iteration-2/reference-top.png — fresh desktop capture, 1440 × 1000.
+- .local/iteration-2/reference-mobile.png — fresh mobile capture, 390px wide.
+- .local/iteration-2/reference-measurements.json — fresh element bounds and typography measurements.
+- .local/labellevilloise-desktop.png — complete same-day reference capture, 1440 × 6292. Used for the full-page and programme comparisons because the newer full-page capture contains several failed remote images. The complete capture's illustrations and posters were opened and reviewed, rather than treating missing remote images as empty design panels.
+- .local/iteration-2/reference-programme-complete.png — complete reference programme crop, 1289 × 781.
 
-Required fidelity surfaces:
-- Fonts/typography: condensed uppercase Barlow Condensed 800 is configured; final glyph appearance, wrapping and fallback behavior are visually unverified.
-- Spacing/layout rhythm: colored outer frame, cream panel insets, seam and notches are implemented; clipping, masking, panel balance and responsive spacing are visually unverified.
-- Colors/tokens: all five event types have explicit frame/title tokens; visible palette accuracy and rendered contrast are unverified.
-- Image quality/asset fidelity: existing event media is preserved. No raster illustration is added; stars use the existing icon library. Edge masks and panel surfaces require visual verification.
-- Copy/content: server-rendered content retains one event title and labeled schedule values; the existing rendering tests pass.
+Implementation: http://127.0.0.1:3000/ and /en.
+- .local/iteration-2/home-top-final.png — 1440 × 1000.
+- .local/iteration-2/home-full-final.png — full desktop page, 1440px wide.
+- .local/iteration-2/home-mobile-top-final.png — 390 × 844.
+- .local/iteration-2/home-mobile-final.png — full mobile page, 390px wide.
+- .local/iteration-2/mobile-menu-final.png — open mobile navigation.
+- .local/iteration-2/home-en-mobile-final.png — corrected three-line English heading.
 
-Technical verification: production build, TypeScript, lint, and all 62 unit/integration tests passed. CSS parsing confirms five explicit event-type palettes. These checks are not a visual QA pass.
+Captures use deviceScaleFactor 1. Equal desktop/mobile viewport comparisons require no density conversion. Final implementation screenshots use NORMAL motion preferences: the homepage intentionally opens on its real venue-photo poster, with stage-video playback available from the play button. This is not a reduced-motion-only presentation.
 
-Findings: [P2 verification gap] Source-to-implementation comparison cannot be completed without an implementation capture. This is an unverified fidelity state, not a confirmed visual defect. The user chose implementation without browser preview; do not request browser permission again unless the user asks for visual verification.
+Combined inputs opened and reviewed:
+- .local/iteration-2/comparison-top-final.png — source left, implementation right, each 1440 × 1000.
+- .local/iteration-2/comparison-mobile-final.png — source left, implementation right, each 390 × 844.
+- .local/iteration-2/comparison-programme-final.png — focused portrait-poster, type, controls and spacing comparison. Each panel is 1289px wide, top aligned.
+- .local/iteration-2/comparison-full-final.png — complete pages at 600px width each, top aligned. Empty canvas below the shorter page is comparison padding.
 
-Comparison history: the earlier cream/burgundy ticket was revised to the newly supplied coupon reference. No rendered comparison or post-fix capture exists for this iteration.
+## Findings and iteration history
 
-Implementation checklist: code and technical checks complete; browser comparison intentionally omitted under the user's explicit instruction. No sharing or deployment was requested or performed.
+No actionable P0/P1/P2 findings remain for this iteration's homepage implementation. Owner design acceptance is separate from these implementation checks.
 
-final result: blocked
+1. P1, first implementation: split heading/drawing hero, two-row navigation, plain rails, dense event cards and a separate photo-card section drifted from the source. Rebuilt as one 60px header, panoramic scene, centered three-line display heading, one full-width media area, a portrait-poster carousel, four alternating rows and a separate lights/courtyard/contact sequence. Evidence: comparison-top-final and comparison-full-final.
+2. P2, artwork: the first new panorama had a tall building clipped behind the header. Regenerated it as a shallow arrangement of plants, bentwood chairs, pendant lamps and a small horse figure, with deliberate transparent padding. Evidence: home-top-a versus home-top-final.
+3. P2, event imagery: generic fallback photographs lacked the source's poster identity. Extended the existing video-poster script to index public local event media, producing actual first-frame covers. The carousel retains real dates and titles and links into the existing programme. Evidence: comparison-programme-final.
+4. P2, tablet header: logo and menu overlapped at 1024px. Increased the first grid cell's allocation below 1200px. Retested both languages at 1024px; no overlap.
+5. P2, mobile English wrapping: the longer English heading wrapped to four lines. Applied a language-specific mobile type size. Both 320px and 390px English headings now use three lines without overflow.
+6. P2, hero media: large embedded lettering in the high-resolution event promos became cropped in a wide background. The opening uses a sharp real venue photo; clean stage footage plays on demand. Promotional clips remain in their programme context. Controls were tested for play and pause.
+7. P2, lower rows: an intrinsic photo height stretched the last editorial row. Positioned the photo within the row's measured bounds. Moved the long location heading to the spacious contact section, giving the invitation row the shorter existing heading.
 
----
+Earlier captures are retained as home-top-a, home-full-a, home-top-b and home-full-b in .local/iteration-2. The former report is preserved as .local/iteration-2/design-qa-v1.md.
 
-# Menu category tabs design QA — 2026-10-17
+## Measured desktop layout
 
-Source visual truth: the latest attached `11.jpg` (`c:/Users/Deniz/Desktop/11.jpg`), showing muted labels, a fine baseline and a thicker underline under the active category. This new attachment replaces the earlier image with the same filename and supersedes the outlined design from `12.jpg`. The earlier `#BFA98D` accent preference is retained for the active underline.
+At 1440 × 1000, implementation measurements:
+- Main content x=68, width=1289px: matches the source frame.
+- Illustrated frame begins y=418px: source approximately 418px.
+- Intro height 361px: matches the source.
+- Full-width media starts y=779px, height 615px: matches the source.
+- Programme starts y=1394px; its height is approximately 789px versus 781px in the complete reference. This small difference comes from Dörtnal date/title content.
+- First alternating row begins approximately y=2183px versus y=2175px in the reference.
 
-Implementation: `src/components/site/menu-browser.tsx` and `src/components/site/menu.module.css`, available at `/menu` and `/en/menu`. Food icons follow the owner's mapping: Soup, Fence, Salad, Flame, Pizza and CakeSlice. Desktop shows icons above labels; mobile hides the visual labels while retaining localized accessible names and titles. The navigation uses six equal grid columns, with additional categories wrapping onto new rows and no horizontal scrolling. Drink categories have corresponding Lucide icons; custom categories use a food/drink fallback. Category anchor navigation and the selected state are retained. A ResizeObserver measures the sticky controls so section jumps clear the header even when categories wrap.
-
-Implementation screenshot: unavailable. Browser discovery returns no connected browsers, so no rendered viewport, pixel dimensions, density normalization, full-view comparison or focused comparison is available. The target state is a selected category with its corresponding menu section reached through the link.
-
-Required fidelity surfaces—typography, spacing, colors, asset quality and content—remain unverified against a rendered capture. Icons come from the installed Lucide library as explicitly requested; no image assets or custom SVG drawings were introduced. Existing menu content is retained. No visual pass is claimed from code or HTTP checks.
-
-Technical verification: TypeScript and targeted lint passed; all 10 menu tests passed. Both language routes return HTTP 200 with all six requested food icons, six localized accessible link labels and one active category in server-rendered markup. CSS parsing passed. Browser click/scroll behavior, console errors, mobile rendering and screenshot comparison remain unverified.
-
-Comparison history: the gray strip was first replaced by outlined tabs, then superseded by the latest underline reference with icon-over-label layout and mobile icon-only navigation. Rendered comparison remains blocked by the unavailable browser. Capture the category navigation at desktop and mobile sizes, compare the active underline with the latest reference, and verify icon layout, mobile fit and category jumps before marking visual QA passed. Earlier manifesto evidence below is historical and does not verify this change.
-
-final result: blocked
-
----
-
-# Manifesto section design QA
-
-**Brand update — 2026-10-17:** The owner removed the background image. Page surfaces use the existing brand color; navigation and restaurant surfaces retain their configured marble treatment. The generated texture remains deleted. The comparisons below document the earlier reference-matching iteration.
-
-Date: 2026-10-08
-
-## Source and evidence
-
-- Primary visual truth: the user's attached below-hero reference (original 2490 × 1017, displayed in chat at 2048 × 836), with the user's requested Dörtnal photograph and replacement Turkish text.
-- Supporting source capture: `.reference/manifesto-reference.png`, Qissa's corresponding section at a 2490 × 1017 CSS viewport, deviceScaleFactor 1. The element capture is 2490 × 945; header chrome was hidden for a section-only comparison.
-- Implementation: `.reference/manifesto-wide.png`, 2490 × 1013 at the same CSS width/density. The height follows the supplied screenshot's larger bottom space.
-- Full comparison: `.reference/manifesto-comparison.png`. Source is on the left, implementation on the right; both are downsampled 50% without stretching. Blank lower space is padded only for alignment.
-- Focused native-pixel typography comparison: `.reference/manifesto-type-comparison.png`, 780 × 580 source/implementation regions placed together.
-- Additional evidence: `.reference/manifesto-desktop.png` (1440 CSS width), `.reference/manifesto-mobile.png` (390 CSS width), and `.reference/manifesto-english.png`.
-- State: section scrolled into view; optimized photo decoded and fonts loaded. Both locale pages rendered with no browser page errors and no horizontal overflow.
-
-## Comparison history
-
-1. Initial full/focused comparisons found overly strong decorative speckles and heavier/looser text than the reference (P2). Reduced texture-layer opacity, loaded the existing Cormorant Garamond as a variable font, matched its 340 display weight, and matched Manrope body text at 20.48px / 1.6 leading.
-2. The revised wide heading left a final-word widow (P2). Capped the desktop heading at 55px and balanced the text while retaining the owner's explicit logical line break.
-3. Recaptured and compared the final layout and focused typography together with the source. The heading now forms three balanced desktop lines, and all copy remains visible. Mobile uses a stacked portrait image and text.
+Later row heights follow actual Turkish/English copy. They preserve the two equal columns, alternating picture placement, divider treatment and 60px/80px desktop text padding.
 
 ## Required fidelity surfaces
 
-- **Fonts/typography:** Cormorant Garamond display and Manrope body match the reference families. Display weight and body leading are matched. The 55px display cap intentionally adapts the longer Turkish headline; mobile uses readable responsive sizes. No truncation or final-word widow at the target desktop size.
-- **Spacing/layout:** centered 1410px grid; roughly 590 × 737 portrait image; 110px column gap; rounded 11px image corners; vertically centered copy. Padding follows the provided attachment. Mobile stacks the image above the copy without overflow.
-- **Colors/tokens:** deep navy #0b1230, ivory heading, muted body text, restrained gold eyebrow, and subtle static decorative texture. No animation was added to this content section.
-- **Image quality/assets:** real `dortnal_main_01.jpg` is used unchanged as the source, with responsive optimization and a 4:5 display crop preserving the facade and tables. The texture is a small raster asset; no CSS/SVG asset approximation was used.
-- **Copy/content:** exact supplied Turkish headline and paragraph, including punctuation and logical line break; English translation and both image-alt strings live in i18n. The descriptive manifesto eyebrow replaces the reference's Qissa label. Reference prose and quote were intentionally not copied.
+- Fonts and typography: Archivo Black replaces the first pass's ordinary Google Sans display headings and approximates the reference's broad, heavy caps. It is loaded through next/font and scoped to the homepage. Google Sans remains body text. Turkish/English headings retain three lines at tested mobile sizes. The reference's proprietary Chaney font is not bundled.
+- Spacing and layout: one rounded-bottom boxed header, shallow panorama, framed centered heading, wide media, horizontal portrait carousel with partial next tile, alternating half-width rows, ornamental base, hanging lights and a spacious two-column information area. Four combined comparison inputs were reviewed.
+- Colors and tokens: Dörtnal cream, paper, wine, burgundy, rose and gold-family tokens replace the source's white/pink/coral. This is required by the user. Color checks report no raw CSS colors or token cycles.
+- Image quality: four new transparent generated assets provide the shallow panorama, repeating columns, festoon lights and stage drawing. Existing façade/table drawings derive from real Dörtnal photos. Real event-video frames supply poster identity. Wide opening photography stays sharp; the existing lower-resolution stage clip is user-initiated. No CSS/SVG replacement drawings or reference-site artwork are included.
+- Copy/content: original homepage, restaurant, manifesto, stage, signature events, footer and contact text is retained with a different hierarchy. Upcoming dates/times/titles come from the existing repository. No source-site French content or invented programme entries were introduced.
 
-## Findings and follow-up
+## Interaction and responsive verification
 
-No actionable P0/P1/P2 findings remain.
+- Turkish and English checked at 320, 390, 768, 1024, 1440 and 1920px. No horizontal document overflow or header overlap after fixes.
+- English mobile headings rechecked at 320/390 after the type adjustment: three lines.
+- Next carousel button moves approximately one card; previous returns to zero. Buttons update enabled/disabled states. Swipe/native scroll is available on mobile.
+- Menu opens, closes with Escape and returns focus to its trigger; modal navigation retains the new display type and palette.
+- Locale switch reaches /en and updates html lang.
+- Hero remains on its venue poster initially under normal preferences; manual play and pause work.
+- Existing events, venue, reservation, menu, story, contact and legal destinations remain linked. No external messages or bookings submitted.
+- Final images loaded successfully. Fresh-page browser checks recorded no page or console errors. A transient Fast Refresh hook-dependency warning during development disappeared on a clean reload.
 
-- P3: decorative speck placement/size is an original approximation of the reference's quiet texture, rather than a pixel-identical pattern.
-- Intentional substitutions: the owner-supplied photo and Dörtnal copy replace the reference photo/prose. The longer heading and shorter body produce different text wrapping and overall text-block height.
-- This is an editorial section with no new interactive controls. Existing navigation/hero controls were not changed. Scroll, photo loading, both locale renders, and desktop/mobile layout were checked.
+## Automated validation
 
-## Verification and implementation checklist
+- npm run build:next: production build and TypeScript passed.
+- npm run lint: passed, including all shared color checks.
+- npm test: all 18 files and 97 tests passed.
+- node scripts/create-video-posters.mjs: 12 real-video covers indexed successfully.
+- node scripts/optimize-images.mjs: new art variants generated successfully.
+- git diff --check: passed.
 
-- [x] Section directly follows the hero.
-- [x] Original selected photograph, exact Turkish copy, English translation, and alt text integrated.
-- [x] Full and focused side-by-side comparisons completed after fixes.
-- [x] Desktop/mobile/English captures inspected; no overflow or page errors.
-- [x] ESLint and final production build including TypeScript pass; translation-contract tests pass.
+## Checklist
 
-final result: passed
+- [x] Re-study and measure the live reference.
+- [x] Replace the first composition with the source's structure.
+- [x] Generate and inspect the missing decorative art.
+- [x] Use real event covers and a functioning portrait carousel.
+- [x] Compare full page, top viewport, mobile and programme together with the source.
+- [x] Fix the identified responsive, artwork and media issues.
+- [x] Complete automated validation.
+
+## Remaining differences
+
+Dörtnal's palette, business content, images and drawings are intentional requirements. Archivo Black is a freely available substitute for the source's display font. Stage-video playback is on demand because the available wide-use footage is low resolution and other event promos have embedded poster lettering. Existing interior destination pages are outside this homepage iteration.

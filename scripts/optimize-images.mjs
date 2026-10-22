@@ -14,7 +14,7 @@ await mkdir(join(root, "src/generated"), { recursive: true });
 const manifest = {};
 let generated = 0;
 let originals = 0;
-for (const folder of ["images", "logos", "videos"]) {
+for (const folder of ["images", "logos", "videos", "illustrations"]) {
   for (const file of (await readdir(join(assets, folder))).sort()) {
     if (!/\.(jpe?g|png|avif|webp)$/i.test(file)) continue;
     originals++;

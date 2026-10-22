@@ -293,7 +293,7 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
     <>
       <header ref={header} className="site-header">
         {revealOnScroll && <div className="site-header-shade" aria-hidden="true" />}
-        <button ref={trigger} type="button" className="menu-toggle" onClick={openMenu} aria-expanded={open} aria-controls="site-navigation">
+        <button ref={trigger} type="button" className="menu-toggle" onClick={openMenu} aria-label={ui("menu")} aria-expanded={open} aria-controls="site-navigation">
           <Menu size={22} strokeWidth={1.5} aria-hidden="true" />
           <span>{ui("menu")}</span>
         </button>
@@ -303,7 +303,7 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
       <dialog ref={dialog} id="site-navigation" className="navigation-dialog" data-state={phase} aria-label={ui("mainNavigation")} onKeyDown={keepFocusInMenu} onCancel={(event) => { event.preventDefault(); closeMenu(); }} onClose={() => { cancelReveal(); restorePageScroll(); closing.current = false; setPhase("closed"); trigger.current?.focus({ preventScroll: true }); }}>
         <div ref={surface} className="navigation-surface" aria-hidden="true" />
         <div className="navigation-dialog-header">
-          <button type="button" className="menu-toggle" onClick={closeMenu} autoFocus>
+          <button type="button" className="menu-toggle" onClick={closeMenu} aria-label={ui("close")} autoFocus>
             <X size={22} strokeWidth={1.5} aria-hidden="true" /><span>{ui("close")}</span>
           </button>
           {logo}

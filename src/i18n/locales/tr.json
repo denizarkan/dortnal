@@ -401,5 +401,19 @@
       "externalHeading": "Dış bağlantılar ve kapsam",
       "externalBody": "Instagram ve harita gibi dış hizmetler kendi kullanım koşullarına tabidir. İşletmenin resmî bilgileri ve bu metnin kapsamı nihai yayımdan önce tamamlanacaktır."
     }
+  },
+  "Homepage": {
+    "headingLead": "Urla Sanat Sokağı’nda eşsiz bir",
+    "headingMain": "Gastropub, Mahalle Meyhanesi ve Etkinlik Mekanı",
+    "facadeAlt": "Dörtnal’ın köşe binası, çatı terası ve sokak masalarının bordo mürekkeple çizimi",
+    "signatureAlt": "Dörtnal Sahne — {name}",
+    "quickNavigation": "Dörtnal’a hızlı erişim",
+    "skipLink": "Ana içeriğe geç",
+    "venuePhotoAlt": "Dörtnal’ın köşe binası, açık çatı terası ve Sanat Sokağı’na açılan masaları",
+    "headingLineOne": "Gastropub,",
+    "headingLineTwo": "Mahalle Meyhanesi",
+    "headingLineThree": "ve Etkinlik Mekanı",
+    "previousEvents": "Önceki etkinlikler",
+    "nextEvents": "Sonraki etkinlikler"
   }
 }

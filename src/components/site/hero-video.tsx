@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import staticImageLoader from "@/lib/static-image-loader";
 
-export function HeroVideo() {
+export function HeroVideo({ poster = "/assets/images/dortnal_venue_16.jpg", src = "/assets/videos/uploaded_9626afe00e48df736d796465.mp4", autoPlay = true }: { poster?: string | null; src?: string; autoPlay?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const manualPlayback = useRef(false);
   const userPaused = useRef(false);
@@ -14,16 +14,13 @@ export function HeroVideo() {
   const t = useTranslations("Interface");
 
   useEffect(() => {
+    if (!autoPlay) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (preference.matches || connection?.saveData) return;
-    let timer: ReturnType<typeof setTimeout>;
-    // Paint the poster and finish critical resources before downloading video.
-    const start = () => { timer = setTimeout(() => setReady(true), 500); };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => { clearTimeout(timer); window.removeEventListener("load", start); };
-  }, []);
+    const frame = window.requestAnimationFrame(() => setReady(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [autoPlay]);
 
   useEffect(() => {
     const media = video.current;
@@ -57,9 +54,8 @@ export function HeroVideo() {
 
   return (
     <>
-      <video ref={video} className="hero-video" muted loop playsInline poster={staticImageLoader({ src: "/assets/videos/hero-poster.jpg", width: 1280 })} preload="none" aria-hidden="true" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}>
-        <source src={ready ? "/assets/videos/hero_temp.webm" : undefined} type="video/webm" />
-        <source src={ready ? "/assets/videos/hero.mp4" : undefined} type="video/mp4" />
+      <video ref={video} className="hero-video" autoPlay={autoPlay && ready} muted loop playsInline poster={poster ? staticImageLoader({ src: poster, width: 1280 }) : undefined} preload={autoPlay ? "auto" : "none"} aria-hidden="true" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+        <source src={ready ? src : undefined} type="video/mp4" />
       </video>
       <button type="button" className="video-toggle" onClick={togglePlayback} aria-label={playing ? t("pauseVideo") : t("playVideo")} title={playing ? t("pauseVideo") : t("playVideo")}>
         {playing ? <Pause size={16} strokeWidth={1.5} aria-hidden="true" /> : <Play size={16} strokeWidth={1.5} aria-hidden="true" />}

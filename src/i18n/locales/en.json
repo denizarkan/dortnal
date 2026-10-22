@@ -401,5 +401,19 @@
       "externalHeading": "External links and scope",
       "externalBody": "External services such as Instagram and maps have their own terms. The business’s legal details and the scope of these terms will be completed before final publication."
     }
+  },
+  "Homepage": {
+    "headingLead": "On Urla Art Street",
+    "headingMain": "A unique gastropub, neighbourhood tavern and event venue",
+    "facadeAlt": "Burgundy ink drawing of Dörtnal’s corner building, rooftop terrace and street tables",
+    "signatureAlt": "Dörtnal Stage — {name}",
+    "quickNavigation": "Explore Dörtnal",
+    "skipLink": "Skip to content",
+    "venuePhotoAlt": "Dörtnal’s corner building, open rooftop terrace and tables on Art Street",
+    "headingLineOne": "A unique gastropub,",
+    "headingLineTwo": "neighbourhood tavern",
+    "headingLineThree": "and event venue",
+    "previousEvents": "Previous events",
+    "nextEvents": "Next events"
   }
 }

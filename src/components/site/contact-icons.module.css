@@ -1,0 +1,25 @@
+.icons {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  justify-content: start;
+  align-items: center;
+  gap: 16px;
+}
+
+.icons > a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.icons img {
+  max-width: 100%;
+  height: auto;
+}
+
+.icons > a:any-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}

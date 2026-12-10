@@ -19,7 +19,7 @@ describe("menu content and validation", () => {
     for (const item of menu.items) {
       expect(itemInputSchema.safeParse(item).success, item.nameTr).toBe(true);
       expect(menu.categories.some(category => category.id === item.categoryId)).toBe(true);
-      expect(item.imageUrl).toBe("");
+      expect(item).not.toHaveProperty("imageUrl");
       for (const option of item.variants) expect(option.priceKurus).toBeGreaterThan(0);
     }
     expect(new Set([...menu.categories, ...menu.items].map(record => record.id)).size).toBe(223);
@@ -60,10 +60,11 @@ describe("menu content and validation", () => {
     expect(itemInputSchema.safeParse({ ...item, extras: [{ labelTr: "Peynir", labelEn: "", priceKurus: 5000 }] }).success).toBe(false);
     expect(itemInputSchema.safeParse({ ...item, nameEn: " " }).success).toBe(false);
   });
-  it("accepts safe uploaded images and rejects videos, scripts and remote URLs", () => {
+  it("accepts old item data while discarding the obsolete image field", () => {
     const item = createSourceMenu().items[0];
-    for (const imageUrl of ["/api/local-posters/80000000-0000-4000-8000-000000000001.png", "/assets/images/menu/dish.avif", "https://test.public.blob.vercel-storage.com/events/image.jpg"]) expect(itemInputSchema.safeParse({ ...item, imageUrl }).success).toBe(true);
-    for (const imageUrl of ["javascript:alert(1)", "/assets/images/../secret.jpg", "https://example.com/photo.jpg", "/api/local-posters/80000000-0000-4000-8000-000000000001.mp4"]) expect(itemInputSchema.safeParse({ ...item, imageUrl }).success).toBe(false);
+    const parsed = itemInputSchema.parse({ ...item, imageUrl: "/assets/images/menu/dish.avif" });
+    expect(parsed).not.toHaveProperty("imageUrl");
+    expect(parsed.variants).toEqual(item.variants);
   });
   it("hides categories with their items and retains independent item visibility", () => {
     const menu = createSourceMenu();
@@ -85,10 +86,10 @@ describe("menu content and validation", () => {
     expect(output).toContain(menuText(item, locale).name);
     expect(output).toContain(locale === "en" ? "Complete description &lt;script&gt;" : "Tam açıklama &lt;script&gt;");
     expect(output).not.toContain("<script>");
-    expect(output).toContain('role="tab"'); expect(output).toContain('role="tabpanel"');
-    expect(output).toContain(locale === "en" ? "Food" : "Yemekler");
-    const titles = locale === "en" ? ["Cult Cocktails", "Shots", "Gin", "Vodka", "Cognac"] : ["Kült Kokteyller", "Shotlar", "Cinler", "Votkalar", "Konyaklar"];
-    const headings = [...output.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/g)].map(match => match[1]);
+    expect(output.match(/<button\b/g)).toHaveLength(1);
+    expect(output).toContain(`aria-controls="menu-panel-drinks">${locale === "en" ? "Drinks" : "İçecekler"}</button>`);
+    const titles = ["Cult Cocktails", "Shots", "Gin", "Vodka", "Cognac"];
+    const headings = [...output.matchAll(/<h3\b[^>]*>(.*?)<\/h3>/g)].map(match => match[1]);
     expect(headings).toEqual(expect.arrayContaining(titles));
     expect(output).toContain("500");
     expect(output).toContain("/assets/menus/menu-allergens-nutrition.pdf");

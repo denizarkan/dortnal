@@ -56,6 +56,7 @@ export function EventForm({ event, locale, mode }: { event?: EventRecord; locale
       posterUrl: event?.posterUrl ?? "", weekly, recurrenceEnabled: event?.recurrenceEnabled ?? true,
       endNextDay: endTime < startTime, priceKurus: parsePrice(String(formData.get("price") ?? "")),
       priceNotes: String(formData.get("priceNotes") ?? ""),
+      ticketUrl: String(formData.get("ticketUrl") ?? ""),
     };
     const checked = eventInputSchema.safeParse({ ...input, posterUrl: file ? "/assets/images/upload.png" : input.posterUrl });
     if (!checked.success) { const fields = checked.error.issues.map(issue => String(issue.path[0])); setBadFields(fields); setError(t("errors.invalid")); return; }
@@ -117,6 +118,7 @@ export function EventForm({ event, locale, mode }: { event?: EventRecord; locale
               <header><span className={styles.step}>04</span><h2>{t("priceTitle")}</h2></header>
               <label className={styles.field}>{t("price")} <small>{t("optional")}</small><input name="price" inputMode="decimal" placeholder="2500" defaultValue={event?.priceKurus != null ? String(event.priceKurus / 100) : ""} aria-invalid={fieldInvalid("priceKurus")} /><small>{t("priceHint")}</small></label>
               <label className={styles.field}>{t("priceNotes")} <small>{t("optional")}</small><textarea name="priceNotes" rows={4} maxLength={2000} defaultValue={event?.priceNotes ?? ""} aria-invalid={fieldInvalid("priceNotes")} aria-describedby="price-notes-hint" /><small id="price-notes-hint">{t("priceNotesHint")}</small></label>
+              <label className={styles.field}>{t("ticketUrl")} <small>{t("optional")}</small><input name="ticketUrl" type="url" maxLength={2048} placeholder="https://" defaultValue={event?.ticketUrl ?? ""} aria-invalid={fieldInvalid("ticketUrl")} /></label>
             </section>
           </aside>
         </div>

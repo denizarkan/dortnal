@@ -21,6 +21,7 @@ export const events = dortnal.table("events", {
   weekly: boolean("weekly").notNull().default(false), recurrenceEnabled: boolean("recurrence_enabled").notNull().default(true),
   priceKurus: integer("price_kurus"), version: integer("version").notNull().default(1),
   priceNotes: text("price_notes").notNull().default(""),
+  ticketUrl: text("ticket_url").notNull().default(""),
   createdAt: timestamp("created_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
 }, (table) => [
@@ -47,7 +48,7 @@ export const menuItems = dortnal.table("menu_items", {
   id: uuid("id").defaultRandom().primaryKey(), categoryId: uuid("category_id").notNull().references(() => menuCategories.id, { onDelete: "restrict" }),
   nameTr: text("name_tr").notNull(), nameEn: text("name_en").notNull(),
   descriptionTr: text("description_tr").notNull().default(""), descriptionEn: text("description_en").notNull().default(""),
-  imageUrl: text("image_url").notNull().default(""), variants: jsonb("variants").$type<PriceOption[]>().notNull(), extras: jsonb("extras").$type<PriceOption[]>().notNull().default([]),
+  variants: jsonb("variants").$type<PriceOption[]>().notNull(), extras: jsonb("extras").$type<PriceOption[]>().notNull().default([]),
   visible: boolean("visible").notNull().default(true), sortOrder: integer("sort_order").notNull(), version: integer("version").notNull().default(1),
   createdAt: timestamp("created_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(), updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
 }, table => [index("menu_items_category_idx").on(table.categoryId, table.sortOrder), check("menu_item_names", sql`length(trim(${table.nameTr})) between 1 and 180 and length(trim(${table.nameEn})) between 1 and 180`), check("menu_item_prices", sql`jsonb_typeof(${table.variants}) = 'array' and jsonb_array_length(${table.variants}) between 1 and 20`)]);

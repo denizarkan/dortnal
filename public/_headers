@@ -4,8 +4,11 @@
 /assets/optimized/*
   Cache-Control: public, max-age=31536000, immutable
 
-/assets/images/events-gallery/*
+/assets/video-posters/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/gt-walsheim-pro/*
   Cache-Control: public, max-age=86400
 
-/assets/video-posters/*
+/assets/videos/homepage-hero*.mp4
   Cache-Control: public, max-age=31536000, immutable

@@ -1,17 +1,24 @@
 export const legalDocuments = [
-  { key: "privacy", href: "/legal/privacy", sections: [
-    { heading: "privacy.contactHeading", body: "privacy.contactBody" },
-    { heading: "privacy.websiteHeading", body: "privacy.websiteBody" },
-    { heading: "privacy.pendingHeading", body: "privacy.pendingBody" },
+  { key: "privacy", href: "/legal/privacy", groups: [
+    { id: "privacy", title: "privacy.title", sections: [
+      { heading: "privacy.contactHeading", body: "privacy.contactBody" },
+      { heading: "privacy.websiteHeading", body: "privacy.websiteBody" },
+      { heading: "privacy.recipientsHeading", body: "privacy.recipientsBody" },
+      { heading: "privacy.retentionHeading", body: "privacy.retentionBody" },
+      { heading: "privacy.rightsHeading", body: "privacy.rightsBody" },
+    ] },
+    { id: "cookies", title: "cookies.title", sections: [
+      { heading: "cookies.functionalHeading", body: "cookies.functionalBody" },
+      { heading: "cookies.analyticsHeading", body: "cookies.analyticsBody" },
+      { heading: "cookies.analyticsCookiesHeading", body: "cookies.analyticsCookiesBody" },
+      { heading: "cookies.preferencesHeading", body: "cookies.preferencesBody" },
+    ] },
   ] },
-  { key: "cookies", href: "/legal/cookies", sections: [
-    { heading: "cookies.functionalHeading", body: "cookies.functionalBody" },
-    { heading: "cookies.externalHeading", body: "cookies.externalBody" },
-    { heading: "cookies.pendingHeading", body: "cookies.pendingBody" },
-  ] },
-  { key: "terms", href: "/legal/terms", sections: [
-    { heading: "terms.informationHeading", body: "terms.informationBody" },
-    { heading: "terms.contentHeading", body: "terms.contentBody" },
-    { heading: "terms.externalHeading", body: "terms.externalBody" },
+  { key: "terms", href: "/legal/terms", groups: [
+    { id: "terms", title: null, sections: [
+      { heading: "terms.informationHeading", body: "terms.informationBody" },
+      { heading: "terms.contentHeading", body: "terms.contentBody" },
+      { heading: "terms.externalHeading", body: "terms.externalBody" },
+    ] },
   ] },
 ] as const;

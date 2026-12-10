@@ -2,11 +2,34 @@
 
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { useParams } from "next/navigation";
+import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { navigationItems } from "@/lib/navigation";
 import { legalDocuments } from "@/lib/legal";
+import { formatEventDate, occurrenceDate } from "@/lib/events/model";
+import { ContactIcons } from "./contact-icons";
+import { EventPoster } from "./event-poster";
+import "./site-header.css";
+
+type NavigationEvent = {
+  id: string;
+  start: string;
+  time: string;
+  title: string;
+  posterUrl: string;
+  posterAlt: string;
+  eventType: string;
+  ticketUrl: string;
+};
+
+const eventFallbacks: Record<string, string> = {
+  longNights: "dortnal_venue_01.jpg",
+  filmTherapy: "dortnal_venue_09.png",
+  karaoke: "dortnal_venue_11.png",
+  longTable: "dortnal_venue_10.jpg",
+};
 
 function hasLightBackground(element: Element | null): boolean {
   const composite = [0, 0, 0];
@@ -15,10 +38,12 @@ function hasLightBackground(element: Element | null): boolean {
     const style = getComputedStyle(element);
     // Keep the existing light treatment over photography and video.
     if (element.matches("img, video, canvas") || style.backgroundImage !== "none") return false;
-    const channels = style.backgroundColor.match(/[\d.]+/g)?.map(Number);
+    const color = style.backgroundColor;
+    const channels = color.match(/[\d.]+/g)?.map(Number);
     if (channels && channels.length >= 3) {
       const alpha = channels[3] ?? 1;
-      for (let index = 0; index < 3; index++) composite[index] += channels[index] * alpha * remaining;
+      const scale = color.startsWith("color(srgb ") ? 255 : 1;
+      for (let index = 0; index < 3; index++) composite[index] += channels[index] * scale * alpha * remaining;
       remaining *= 1 - alpha;
     }
     element = element.parentElement;
@@ -30,22 +55,48 @@ function hasLightBackground(element: Element | null): boolean {
   return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722 > 0.18;
 }
 
-export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolean }) {
+export function SiteHeader() {
   const nav = useTranslations("Navigation");
   const ui = useTranslations("Interface");
   const brand = useTranslations("Brand");
   const language = useTranslations("Language");
+  const eventsText = useTranslations("Events");
+  const footer = useTranslations("Footer");
   const locale = useLocale();
   const pathname = usePathname();
+  const params = useParams<{ id?: string }>();
   const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const releaseScroll = useRef<(() => void) | null>(null);
   const surface = useRef<HTMLDivElement>(null);
+  const menuContent = useRef<HTMLDivElement>(null);
   const revealAnimation = useRef<Animation | null>(null);
+  const contentAnimation = useRef<Animation | null>(null);
   const closing = useRef(false);
   const [phase, setPhase] = useState<"closed" | "opening" | "open" | "closing">("closed");
+  const [events, setEvents] = useState<NavigationEvent[] | null>(null);
+  const [eventsFailed, setEventsFailed] = useState(false);
+  const [eventDate, setEventDate] = useState<string | null>(null);
   const open = phase !== "closed";
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setEventDate(new URLSearchParams(window.location.search).get("date")), 0);
+    return () => window.clearTimeout(timer);
+  }, [pathname, params.id]);
+
+  useEffect(() => {
+    if (!open) return;
+    const controller = new AbortController();
+    fetch("/api/navigation-events", { signal: controller.signal, cache: "no-store" })
+      .then(response => {
+        if (!response.ok) throw new Error("Events unavailable");
+        return response.json() as Promise<NavigationEvent[]>;
+      })
+      .then(setEvents)
+      .catch(() => { if (!controller.signal.aborted) setEventsFailed(true); });
+    return () => controller.abort();
+  }, [open]);
 
   useEffect(() => {
     const element = header.current;
@@ -57,9 +108,7 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
       frame = 0;
       if (!element || dialog.current?.open) return;
       const bounds = element.getBoundingClientRect();
-      // Sample the final resting position even while the header is sliding in.
-      const top = element.dataset.scroll ? 0 : bounds.top;
-      const y = top + bounds.height / 2;
+      const y = bounds.top + bounds.height / 2;
       if (y < 0 || y >= window.innerHeight) return;
       for (const control of controls) {
         const box = control.getBoundingClientRect();
@@ -89,98 +138,47 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
     };
   }, [pathname]);
 
-  useEffect(() => {
-    if (!revealOnScroll) return;
-    const element = header.current;
-    const hero = document.querySelector<HTMLElement>(".hero");
-    if (!element || !hero) return;
-    let frame = 0;
-    let previousY = Math.max(0, window.scrollY);
-    let direction = 0;
-    let travel = 0;
-    let floating = false;
-    let visible = false;
-
-    function update() {
-      frame = 0;
-      if (!element || !hero) return;
-      const currentY = Math.max(0, window.scrollY);
-      const delta = currentY - previousY;
-      previousY = currentY;
-      if (dialog.current?.open) return;
-      if (hero.getBoundingClientRect().bottom <= 0) floating = true;
-      if (!floating || currentY === 0) {
-        floating = false;
-        visible = false;
-        direction = 0;
-        travel = 0;
-        delete element.dataset.scroll;
-        delete element.dataset.scrollAnimated;
-        element.inert = false;
-        return;
-      }
-      if (delta !== 0) {
-        const nextDirection = Math.sign(delta);
-        if (nextDirection !== direction) travel = 0;
-        direction = nextDirection;
-        travel += Math.abs(delta);
-        // Ignore small direction changes from trackpads and touch scrolling.
-        if (travel >= 12) visible = direction < 0;
-      }
-      // Only animate hiding after a reveal, avoiding a flash on the first pass down.
-      if (visible) element.dataset.scrollAnimated = "true";
-      element.dataset.scroll = visible ? "visible" : "hidden";
-      element.inert = !visible;
-    }
-
-    function schedule() {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    }
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      delete element.dataset.scroll;
-      delete element.dataset.scrollAnimated;
-      element.inert = false;
-    };
-  }, [revealOnScroll, pathname]);
-
   function cancelReveal() {
-    if (!revealAnimation.current) return;
-    revealAnimation.current.onfinish = null;
-    revealAnimation.current.cancel();
+    if (revealAnimation.current) {
+      revealAnimation.current.onfinish = null;
+      revealAnimation.current.cancel();
+    }
+    contentAnimation.current?.cancel();
     revealAnimation.current = null;
+    contentAnimation.current = null;
   }
 
   function animateBackground(expand: boolean, complete: () => void) {
     const background = surface.current;
-    const icon = trigger.current?.querySelector("svg")?.getBoundingClientRect();
-    if (!background || !icon || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const content = menuContent.current;
+    const collapsed = "inset(0 0 100% 0)";
+    const expanded = "inset(0 0 0% 0)";
+    if (!background || !content || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       cancelReveal();
-      if (background) background.style.clipPath = expand ? "none" : "circle(0px)";
+      if (background) background.style.clipPath = expand ? expanded : collapsed;
+      if (content) content.style.clipPath = expand ? expanded : collapsed;
       complete();
       return;
     }
 
-    const x = icon.left + icon.width / 2;
-    const y = icon.top + icon.height / 2;
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 2;
-    const collapsed = "circle(0px at " + x + "px " + y + "px)";
-    const expanded = "circle(" + radius + "px at " + x + "px " + y + "px)";
     const currentClip = getComputedStyle(background).clipPath;
+    const currentContentClip = getComputedStyle(content).clipPath;
     cancelReveal();
+    const options: KeyframeAnimationOptions = { duration: expand ? 450 : 350, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" };
+    contentAnimation.current = content.animate(
+      [{ clipPath: expand ? collapsed : currentContentClip === "none" ? expanded : currentContentClip },
+        { clipPath: expand ? expanded : collapsed }],
+      options,
+    );
     const animation = background.animate(
       [{ clipPath: expand ? collapsed : currentClip === "none" ? expanded : currentClip },
         { clipPath: expand ? expanded : collapsed }],
-      { duration: expand ? 700 : 500, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "forwards" },
+      options,
     );
     revealAnimation.current = animation;
     animation.onfinish = () => {
-      background.style.clipPath = expand ? "none" : collapsed;
+      background.style.clipPath = expand ? expanded : collapsed;
+      content.style.clipPath = expand ? expanded : collapsed;
       cancelReveal();
       complete();
     };
@@ -189,8 +187,9 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
   function openMenu() {
     const menu = dialog.current;
     if (!menu || menu.open) return;
-    const headerWidth = header.current?.getBoundingClientRect().width ?? document.documentElement.clientWidth;
-    menu.style.setProperty("--navigation-header-width", headerWidth + "px");
+    setEvents(null);
+    setEventsFailed(false);
+    setEventDate(new URLSearchParams(window.location.search).get("date"));
     const root = document.documentElement;
     const previousOverflow = document.body.style.overflow;
     const previousRootOverflowY = root.style.overflowY;
@@ -241,9 +240,6 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finishReveal = () => { revealAnimation.current?.finish(); };
     const handleResize = () => {
-      if (dialog.current?.open && header.current) {
-        dialog.current.style.setProperty("--navigation-header-width", header.current.getBoundingClientRect().width + "px");
-      }
       finishReveal();
     };
     const handleMotionChange = () => { if (reducedMotion.matches) finishReveal(); };
@@ -260,7 +256,7 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
   function keepFocusInMenu(event: KeyboardEvent<HTMLDialogElement>) {
     if (event.key !== "Tab") return;
     const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]"))
-      .filter((control) => getComputedStyle(control).visibility !== "hidden");
+      .filter((control) => getComputedStyle(control).visibility !== "hidden" && control.getClientRects().length > 0);
     const first = controls[0];
     const last = controls[controls.length - 1];
     if (!first || !last) return;
@@ -282,7 +278,9 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
   const languages = (
     <nav className="language-switch" aria-label={ui("languageNavigation")}>
       {(["tr", "en"] as const).map((value) => (
-        <Link prefetch={false} key={value} href={navigationItems.find(item => item.href === pathname)?.href ?? legalDocuments.find(item => item.href === pathname)?.href ?? "/"} locale={value} lang={value} aria-label={language(value)} aria-current={locale === value ? "true" : undefined} onClick={closeMenuImmediately}>
+        <Link prefetch={false} key={value} href={pathname === "/events/[id]" && params.id
+          ? { pathname: "/events/[id]", params: { id: params.id }, ...(eventDate ? { query: { date: eventDate } } : {}) }
+          : navigationItems.find(item => item.href === pathname)?.href ?? legalDocuments.find(item => item.href === pathname)?.href ?? "/"} locale={value} lang={value} aria-label={language(value)} aria-current={locale === value ? "true" : undefined} onClick={closeMenuImmediately}>
           {language(value === "tr" ? "trShort" : "enShort")}
         </Link>
       ))}
@@ -292,7 +290,6 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
   return (
     <>
       <header ref={header} className="site-header">
-        {revealOnScroll && <div className="site-header-shade" aria-hidden="true" />}
         <button ref={trigger} type="button" className="menu-toggle" onClick={openMenu} aria-label={ui("menu")} aria-expanded={open} aria-controls="site-navigation">
           <Menu size={22} strokeWidth={1.5} aria-hidden="true" />
           <span>{ui("menu")}</span>
@@ -307,18 +304,42 @@ export function SiteHeader({ revealOnScroll = false }: { revealOnScroll?: boolea
             <X size={22} strokeWidth={1.5} aria-hidden="true" /><span>{ui("close")}</span>
           </button>
           {logo}
+          <nav className="navigation-quick" aria-label={ui("mainNavigation")}>
+            <Link prefetch={false} href="/events" onClick={closeMenuImmediately}>{nav("events")}</Link>
+            <Link prefetch={false} href="/menu" onClick={closeMenuImmediately}>{nav("menu")}</Link>
+            <Link prefetch={false} href="/reservations" onClick={closeMenuImmediately}>{nav("reservation")}</Link>
+          </nav>
           {languages}
         </div>
-        <nav className="navigation-list" aria-label={ui("mainNavigation")}>
-          {navigationItems.map((item, index) => (
-            <Link prefetch={false} key={item.key} href={item.href} onClick={closeMenuImmediately}>
-              <span className="navigation-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <span>{nav(item.key)}</span>
-              <ArrowUpRight size={25} strokeWidth={1} aria-hidden="true" />
-            </Link>
-          ))}
-        </nav>
-        <p className="navigation-location">{brand("location")}</p>
+        <div ref={menuContent} className="navigation-content">
+          <div className="navigation-primary">
+            <nav className="navigation-list" aria-label={ui("mainNavigation")}>
+              {navigationItems.map(item => (
+                <Link prefetch={false} key={item.key} href={item.href} onClick={closeMenuImmediately}>{nav(item.key)}</Link>
+              ))}
+            </nav>
+            <ContactIcons className="navigation-social" whatsappLabel={footer("whatsapp")} />
+          </div>
+          <section className="navigation-events" aria-label={eventsText("title")}>
+            {eventsFailed && <p className="navigation-events-message">{eventsText("unavailable")}</p>}
+            {events?.length === 0 && <p className="navigation-events-message">{eventsText("empty")}</p>}
+            {events?.map(event => (
+              <article className="navigation-event" key={event.id + event.start}>
+                <div className="navigation-event-copy">
+                  <h3 lang="tr">{event.title}</h3>
+                  <time dateTime={event.start}>{formatEventDate(event.start, locale)} · {event.time}</time>
+                  <Link prefetch={false} href={{ pathname: "/events/[id]", params: { id: event.id }, query: { date: occurrenceDate(event.start) } }} onClick={closeMenuImmediately}>{eventsText("eventDetails")}</Link>
+                  {event.ticketUrl && <a href={event.ticketUrl} target="_blank" rel="noopener noreferrer">{eventsText("buyTicket")}</a>}
+                </div>
+                <div className="navigation-event-media">
+                  <Link prefetch={false} href={{ pathname: "/events/[id]", params: { id: event.id }, query: { date: occurrenceDate(event.start) } }} className="navigation-event-image" onClick={closeMenuImmediately} aria-label={`${event.title} · ${eventsText("eventDetails")}`}>
+                    <EventPoster src={event.posterUrl} alt="" thumbnail fallbackPoster={`/assets/images/${eventFallbacks[event.eventType] ?? "dortnal_venue_01.jpg"}`} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </section>
+        </div>
       </dialog>
     </>
   );

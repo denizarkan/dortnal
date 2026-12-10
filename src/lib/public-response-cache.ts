@@ -2,21 +2,20 @@
 const publicPaths = new Set([
   "/", "/en", "/menu", "/en/menu", "/etkinlikler", "/en/events",
   "/restaurant", "/en/restaurant", "/mekan", "/en/venue",
-  "/hikayemiz", "/en/our-story", "/iletisim", "/en/contact",
+  "/hikayemiz", "/en/our-story",
   "/rezervasyon", "/en/reservations",
-  "/yasal/gizlilik", "/en/legal/privacy", "/yasal/cerezler",
-  "/en/legal/cookies", "/yasal/kullanim-kosullari", "/en/legal/terms",
+  "/yasal/gizlilik", "/en/legal/privacy",
+  "/yasal/kullanim-kosullari", "/en/legal/terms",
 ]);
 const variationHeaders = ["rsc", "next-router-state-tree", "next-router-prefetch", "next-router-segment-prefetch", "next-url", "accept-encoding"];
 type Context = { waitUntil(promise: Promise<unknown>): void };
 
 export function canCachePublicRequest(request: Request) {
   const url = new URL(request.url);
-  const cookies = (request.headers.get("cookie") ?? "").split(";").map(value => value.trim()).filter(Boolean);
   return request.method === "GET" && publicPaths.has(url.pathname)
     && [...url.searchParams.keys()].every(key => key === "_rsc")
     && !request.headers.has("authorization") && !request.headers.has("next-action")
-    && cookies.every(cookie => cookie.startsWith("NEXT_LOCALE="))
+    && !request.headers.has("cookie")
     && (request.headers.get("rsc") === "1" || (request.headers.get("accept") ?? "").includes("text/html"));
 }
 
@@ -33,19 +32,16 @@ export async function publicResponseCache(request: Request, context: Context, ca
     const response = new Response(hit.body, hit);
     response.headers.set("Cache-Control", "private, no-store");
     response.headers.set("X-Dortnal-Cache", "HIT");
-    response.headers.set("Set-Cookie", `NEXT_LOCALE=${url.pathname === "/en" || url.pathname.startsWith("/en/") ? "en" : "tr"}; Path=/; SameSite=lax`);
     return response;
   }
   const response = await render();
-  const cookies = response.headers.getSetCookie();
   const varies = (response.headers.get("vary") ?? "").toLowerCase().split(",").map(value => value.trim()).filter(Boolean);
   const type = response.headers.get("content-type") ?? "";
-  // Never cache redirects, errors, unexpected variants, or session cookies.
+  // Never cache redirects, errors, unexpected variants, or responses that set cookies.
   if (response.status === 200 && /^(text\/html|text\/x-component)(;|$)/.test(type)
-    && cookies.every(cookie => cookie.startsWith("NEXT_LOCALE="))
+    && !response.headers.has("Set-Cookie")
     && varies.every(name => variationHeaders.includes(name))) {
     const stored = new Response(response.clone().body, response);
-    stored.headers.delete("Set-Cookie");
     stored.headers.set("Cache-Control", "public, max-age=60");
     context.waitUntil(cache.put(key, stored).catch(() => undefined));
   }

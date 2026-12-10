@@ -1,77 +1,40 @@
 "use client";
-import staticImageLoader from "@/lib/static-image-loader";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import {
-  Beer, Blend, Cherry, CloudFog, Coffee, CupSoda, Drumstick, Fence, FlameKindling,
-  Flower2, GlassWater, Grape, Landmark, Martini, Milk, Mountain,
-  Pizza, Salad, Sandwich, Search, Soup, Sparkles, UtensilsCrossed, Wheat, Wine,
-  type LucideIcon,
-} from "lucide-react";
-import { menuText, type MenuState, type PriceOption } from "@/lib/menu/model";
-import { createMenuNavigation } from "@/lib/menu/navigation";
+import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { menuText, type MenuCategory, type MenuState, type PriceOption } from "@/lib/menu/model";
+import { createMenuSections, menuCategoryLanguage, menuCategoryName } from "@/lib/menu/navigation";
+import { siteContentImageSizes } from "@/lib/site-layout";
 import { formatPrice } from "@/lib/events/model";
 import styles from "./menu.module.css";
-import { Barrel, BottleWine, MirrorRound, TubeLotion } from "@/components/ui/menu-icons";
 import { DrinkTable } from "./drink-table";
 
-const categoryIcons: Record<string, LucideIcon> = {
-  "Alkolsüz İçecekler": Coffee,
-  "Biralar": Beer,
-  "Viskiler": Barrel,
-  "Şaraplar": Wine,
-  "Girizgah": Soup,
-  "Soğuk Mezeler": Salad,
-  "Atıştırmalık": Sandwich,
-  "Ara Sıcak": Soup,
-  "Bahçeden": Fence,
-  "Eşlikçiler": Drumstick,
-  "Odun Ateşinde": FlameKindling,
-  "Taş Fırında Pizza": Pizza,
-  "Tatlı & Meyve": Cherry,
-  "Tatlı - Meyve": Cherry,
-  "Soğuk İçecekler": GlassWater,
-  "Taze İçecekler": CupSoda,
-  "Taze Hazırlanan İçecekler": CupSoda,
-  "Sıcak İçecekler": Coffee,
-  "Cult Cocktails": Martini,
-  "Kült Kokteyller": Martini,
-  "Taze Fıçı Biralar": Beer,
-  "Şişe Bira": Beer,
-  "Rakılar": GlassWater,
-  "Kırmızı Şaraplar": Wine,
-  "Beyaz Şaraplar": Grape,
-  "Rose & Blush": Flower2,
-  "Köpüren": Sparkles,
-  "Shots": TubeLotion,
-  "Shotlar": TubeLotion,
-  "Gin & Vodka": Martini,
-  "Gin": Milk,
-  "Cinler": Milk,
-  "Vodka": MirrorRound,
-  "Votkalar": MirrorRound,
-  "Cognac": BottleWine,
-  "Konyaklar": BottleWine,
-  "Kadeh Şaraplar": Wine,
-  "Smoky & Peaty": CloudFog,
-  "Japanese Whisky": Landmark,
-  "Single Malts Scotch": Mountain,
-  "Blended Scotch": Blend,
-  "Bourbon & Tennessee": Wheat,
+const categoryPhotos: Partial<Record<string, string>> = {
+  "Soğuk Mezeler": "/assets/images/dortnal_food_07.avif",
+  "Eşlikçiler": "/assets/images/dortnal_food_08.avif",
+  "Atıştırmalık": "/assets/images/dortnal_food_01.avif",
+  "Ara Sıcak": "/assets/images/dortnal_food_09.avif",
+  "Odun Ateşinde": "/assets/images/dortnal_food_02.avif",
+  "Taş Fırında Pizza": "/assets/images/dortnal_food_03.avif",
+  "Tatlı & Meyve": "/assets/images/dortnal_food_10.png",
+  "Kült Kokteyller": "/assets/images/dortnal_main_14.avif",
 };
 
 export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string }) {
   const t = useTranslations("Menu");
   const [group, setGroup] = useState<"food" | "drinks">("food");
+  const otherGroup = group === "food" ? "drinks" : "food";
   const [query, setQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedSection, setSelectedSection] = useState<string | null>(null);
+  const [navigationPosition, setNavigationPosition] = useState({ overflow: false, previous: false, next: false });
   const browserRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
+  const navigationRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const browser = browserRef.current;
     const sticky = stickyRef.current;
     if (!browser || !sticky) return;
-    // Wrapped categories must stay clear of the sticky controls after a jump.
     const updateHeight = () => browser.style.setProperty("--menu-sticky-height", `${sticky.getBoundingClientRect().height}px`);
     updateHeight();
     const observer = new ResizeObserver(updateHeight);
@@ -79,15 +42,82 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
     return () => observer.disconnect();
   }, []);
   const categoryItems = (categoryId: string) => menu.items.filter(item => item.categoryId === categoryId && `${menuText(item, locale).name} ${menuText(item, locale).description}`.toLocaleLowerCase(locale).includes(query.toLocaleLowerCase(locale)));
-  const categories = menu.categories.filter(category => category.group === group && categoryItems(category.id).length);
-  const navigationItems = createMenuNavigation(categories, locale);
-  const activeCategory = categories.find(category => category.id === selectedCategory)?.id ?? categories[0]?.id;
+  const visibleCategories = menu.categories.filter(category => categoryItems(category.id).length);
+  const sections = {
+    food: createMenuSections(visibleCategories, "food", locale),
+    drinks: createMenuSections(visibleCategories, "drinks", locale),
+  };
+  const navigationItems = sections[group];
+  const activeSection = navigationItems.find(entry => entry.id === selectedSection)?.id ?? navigationItems[0]?.id;
+
+  useEffect(() => {
+    const nav = navigationRef.current;
+    const container = nav?.parentElement;
+    if (!nav || !container) return;
+
+    const measure = () => {
+      // Measure against the space available before the arrow buttons are shown.
+      const overflow = nav.scrollWidth > container.clientWidth + 1;
+      const previous = nav.scrollLeft > 1;
+      const next = nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 1;
+      setNavigationPosition(current =>
+        current.overflow === overflow && current.previous === previous && current.next === next
+          ? current
+          : { overflow, previous, next }
+      );
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    observer.observe(nav);
+    for (const link of nav.children) observer.observe(link);
+    nav.addEventListener("scroll", measure, { passive: true });
+    measure();
+    return () => {
+      observer.disconnect();
+      nav.removeEventListener("scroll", measure);
+    };
+  }, [group, query, menu, locale]);
+
+  useEffect(() => {
+    const nav = navigationRef.current;
+    const link = nav?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!nav || !link) return;
+    const { left, right } = link.getBoundingClientRect();
+    const viewport = nav.getBoundingClientRect();
+    if (left < viewport.left) nav.scrollLeft += left - viewport.left;
+    else if (right > viewport.right) nav.scrollLeft += right - viewport.right;
+  }, [group, activeSection, navigationPosition.overflow]);
+
+  function pageCategories(direction: "previous" | "next") {
+    const nav = navigationRef.current;
+    if (!nav) return;
+    const viewport = nav.getBoundingClientRect();
+    const links = Array.from(nav.children);
+    const target = direction === "previous"
+      ? links.findLast(link => link.getBoundingClientRect().left < viewport.left - 1)
+      : links.find(link => link.getBoundingClientRect().right > viewport.right + 1);
+    if (target) {
+      nav.scrollBy({ left: target.getBoundingClientRect().left - viewport.left });
+    }
+  }
+
+  function switchGroup() {
+    const sticky = stickyRef.current;
+    const browser = browserRef.current;
+    if (sticky && browser) {
+      const menuTop = browser.getBoundingClientRect().top;
+      const stickyTop = parseFloat(getComputedStyle(sticky).top);
+      if (menuTop < stickyTop) window.scrollBy({ top: menuTop - stickyTop, behavior: "instant" });
+    }
+    setSelectedSection(null);
+    setGroup(otherGroup);
+  }
   useEffect(() => {
     const browser = browserRef.current;
     const sticky = stickyRef.current;
     const panel = browser?.querySelector<HTMLElement>(`#menu-panel-${group}`);
     if (!browser || !sticky || !panel) return;
-    const sections = Array.from(panel.querySelectorAll<HTMLElement>("section[id^='category-']"));
+    const sections = Array.from(panel.querySelectorAll<HTMLElement>(":scope > section[id^='category-']"));
     let frame = 0;
 
     function updateActiveCategory() {
@@ -103,7 +133,7 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
         active = sections.at(-1);
       }
-      setSelectedCategory(active?.id.slice("category-".length) ?? null);
+      setSelectedSection(active?.id ?? null);
     }
 
     function schedule() {
@@ -123,53 +153,106 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
     };
   }, [group, query, menu, locale]);
   const options = (prices: PriceOption[], extra = false) => <dl className={styles.prices}>{prices.map((option, index) => <div key={index}><dt>{locale === "en" ? option.labelEn : option.labelTr}</dt><dd>{extra ? "+" : ""}{formatPrice(option.priceKurus, locale)}</dd></div>)}</dl>;
+  function renderCategoryPhoto(category: MenuCategory) {
+    if (query.trim()) return null;
+    const categoryPhoto = categoryPhotos[category.nameTr];
+    if (!categoryPhoto) return null;
+    return <figure className={styles.categoryPhoto}>
+      <Image
+        src={categoryPhoto}
+        alt=""
+        fill
+        sizes={siteContentImageSizes}
+      />
+    </figure>;
+  }
+
+  const noteText = (category: MenuCategory) => locale === "en" ? category.noteEn : category.noteTr;
+
+  function renderCategory(category: MenuCategory, grouped: boolean, showNote = true) {
+    const items = categoryItems(category.id);
+    const description = grouped ? "" : menuText(category, locale).description;
+    const name = menuCategoryName(category, locale);
+    const note = showNote ? noteText(category) : "";
+    const headingId = `category-heading-${category.id}`;
+    const Heading = grouped ? "h3" : "h2";
+    const ItemHeading = grouped ? "h4" : "h3";
+    const isFood = category.group === "food";
+    return <section id={`category-${category.id}`} aria-labelledby={headingId} className={styles.category} key={category.id}>
+      {!grouped && renderCategoryPhoto(category)}
+      <header className={styles.categoryHeader}>
+        <Heading id={headingId} lang={menuCategoryLanguage(category, locale)}>{name}</Heading>
+        {description && <p>{description}</p>}
+      </header>
+      {!isFood && <DrinkTable items={items} allItems={menu.items.filter(item => item.categoryId === category.id)} locale={locale} headingId={headingId} itemHeading={t("itemHeading")} itemHeadingLevel={ItemHeading} priceHeading={t("priceHeading")} extrasHeading={t("extras")} omitUnlabelledColumn={category.nameTr === "Şişe Bira"} />}
+      <div className={isFood ? styles.foodGrid : styles.drinkList}>{items.map(item => {
+        const content = menuText(item, locale);
+        return <article className={isFood ? styles.foodRow : styles.drinkRow} key={item.id}>
+          <div className={styles.itemCopy}><ItemHeading>{content.name}</ItemHeading>{content.description && <p>{content.description}</p>}</div>
+          <div className={styles.itemPrices}>{options(item.variants)}{item.extras.length > 0 && <div className={styles.extras}><p className={styles.extrasHeading}>{t("extras")}</p>{options(item.extras, true)}</div>}</div>
+        </article>;
+      })}</div>
+      {note && <p className={styles.categoryNote}>{note}</p>}
+    </section>;
+  }
+
   return <div className={styles.browser} ref={browserRef}>
     <div className={styles.sticky} ref={stickyRef}>
-      <div className={styles.controls}><div className={styles.tabs} role="tablist" aria-label={t("title")}>{(["food", "drinks"] as const).map(section => <button id={`menu-tab-${section}`} type="button" role="tab" tabIndex={group === section ? 0 : -1} aria-selected={group === section} aria-controls={`menu-panel-${section}`} key={section} onClick={() => setGroup(section)} onKeyDown={event => {
-        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-        event.preventDefault();
-        const next = event.key === "Home" ? "food" : event.key === "End" ? "drinks" : group === "food" ? "drinks" : "food";
-        setGroup(next); document.getElementById(`menu-tab-${next}`)?.focus();
-      }}>{t(section)}</button>)}</div><label className={styles.search}><Search size={18} /><input type="search" aria-label={t("search")} placeholder={t("search")} value={query} onChange={event => setQuery(event.target.value)} /></label></div>
-      <nav key={group} className={styles.categoryNav} aria-label={t("categoryNavigation")}>
-        {navigationItems.map(entry => {
-          const name = entry.name;
-          const Icon = categoryIcons[entry.iconName] ?? (group === "food" ? UtensilsCrossed : GlassWater);
-          return <a
-            href={`#category-${entry.targetId}`}
-            key={entry.id}
-            aria-label={name}
-            title={name}
-            aria-current={activeCategory && entry.categoryIds.includes(activeCategory) ? "location" : undefined}
-            onClick={() => setSelectedCategory(entry.targetId)}
-          >
-            <Icon className={styles.categoryIcon} size={28} strokeWidth={1.5} aria-hidden="true" />
-            <span className={styles.categoryLabel}>{name}</span>
-          </a>;
-        })}
-      </nav>
+      <div className={styles.categoryPagination}>
+        {navigationPosition.overflow && <button
+          type="button" className={styles.categoryArrow} aria-label={t("previousCategories")} aria-controls="menu-categories"
+          disabled={!navigationPosition.previous} onClick={() => pageCategories("previous")}
+        ><ChevronLeft size={16} aria-hidden="true" /></button>}
+        <nav key={group} id="menu-categories" ref={navigationRef} className={styles.categoryNav} aria-label={t("categoryNavigation")}>
+          {navigationItems.map(entry => <a
+              href={`#${entry.id}`}
+              key={entry.id}
+              lang={entry.language}
+              aria-label={entry.name}
+              aria-current={activeSection === entry.id ? "location" : undefined}
+              title={entry.name}
+            ><span>{entry.name}</span></a>)}
+        </nav>
+        {navigationPosition.overflow && <button
+          type="button" className={styles.categoryArrow} aria-label={t("nextCategories")} aria-controls="menu-categories"
+          disabled={!navigationPosition.next} onClick={() => pageCategories("next")}
+        ><ChevronRight size={16} aria-hidden="true" /></button>}
+      </div>
+      <label className={styles.search}>
+        <Search size={16} aria-hidden="true" />
+        <input type="search" aria-label={t("search")} placeholder={t("searchPlaceholder")} value={query} onChange={event => setQuery(event.target.value)} />
+      </label>
+      <button className={styles.menuSwitch} type="button" aria-controls={`menu-panel-${otherGroup}`} onClick={switchGroup}>
+        {t(otherGroup)}
+      </button>
     </div>
-    {(["food", "drinks"] as const).map(section => <div id={`menu-panel-${section}`} role="tabpanel" tabIndex={0} aria-labelledby={`menu-tab-${section}`} hidden={group !== section} className={styles.group} key={section}>
-      {!menu.categories.some(category => category.group === section && categoryItems(category.id).length) && <p className={styles.empty}>{t(query ? "noResults" : "empty")}</p>}
-      {menu.categories.filter(category => category.group === section).map(category => {
-        const items = categoryItems(category.id);
-        if (!items.length) return null;
-        const text = menuText(category, locale);
-        const note = locale === "en" ? category.noteEn : category.noteTr;
-        return <section id={`category-${category.id}`} className={styles.category} key={category.id}>
-          <header className={styles.categoryHeader}><div><h2 id={`category-heading-${category.id}`}>{text.name}</h2>{text.description && <p>{text.description}</p>}</div></header>
-          {section === "drinks" && <DrinkTable items={items} allItems={menu.items.filter(item => item.categoryId === category.id)} locale={locale} headingId={`category-heading-${category.id}`} itemHeading={t("itemHeading")} priceHeading={t("priceHeading")} extrasHeading={t("extras")} omitUnlabelledColumn={category.nameTr === "Şişe Bira"} />}
-          <div className={section === "food" ? styles.foodGrid : styles.drinkList}>{items.map(item => {
-            const content = menuText(item, locale);
-            return <article className={section === "food" ? styles.foodCard : styles.drinkRow} key={item.id}>
-              {item.imageUrl && <div className={styles.photo}>{/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={staticImageLoader({ src: item.imageUrl, width: 640 })} alt={content.name} width={600} height={600} loading="lazy" decoding="async" />
-              </div>}
-              <div className={styles.itemCopy}><h3>{content.name}</h3>{content.description && <p>{content.description}</p>}</div>
-              <div className={styles.itemPrices}>{options(item.variants)}{item.extras.length > 0 && <div className={styles.extras}><h4>{t("extras")}</h4>{options(item.extras, true)}</div>}</div>
-            </article>;
-          })}</div>
-          {note && <p className={styles.categoryNote}>{note}</p>}
+    {(["food", "drinks"] as const).map(section => <div id={`menu-panel-${section}`} role="region" aria-label={t(section)} hidden={group !== section} className={styles.group} key={section}>
+      {!sections[section].length && <p className={styles.empty}>{t(query ? "noResults" : "empty")}</p>}
+      {sections[section].map(entry => {
+        if (!entry.grouped) return renderCategory(entry.categories[0], false);
+        const shownDescriptions = new Set<string>();
+        const sectionNotes = new Map<string, string>();
+        if (entry.notesAtEnd) {
+          for (const category of entry.categories) {
+            const note = noteText(category);
+            const key = note.trim().replace(/\s+/g, " ");
+            if (key && !sectionNotes.has(key)) sectionNotes.set(key, note);
+          }
+        }
+        return <section id={entry.id} aria-labelledby={`${entry.id}-heading`} className={`${styles.category} ${styles.menuSection}`} key={entry.id}>
+          {entry.categories.map(renderCategoryPhoto).find(Boolean)}
+          <header className={styles.categoryHeader}>
+            <h2 id={`${entry.id}-heading`} lang={entry.language}>{entry.name}</h2>
+            {entry.categories.map(category => {
+              const { description } = menuText(category, locale);
+              const key = description.trim().replace(/\s+/g, " ");
+              if (!key || shownDescriptions.has(key)) return null;
+              shownDescriptions.add(key);
+              return <p key={category.id}>{description}</p>;
+            })}
+          </header>
+          {entry.categories.map(category => renderCategory(category, true, !entry.notesAtEnd))}
+          {[...sectionNotes].map(([key, note]) => <p className={styles.categoryNote} key={key}>{note}</p>)}
         </section>;
       })}
     </div>)}

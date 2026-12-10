@@ -48,6 +48,13 @@ export const eventInputSchema = z.object({
   weekly: z.boolean(), recurrenceEnabled: z.boolean(),
   priceKurus: z.number().int().min(0).max(100_000_000).nullable(),
   priceNotes: z.string().trim().max(2000).default(""),
+  ticketUrl: z.string().trim().max(2048).refine(value => {
+    if (!value) return true;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password;
+    } catch { return false; }
+  }).default(""),
 }).refine((value) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value.date) || !Number.isFinite(Date.parse(`${value.date}T${value.startTime}:00Z`)) || !Number.isFinite(Date.parse(`${value.date}T${value.endTime}:00Z`))) return false;
   const start = venueInstant(value.date, value.startTime).valueOf();
@@ -67,12 +74,13 @@ export const eventInputSchema = z.object({
   }));
 export type EventInput = z.infer<typeof eventInputSchema>;
 export type EventRecord = EventInput & { id: string; version: number; createdAt: string; updatedAt: string };
-export type LegacyEventRecord = Omit<EventRecord, "eventType" | "descriptionRichTr" | "descriptionRichEn" | "priceNotes"> & {
+export type LegacyEventRecord = Omit<EventRecord, "eventType" | "descriptionRichTr" | "descriptionRichEn" | "priceNotes" | "ticketUrl"> & {
   eventType?: EventType;
   artists?: unknown;
   hostTr?: string; hostEn?: string;
   descriptionRichTr?: RichTextDocument | null; descriptionRichEn?: RichTextDocument | null;
   priceNotes?: string | null;
+  ticketUrl?: string | null;
 };
 
 // Retired fields must not return through old local files or cached records.
@@ -87,9 +95,23 @@ export function normalizeEventRecord(event: LegacyEventRecord): EventRecord {
     descriptionRichTr: event.descriptionRichTr ?? null,
     descriptionRichEn: event.descriptionRichEn ?? null,
     priceNotes: event.priceNotes ?? "",
+    ticketUrl: event.ticketUrl ?? "",
   };
 }
 export type Occurrence = { event: EventRecord; start: string; end: string };
+export function occurrenceDate(instant: string) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: VENUE_TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(instant));
+}
+export function occurrenceForDate(event: EventRecord, requestedDate: string): Occurrence | null {
+  if (!date.safeParse(requestedDate).success || requestedDate < event.date) return null;
+  const days = (Date.parse(`${requestedDate}T12:00:00Z`) - Date.parse(`${event.date}T12:00:00Z`)) / DAY;
+  if (event.weekly ? days % 7 !== 0 : days !== 0) return null;
+  return {
+    event,
+    start: venueInstant(requestedDate, event.startTime).toISOString(),
+    end: venueInstant(event.endNextDay ? addDays(requestedDate, 1) : requestedDate, event.endTime).toISOString(),
+  };
+}
 export type EventResult = { ok: true; event?: EventRecord } | { ok: false; error: "invalid" | "unauthorized" | "conflict" | "storage" | "upload" | "missing"; fields?: string[] };
 export function parsePrice(value: string): number | null {
   if (!value.trim()) return null;
@@ -111,9 +133,21 @@ export function nextOccurrence(event: EventRecord, now = new Date()): Occurrence
   const end = venueInstant(event.endNextDay ? addDays(date, 1) : date, event.endTime);
   return { event, start: start.toISOString(), end: end.toISOString() };
 }
-export function upcomingEvents(events: EventRecord[], now = new Date(), limit = 12) {
-  return events.map(event => nextOccurrence(event, now)).filter((item): item is Occurrence => item !== null)
-    .sort((a, b) => a.start.localeCompare(b.start) || a.event.id.localeCompare(b.event.id)).slice(0, limit);
+export function upcomingEvents(events: EventRecord[], now = new Date(), limit = 12, { weeklyOccurrences = 1 } = {}) {
+  const occurrences = events.flatMap(event => {
+    const dates: Occurrence[] = [];
+    const count = event.weekly ? Math.min(limit, weeklyOccurrences) : 1;
+    let from = now;
+    for (let i = 0; i < count; i++) {
+      const occurrence = nextOccurrence(event, from);
+      if (!occurrence) break;
+      dates.push(occurrence);
+      // The start itself is inclusive, so resume just after it.
+      from = new Date(Date.parse(occurrence.start) + 1);
+    }
+    return dates;
+  });
+  return occurrences.sort((a, b) => a.start.localeCompare(b.start) || a.event.id.localeCompare(b.event.id)).slice(0, limit);
 }
 export function eventText(event: EventInput) {
   return { title: event.titleTr, description: event.descriptionTr, alt: event.posterAltTr };

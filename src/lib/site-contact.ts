@@ -1,4 +1,5 @@
 export const siteContact = {
+  legalName: "Vintage Tasarım ve Danışmanlık San. Tic. Ltd. Şti.",
   email: "dortnalurla@gmail.com",
   phone: "0530 851 11 40",
   telephone: "tel:+905308511140",

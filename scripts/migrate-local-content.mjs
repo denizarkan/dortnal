@@ -39,13 +39,13 @@ const categories = store.menu.categories.map(category => ({
   sort_order: category.sortOrder, version: category.version,
   created_at: category.createdAt, updated_at: category.updatedAt,
 }));
-const items = await Promise.all(store.menu.items.map(async item => ({
+const items = store.menu.items.map(item => ({
   id: item.id, category_id: item.categoryId, name_tr: item.nameTr, name_en: item.nameEn,
   description_tr: item.descriptionTr, description_en: item.descriptionEn,
-  image_url: await publicMedia(item.imageUrl), variants: item.variants, extras: item.extras,
+  variants: item.variants, extras: item.extras,
   visible: item.visible, sort_order: item.sortOrder, version: item.version,
   created_at: item.createdAt, updated_at: item.updatedAt,
-})));
+}));
 const events = await Promise.all((store.events ?? []).map(async event => ({
   id: event.id, event_type: event.eventType ?? "special", title_tr: event.titleTr,
   title_en: event.titleEn ?? event.titleTr, description_tr: event.descriptionTr,

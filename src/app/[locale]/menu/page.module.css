@@ -1,0 +1,26 @@
+.main {
+  scroll-margin-top: var(--site-header-height);
+}
+
+.heading {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding-block: clamp(32px, 3.8vw, 72px);
+  text-align: center;
+}
+
+.heading h1 {
+  margin: 0;
+  font-size: var(--type-size-display);
+}
+
+.heading p {
+  max-width: 50ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.unavailable {
+  composes: empty from "../../../components/site/menu.module.css";
+}

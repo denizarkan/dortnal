@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { createTranslator, useTranslations } from "next-intl";
-import { ArrowDown, ArrowLeft, ArrowUp, ImagePlus, Pencil, Plus, Search, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import en from "@/i18n/locales/en.json";
 import { formatPrice, parsePrice } from "@/lib/events/model";
 import { menuCommandAction, saveMenuCategoryAction, saveMenuItemAction } from "@/lib/menu/actions";
@@ -57,10 +57,7 @@ export function MenuManager({ initialMenu }: { initialMenu: MenuState }) {
         const index = peers.findIndex(entry => entry.id === record.id);
         const identity = { entity: tab, id: record.id, version: record.version };
         return <div className={styles.row} key={record.id}>
-          <div className={styles.identity}>{item?.imageUrl && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={item.imageUrl} alt="" width={60} height={60} loading="lazy" />
-          )}<div><button type="button" className={styles.name} disabled={pending} onClick={() => open(item ? { entity: "item", record: item } : { entity: "category", record: record as MenuCategory })}>{record.nameTr}</button><p>{item ? `${category?.nameTr}${category?.visible ? "" : ` (${t("hiddenStatus")})`}` : `${t(category!.group)} · ${t("count", { count: menu.items.filter(entry => entry.categoryId === record.id).length })}`}</p>{item && <small>{item.variants.map(option => `${option.labelTr ? `${option.labelTr}: ` : ""}${formatPrice(option.priceKurus, "tr")}`).join(" · ")}</small>}</div></div>
+          <div className={styles.identity}><button type="button" className={styles.name} disabled={pending} onClick={() => open(item ? { entity: "item", record: item } : { entity: "category", record: record as MenuCategory })}>{record.nameTr}</button><p>{item ? `${category?.nameTr}${category?.visible ? "" : ` (${t("hiddenStatus")})`}` : `${t(category!.group)} · ${t("count", { count: menu.items.filter(entry => entry.categoryId === record.id).length })}`}</p>{item && <small>{item.variants.map(option => `${option.labelTr ? `${option.labelTr}: ` : ""}${formatPrice(option.priceKurus, "tr")}`).join(" · ")}</small>}</div>
           <div className={styles.visibility}><button type="button" role="switch" aria-checked={record.visible} aria-label={t("visibilityLabel", { name: record.nameTr })} className={base.switch} disabled={pending} onClick={() => command({ ...identity, type: "visibility", visible: !record.visible })}><span /></button><span>{t(record.visible ? "visibleStatus" : "hiddenStatus")}</span></div>
           <div className={styles.actions}>
             <button className={base.iconButton} title={t("moveUp")} aria-label={`${record.nameTr}: ${t("moveUp")}`} disabled={pending || index === 0} onClick={() => command({ ...identity, type: "move", direction: -1 })}><ArrowUp size={17} /></button>
@@ -128,39 +125,20 @@ function ItemEditor({ record, categories, initialCategory, pending, submit, clos
   const t = useTranslations("MenuAdmin");
   const [variants, setVariants] = useState(() => priceRows(record?.variants ?? [{ labelTr: "", labelEn: "", priceKurus: 0 }]).map(row => record ? row : { ...row, price: "" }));
   const [extras, setExtras] = useState(() => priceRows(record?.extras ?? []));
-  const [imageUrl, setImageUrl] = useState(record?.imageUrl ?? "");
-  const [file, setFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState("");
-  const [uploadError, setUploadError] = useState(false);
-  const fileInput = useRef<HTMLInputElement>(null);
-  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (uploadError) return;
     const fields = new FormData(event.currentTarget);
     const data = new FormData();
     const prices = (rows: PriceRow[]) => rows.map(row => ({ labelTr: row.labelTr, labelEn: row.labelEn, priceKurus: parsePrice(row.price) }));
-    data.set("item", JSON.stringify({ ...(record ? { id: record.id, version: record.version } : {}), ...Object.fromEntries(["categoryId", "nameTr", "nameEn", "descriptionTr", "descriptionEn"].map(key => [key, fields.get(key)])), imageUrl, visible: fields.get("visible") === "on", variants: prices(variants), extras: prices(extras) }));
-    if (file) data.set("image", file);
+    data.set("item", JSON.stringify({ ...(record ? { id: record.id, version: record.version } : {}), ...Object.fromEntries(["categoryId", "nameTr", "nameEn", "descriptionTr", "descriptionEn"].map(key => [key, fields.get(key)])), visible: fields.get("visible") === "on", variants: prices(variants), extras: prices(extras) }));
     void submit(() => saveMenuItemAction(data), true);
   }
   return <EditorFrame title={t(record ? "editItem" : "addItem")} pending={pending} submit={save} close={close} feedback={feedback}>
-    <div className={base.formColumns}><div className={base.formMain}><div className={base.formCard}>
+    <div className={base.formMain}><div className={base.formCard}>
       <label className={base.field}>{t("category")}<select required name="categoryId" defaultValue={record?.categoryId ?? (initialCategory || categories[0]?.id)}>{categories.map(category => <option key={category.id} value={category.id}>{category.nameTr}{category.visible ? "" : ` (${t("hiddenStatus")})`}</option>)}</select></label>
       <div className={base.languageColumns}>{(["Tr", "En"] as const).map(language => <div key={language} lang={language === "Tr" ? "tr" : "en"}><p className={base.languageLabel}>{language === "Tr" ? "Türkçe" : "English"}</p><label className={base.field}>{language === "Tr" ? t("name") : english("name")}<input required maxLength={180} name={`name${language}`} defaultValue={record?.[`name${language}`] ?? ""} /></label><label className={base.field}>{language === "Tr" ? t("description") : english("description")}<textarea maxLength={5000} name={`description${language}`} defaultValue={record?.[`description${language}`] ?? ""} /></label></div>)}</div>
-    </div><div className={base.formCard}><PriceEditor rows={variants} setRows={setVariants} /><PriceEditor rows={extras} setRows={setExtras} extra /></div></div>
-      <aside className={base.formAside}><div className={base.formCard}><h2>{t("photo")}</h2><div className={styles.photoPreview}>{preview || imageUrl ? (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={preview || imageUrl} alt="" width={600} height={600} />
-      ) : <ImagePlus size={36} aria-label={t("photoEmpty")} />}</div>
-        <label className={base.field}>{t("photo")}<input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={event => {
-          const selected = event.target.files?.[0] ?? null;
-          if (selected && (!/^(image\/jpeg|image\/png|image\/webp)$/.test(selected.type) || selected.size > 3 * 1024 * 1024)) { setUploadError(true); setFile(null); setPreview(""); return; }
-          setUploadError(false); setFile(selected); setPreview(selected ? URL.createObjectURL(selected) : "");
-        }} /><small>{t("photoHint")}</small></label>
-        {uploadError && <p className={base.error} role="alert">{t("errors.upload")}</p>}
-        {(imageUrl || file) && <button data-dirty type="button" className={base.secondary} onClick={() => { setImageUrl(""); setFile(null); setPreview(""); setUploadError(false); if (fileInput.current) fileInput.current.value = ""; }}>{t("removePhoto")}</button>}
-      </div><div className={base.formCard}><label className={base.checkbox}><input type="checkbox" name="visible" defaultChecked={record?.visible ?? true} />{t("visible")}</label></div></aside>
+      <label className={base.checkbox}><input type="checkbox" name="visible" defaultChecked={record?.visible ?? true} />{t("visible")}</label>
+    </div><div className={base.formCard}><PriceEditor rows={variants} setRows={setVariants} /><PriceEditor rows={extras} setRows={setExtras} extra /></div>
     </div>
   </EditorFrame>;
 }

@@ -1,0 +1,61 @@
+.courtyard {
+  display: grid;
+  position: relative;
+  align-content: center;
+  min-height: 900px;
+  margin-inline: calc(0px - var(--home-side-inset));
+  padding-block: 160px 100px;
+  border-top: 1px solid var(--ink);
+  background: var(--surface-content);
+  overflow: hidden;
+}
+
+.courtyardLayout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+
+.courtyardCopy { padding-inline-end: clamp(24px, 5vw, 88px); }
+.textLink {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 20px;
+  font-size: var(--type-size-body);
+  line-height: var(--type-leading-compact);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.textLink:hover { color: var(--wine); text-decoration-thickness: 2px; }
+
+.courtyardGallery {
+  --carousel-controls-margin-top: 28px;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.courtyardStack { --courtyard-peek: clamp(18px, 1.8vw, 28px); position: relative; aspect-ratio: 1; }
+.courtyardCard {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  transition: right 520ms ease, width 520ms ease, opacity 420ms ease;
+}
+.courtyardCard img { object-fit: cover; }
+.courtyardCard[data-depth="0"] { right: 0; width: 100%; opacity: 1; z-index: 4; }
+.courtyardCard[data-depth="1"] { right: calc(-1 * var(--courtyard-peek)); width: 92%; opacity: .50; z-index: 3; }
+.courtyardCard[data-depth="2"] { right: calc(-2 * var(--courtyard-peek)); width: 84%; opacity: .25; z-index: 2; }
+.courtyardCard[data-depth="3"] { right: calc(-3 * var(--courtyard-peek)); width: 76%; opacity: .12; z-index: 1; }
+
+@media (width >= 1024px) {
+  .courtyard { margin-block-start: -1px; }
+}
+@media (max-width: 1200px) {
+  .courtyard { min-height: 780px; }
+}
+@media (width < 1024px) {
+  .courtyard { min-height: 0; padding-block: 72px 60px; }
+  .courtyardLayout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .courtyardCopy { padding-inline-end: 0; }
+  .courtyardGallery { width: min(100%, 700px); margin-inline: auto; }
+  .courtyardStack { --courtyard-peek: min(8px, calc((var(--site-content-gutter) + var(--home-side-inset)) / 3)); }
+}

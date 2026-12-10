@@ -1,0 +1,1 @@
+ALTER TABLE "dortnal"."events" ADD COLUMN "ticket_url" text DEFAULT '' NOT NULL;

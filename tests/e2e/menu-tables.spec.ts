@@ -4,7 +4,7 @@ for (const locale of ["tr", "en"] as const) {
   test(`${locale}: shared drink tables align every category and retain compact mobile rows`, async ({ page }) => {
     await page.goto(locale === "en" ? "/en/menu" : "/menu");
     await page.evaluate(() => document.fonts.ready);
-    await page.locator("#menu-tab-drinks").click();
+    await page.getByRole("button", { name: locale === "en" ? "Drinks" : "İçecekler", exact: true }).click();
     for (const width of [768, 1280, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       const problems = await page.locator("#menu-panel-drinks").evaluate(panel => {

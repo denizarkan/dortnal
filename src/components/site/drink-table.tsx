@@ -1,5 +1,4 @@
 import { Fragment, type CSSProperties } from "react";
-import staticImageLoader from "@/lib/static-image-loader";
 import type { MenuItem, PriceOption } from "@/lib/menu/model";
 import { menuText } from "@/lib/menu/model";
 import { formatPrice } from "@/lib/events/model";
@@ -20,9 +19,10 @@ function servingVolume(option: PriceOption) {
   return match ? Number(match[1].replace(",", ".")) * ({ ml: 1, cl: 10, l: 1000 }[match[2].toLowerCase()] ?? 1) : -1;
 }
 
-export function DrinkTable({ items, allItems, locale, headingId, itemHeading, priceHeading, extrasHeading, omitUnlabelledColumn = false }: {
+export function DrinkTable({ items, allItems, locale, headingId, itemHeading, itemHeadingLevel: ItemHeading = "h3", priceHeading, extrasHeading, omitUnlabelledColumn = false }: {
   items: MenuItem[]; allItems: MenuItem[]; locale: string; headingId: string;
   itemHeading: string; priceHeading: string; extrasHeading: string;
+  itemHeadingLevel?: "h3" | "h4";
   omitUnlabelledColumn?: boolean;
 }) {
   const columns = [...new Map(allItems.flatMap(item => keyedOptions(item.variants)).map(column => [column.key, column])).values()]
@@ -42,17 +42,14 @@ export function DrinkTable({ items, allItems, locale, headingId, itemHeading, pr
         return <Fragment key={item.id}>
           <tr data-has-extras={item.extras.length > 0 || undefined}>
             <th scope="row" colSpan={standalonePrice ? columns.length + 1 : undefined}><div className={standalonePrice ? styles.standaloneDrinkPrice : undefined}><div className={styles.drinkIdentity}>
-              {item.imageUrl && <div className={styles.photo}>{/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={staticImageLoader({ src: item.imageUrl, width: 640 })} alt={text.name} width={600} height={600} loading="lazy" decoding="async" />
-              </div>}
-              <div className={styles.itemCopy}><h3>{text.name}</h3>{text.description && <p>{text.description}</p>}</div>
+              <div className={styles.itemCopy}><ItemHeading>{text.name}</ItemHeading>{text.description && <p>{text.description}</p>}</div>
             </div>{standalonePrice && <span>{formatPrice(standalonePrice.priceKurus, locale)}</span>}</div></th>
             {!standalonePrice && columns.map(column => <td key={column.key}>{prices.has(column.key) ? formatPrice(prices.get(column.key)!.priceKurus, locale) : null}</td>)}
           </tr>
           {item.extras.length > 0 && <tr className={styles.drinkExtrasRow}>
             <th scope="row"><span className="sr-only">{text.name} — {extrasHeading}</span></th>
             <td colSpan={columns.length}><div className={styles.extras}>
-              <h4>{extrasHeading}</h4>
+              <p className={styles.extrasHeading}>{extrasHeading}</p>
               <dl className={styles.prices}>{item.extras.map((option, index) => <div key={index}><dt>{locale === "en" ? option.labelEn : option.labelTr}</dt><dd>+{formatPrice(option.priceKurus, locale)}</dd></div>)}</dl>
             </div></td>
           </tr>}

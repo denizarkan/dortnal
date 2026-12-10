@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import path from "node:path";
-import { readFile, readdir, realpath, rm } from "node:fs/promises";
+import { readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
 
 const state = vi.hoisted(() => ({ cookies: new Map<string, string>(), host: "localhost:3000" }));
 vi.mock("server-only", () => ({}));
@@ -16,8 +16,7 @@ let directory = "";
 let categoryId = "";
 let itemId = "";
 const category = { group: "food", nameTr: "Test kategorisi", nameEn: "Test category", descriptionTr: "Kategori açıklaması", descriptionEn: "Category description", noteTr: "Alt not", noteEn: "Note", visible: true };
-const item = { nameTr: "Test yemeği", nameEn: "Test dish", descriptionTr: "Tam açıklama", descriptionEn: "Complete description", imageUrl: "", visible: true, variants: [{ labelTr: "", labelEn: "", priceKurus: 50000 }], extras: [] };
-const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh2kAAAAASUVORK5CYII=", "base64");
+const item = { nameTr: "Test yemeği", nameEn: "Test dish", descriptionTr: "Tam açıklama", descriptionEn: "Complete description", visible: true, variants: [{ labelTr: "", labelEn: "", priceKurus: 50000 }], extras: [] };
 function payload(value: object, photo?: File) { const data = new FormData(); data.set("item", JSON.stringify(value)); if (photo) data.set("image", photo); return data; }
 beforeAll(async () => {
   vi.stubEnv("NODE_ENV", "development"); vi.stubEnv("DATABASE_URL", ""); vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", ""); vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", ""); vi.stubEnv("DORTNAL_LOCAL_NAMESPACE", `unit-menu-${process.pid}`);
@@ -37,7 +36,7 @@ describe.sequential("local menu administration", () => {
     expect(await actions.saveMenuCategoryAction(null)).toEqual({ ok: false, error: "unauthorized" });
     expect(await actions.saveMenuItemAction(payload({}))).toEqual({ ok: false, error: "unauthorized" });
     expect(await actions.menuCommandAction({ type: "import" })).toEqual({ ok: false, error: "unauthorized" });
-    expect((await repository.publicMenu()).items).toHaveLength(194);
+    expect((await repository.publicMenu()).items).toHaveLength(188);
   });
   it("creates bilingual categories and items without changing owner credentials", async () => {
     const access = await import("../../src/lib/admin/access");
@@ -58,20 +57,22 @@ describe.sequential("local menu administration", () => {
     expect(await actions.saveMenuItemAction(payload({ ...item, categoryId, nameEn: "" }))).toMatchObject({ ok: false, error: "invalid" });
     expect(await actions.saveMenuItemAction(payload({ ...item, categoryId: "90000000-0000-4000-8000-000000000001" }))).toMatchObject({ ok: false, error: "missing" });
   });
-  it("saves image uploads and rejects video and spoofed image uploads", async () => {
+  it("discards legacy image fields and ignores an old upload on save", async () => {
     const saved = (await repository.adminMenu()).items.find(entry => entry.id === itemId)!;
-    const updated = await actions.saveMenuItemAction(payload(saved, new File([png], "dish.png", { type: "image/png" })));
+    const file = path.join(directory, "events.json");
+    const raw = JSON.parse(await readFile(file, "utf8"));
+    const imageUrl = "/api/local-posters/80000000-0000-4000-8000-000000000001.png";
+    raw.menu.items.find((entry: { id: string }) => entry.id === itemId).imageUrl = imageUrl;
+    await writeFile(file, JSON.stringify(raw), "utf8");
+    const publicItem = (await repository.publicMenu()).items.find(entry => entry.id === itemId);
+    expect(publicItem).toEqual(saved);
+    expect((await repository.adminMenu()).items.find(entry => entry.id === itemId)).toEqual(saved);
+
+    const updated = await actions.saveMenuItemAction(payload({ ...saved, imageUrl }, new File(["legacy"], "dish.png", { type: "image/png" })));
     expect(updated.ok).toBe(true); if (!updated.ok) throw new Error(updated.error);
-    const photo = updated.menu.items.find(entry => entry.id === itemId)!.imageUrl;
-    expect(photo).toMatch(/^\/api\/local-posters\/.+\.png$/);
-    expect(await readFile(path.join(directory, "posters", photo.split("/").at(-1)!))).toEqual(png);
-    const bytes = new Uint8Array(32); bytes.set([0, 0, 0, 24, ...Buffer.from("ftypisom"), 0, 0, 0, 0, ...Buffer.from("isommp42")]);
-    expect(await actions.saveMenuItemAction(payload(saved, new File([bytes], "video.mp4", { type: "video/mp4" })))).toMatchObject({ ok: false, error: "upload" });
-    expect(await actions.saveMenuItemAction(payload(saved, new File(["not an image"], "spoof.jpg", { type: "image/jpeg" })))).toMatchObject({ ok: false, error: "upload" });
-    const files = await readdir(path.join(directory, "posters"));
-    expect(await actions.saveMenuItemAction(payload(saved, new File([png], "stale.png", { type: "image/png" })))).toMatchObject({ ok: false, error: "conflict" });
-    expect(await readdir(path.join(directory, "posters"))).toEqual(files);
-    expect((await repository.publicMenu()).items.find(entry => entry.id === itemId)!.imageUrl).toBe(photo);
+    expect(updated.menu.items.find(entry => entry.id === itemId)).toMatchObject({ version: saved.version + 1, variants: saved.variants });
+    expect(await readFile(file, "utf8")).not.toContain('"imageUrl"');
+    expect(await readdir(directory)).not.toContain("posters");
   });
   it("hides and restores items and categories immediately in public data", async () => {
     let current = (await repository.adminMenu()).items.find(entry => entry.id === itemId)!;
@@ -86,8 +87,8 @@ describe.sequential("local menu administration", () => {
   });
   it("edits prices and descriptions, prevents stale writes and unsafe category deletion", async () => {
     const current = (await repository.adminMenu()).items.find(entry => entry.id === itemId)!;
-    expect(await actions.saveMenuItemAction(payload({ ...current, imageUrl: "", variants: [{ labelTr: "Porsiyon", labelEn: "Serving", priceKurus: 65000 }], descriptionTr: "Yeni açıklama" }))).toMatchObject({ ok: true });
-    expect((await repository.publicMenu()).items.find(entry => entry.id === itemId)).toMatchObject({ imageUrl: "", variants: [{ priceKurus: 65000 }], descriptionTr: "Yeni açıklama" });
+    expect(await actions.saveMenuItemAction(payload({ ...current, variants: [{ labelTr: "Porsiyon", labelEn: "Serving", priceKurus: 65000 }], descriptionTr: "Yeni açıklama" }))).toMatchObject({ ok: true });
+    expect((await repository.publicMenu()).items.find(entry => entry.id === itemId)).toMatchObject({ variants: [{ priceKurus: 65000 }], descriptionTr: "Yeni açıklama" });
     expect(await actions.saveMenuItemAction(payload(current))).toMatchObject({ ok: false, error: "conflict" });
     expect(await actions.menuCommandAction({ type: "delete", entity: "category", id: categoryId, version: 3 })).toMatchObject({ ok: false, error: "categoryNotEmpty" });
     expect(await actions.menuCommandAction({ type: "delete", entity: "item", id: itemId, version: current.version + 1 })).toMatchObject({ ok: true });
@@ -98,7 +99,8 @@ describe.sequential("local menu administration", () => {
     expect(await actions.menuCommandAction({ type: "import" })).toMatchObject({ ok: false, error: "notEmpty" });
     await store.changeLocalStore(data => { data.menu = { categories: [], items: [] }; });
     expect(await actions.menuCommandAction({ type: "import" })).toMatchObject({ ok: true });
-    expect((await repository.publicMenu()).items).toHaveLength(194);
+    expect((await repository.adminMenu()).items).toHaveLength(194);
+    expect((await repository.publicMenu()).items).toHaveLength(188);
     expect(await actions.menuCommandAction({ type: "import" })).toMatchObject({ ok: false, error: "notEmpty" });
     state.cookies.clear();
     expect(await actions.menuCommandAction({ type: "import" })).toMatchObject({ ok: false, error: "unauthorized" });

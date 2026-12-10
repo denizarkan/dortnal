@@ -2,21 +2,21 @@ import { expect, test } from "@playwright/test";
 import english from "../../src/i18n/locales/en.json";
 import turkish from "../../src/i18n/locales/tr.json";
 
-test("unprefixed hero stays Turkish with an English browser preference", async ({ page }) => {
+test("unprefixed homepage stays Turkish with an English browser preference", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Urla Sanat Sokağı’nda eşsiz bir Gastropub, Mahalle Meyhanesi ve Etkinlik Mekanı");
-  await expect(page.getByRole("link", { name: "Masamıza Katılın" })).toHaveAttribute("href", "/rezervasyon");
-  await expect(page.getByRole("link", { name: "Sahnede Ne Var?" })).toHaveAttribute("href", "/etkinlikler");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(turkish.Homepage.heading);
+  await expect(page.locator("#programme").getByRole("link", { name: turkish.Events.all })).toHaveAttribute("href", "/etkinlikler");
+  await expect(page.getByRole("contentinfo").locator('a[href="/rezervasyon"]').first()).toBeVisible();
 });
 
-test("English hero has translated copy and working destination", async ({ page }) => {
+test("English homepage has translated copy and a working events link", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.Home.heading);
-  await page.getByRole("link", { name: "What’s on Stage?" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.Homepage.heading);
+  await page.locator("#programme").getByRole("link", { name: english.Events.all }).click();
   await expect(page).toHaveURL(/\/en\/events$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(turkish.Events.heroTitle);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.Navigation.events);
 });
 
 test("navigation opens, traps focus, and closes with Escape", async ({ page }) => {
@@ -26,7 +26,9 @@ test("navigation opens, traps focus, and closes with Escape", async ({ page }) =
   await expect(dialog).not.toBeVisible();
   await trigger.click();
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("navigation", { name: "Ana navigasyon" }).getByRole("link")).toHaveCount(8);
+  const primaryNavigation = dialog.locator(".navigation-primary").getByRole("navigation", { name: "Ana navigasyon" });
+  await expect(primaryNavigation.getByRole("link")).toHaveCount(7);
+  await expect(primaryNavigation.locator('a[href="/iletisim"]')).toHaveCount(0);
   await page.keyboard.press("Shift+Tab");
   await expect.poll(() => page.evaluate(() => document.querySelector("dialog")?.contains(document.activeElement))).toBe(true);
   await page.keyboard.press("Escape");
@@ -61,11 +63,11 @@ for (const reservedScrollbar of [false, true]) {
   });
 }
 
-test("language switch opens the equivalent English hero", async ({ page }) => {
+test("language switch opens the equivalent English homepage", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("navigation", { name: "Dil seçimi" }).getByRole("link", { name: "English", exact: true }).click();
   await expect(page).toHaveURL(/\/en$/);
-  await expect(page.getByRole("link", { name: "Join Our Table" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(english.Homepage.heading);
 });
 
 test("reduced motion leaves the background video paused", async ({ page }) => {
@@ -82,6 +84,7 @@ test("unknown pages still return a real 404", async ({ request }) => {
 
 test("background video can be paused and resumed", async ({ page }) => {
   await page.goto("/");
+  await page.locator(".hero-video").scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "Videoyu duraklat" }).click();
   await expect(page.getByRole("button", { name: "Videoyu oynat" })).toBeVisible();
   await expect.poll(() => page.locator(".hero-video").evaluate((video) => (video as HTMLVideoElement).paused)).toBe(true);

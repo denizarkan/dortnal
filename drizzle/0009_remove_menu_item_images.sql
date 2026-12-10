@@ -1,0 +1,1 @@
+ALTER TABLE "dortnal"."menu_items" DROP COLUMN "image_url";

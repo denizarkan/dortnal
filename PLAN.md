@@ -536,7 +536,7 @@ Built locally on 2026-10-07 at `/` (Turkish default) and `/en` (English). Uses t
 
 The main navigation is hidden in a full-screen dialog until the hamburger/label is activated. All eight links are present, with focus wrapping, Escape-to-close, focus restoration, and body-scroll handling. Locale switching preserves the equivalent page. Video can be paused/resumed and stays paused for reduced-motion preferences.
 
-All public/interface text is in i18n resources. Localized route mappings are implemented; Turkish uses `/etkinlikler`, `/mekan`, `/hikayemiz`, `/iletisim`, `/rezervasyon`, while English uses the corresponding `/en` routes. Menu and Restaurant are directly linked.
+All public/interface text is in i18n resources. Localized route mappings are implemented; Turkish uses `/etkinlikler`, `/mekan`, `/hikayemiz`, and `/rezervasyon`, while English uses the corresponding `/en` routes. Menu and Restaurant are directly linked.
 
 The CTA links currently lead to localized destination shells for Events and Reservations. These shells show their page headings and shared navigation; full page content, WhatsApp handoff, phone form, and email delivery are still pending. Incomplete destination shells are marked noindex until their real content is built. No business number or email destination was guessed.
 

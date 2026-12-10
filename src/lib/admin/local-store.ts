@@ -17,6 +17,10 @@ type LocalStore = {
   };
   failedAttempts?: { count: number; resetAt: number };
 };
+type LegacyLocalStore = Omit<LocalStore, "events" | "menu"> & {
+  events: LegacyEventRecord[];
+  menu?: { categories: MenuState["categories"]; items: (MenuState["items"][number] & { imageUrl?: string })[] };
+};
 // Optional isolated namespace for automated local verification; never leaves .local/.
 const namespace = process.env.DORTNAL_LOCAL_NAMESPACE ?? "";
 if (namespace && !/^[a-z0-9-]+$/.test(namespace)) throw new Error("Invalid local store namespace");
@@ -27,7 +31,8 @@ export function localDirectory() { assertLocalMode(); return localDir; }
 export async function readLocalStore(): Promise<LocalStore> {
   assertLocalMode();
   try {
-    const store = JSON.parse(await readFile(path.join(localDir, "events.json"), "utf8")) as Omit<LocalStore, "events"> & { events: LegacyEventRecord[] };
+    const store = JSON.parse(await readFile(path.join(localDir, "events.json"), "utf8")) as LegacyLocalStore;
+    store.menu?.items.forEach(item => { delete item.imageUrl; });
     return { ...store, events: store.events.map(normalizeEventRecord) };
   }
   catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return { events: [] }; throw error; }

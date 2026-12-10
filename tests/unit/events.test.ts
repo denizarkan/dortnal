@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, eventInputSchema, eventText, nextOccurrence, normalizeEventRecord, parsePrice, upcomingEvents, venueInstant, type EventRecord, type LegacyEventRecord } from "../../src/lib/events/model";
+import { addDays, eventInputSchema, eventText, nextOccurrence, normalizeEventRecord, occurrenceDate, occurrenceForDate, parsePrice, upcomingEvents, venueInstant, type EventRecord, type LegacyEventRecord } from "../../src/lib/events/model";
 import { EVENT_TYPES, eventCatalog } from "../../src/i18n/event-catalog";
 const event: EventRecord = {
   id: "8a5a16c2-8798-4f98-8642-6e6aa0064271", version: 1, createdAt: "2026-10-10T00:00:00Z", updatedAt: "2026-10-10T00:00:00Z",
@@ -8,9 +8,19 @@ const event: EventRecord = {
   priceNotes: "",
   titleTr: "Test buluşması", titleEn: "Test gathering", descriptionTr: "Test açıklama", descriptionEn: "Test description",
   posterUrl: "/assets/images/test.jpg", posterAltTr: "Test afişi", posterAltEn: "Test poster", priceKurus: 250000,
-  date: "2026-10-17", startTime: "19:00", endTime: "00:00", endNextDay: true, weekly: false, recurrenceEnabled: true,
+  date: "2026-10-17", startTime: "19:00", endTime: "00:00", endNextDay: true, weekly: false, recurrenceEnabled: true, ticketUrl: "",
 };
 describe("event scheduling", () => {
+  it("resolves only valid dates for one-time and recurring event pages", () => {
+    const weekly = { ...event, weekly: true };
+    const occurrence = occurrenceForDate(weekly, "2026-10-24");
+    expect(occurrence).toMatchObject({ start: "2026-10-24T16:00:00.000Z", end: "2026-10-24T21:00:00.000Z" });
+    expect(occurrenceDate(occurrence!.start)).toBe("2026-10-24");
+    expect(occurrenceForDate(weekly, "2026-10-25")).toBeNull();
+    expect(occurrenceForDate(weekly, "2026-10-10")).toBeNull();
+    expect(occurrenceForDate(event, "2026-10-24")).toBeNull();
+    expect(occurrenceForDate(weekly, "2026-02-30")).toBeNull();
+  });
   it("uses Istanbul time independently of the server timezone and crosses midnight", () => {
     expect(venueInstant("2026-10-17", "19:00").toISOString()).toBe("2026-10-17T16:00:00.000Z");
     expect(nextOccurrence(event, new Date("2026-10-17T15:00:00Z"))).toMatchObject({ start: "2026-10-17T16:00:00.000Z", end: "2026-10-17T21:00:00.000Z" });
@@ -35,8 +45,28 @@ describe("event scheduling", () => {
     const once = { ...event, id: "once", date: "2026-10-15" };
     expect(upcomingEvents([weekly, once], new Date("2026-10-14"), 1)[0].event.id).toBe("once");
   });
+  it("lists the next three weekly dates separately alongside one-time events", () => {
+    const karaoke = { ...event, id: "karaoke", eventType: "karaoke" as const, date: "2026-12-04", weekly: true };
+    const once = { ...event, id: "once", date: "2026-12-12" };
+    const paused = { ...karaoke, id: "paused", recurrenceEnabled: false };
+    const dates = upcomingEvents([karaoke, once, paused], new Date("2026-12-07"), 8, { weeklyOccurrences: 3 });
+    expect(dates.map(({ event, start, end }) => [event.id, start, end])).toEqual([
+      ["karaoke", "2026-12-11T16:00:00.000Z", "2026-12-11T21:00:00.000Z"],
+      ["once", "2026-12-12T16:00:00.000Z", "2026-12-12T21:00:00.000Z"],
+      ["karaoke", "2026-12-18T16:00:00.000Z", "2026-12-18T21:00:00.000Z"],
+      ["karaoke", "2026-12-25T16:00:00.000Z", "2026-12-25T21:00:00.000Z"],
+    ]);
+  });
 });
 describe("event validation", () => {
+  it("accepts optional HTTPS ticket links and normalizes older records", () => {
+    expect(eventInputSchema.parse({ ...event, ticketUrl: "https://tickets.example/event" }).ticketUrl).toBe("https://tickets.example/event");
+    expect(eventInputSchema.safeParse({ ...event, ticketUrl: "javascript:alert(1)" }).success).toBe(false);
+    expect(eventInputSchema.safeParse({ ...event, ticketUrl: "http://tickets.example" }).success).toBe(false);
+    const legacy = { ...event } as LegacyEventRecord;
+    delete legacy.ticketUrl;
+    expect(normalizeEventRecord(legacy).ticketUrl).toBe("");
+  });
   it("accepts exactly the fixed choices and uses their canonical programme names", () => {
     for (const eventType of EVENT_TYPES.filter(type => type !== "special")) {
       const parsed = eventInputSchema.parse({ ...event, eventType, titleTr: "Overridden", titleEn: "Overridden" });

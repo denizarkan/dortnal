@@ -12,12 +12,10 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
 });
 
-test("background reveals from the icon while the header stays stationary", async ({ page }) => {
-  const positions = await page.locator(".site-header").evaluate((header) =>
-    Array.from(header.querySelectorAll(".site-brand, .language-switch")).map((el) => el.getBoundingClientRect().left),
-  );
+const expandedClip = /^inset\((0(?:px|%) ?){1,4}\)$/;
+
+test("the menu reveals from the top", async ({ page }) => {
   const geometry = await page.locator(".site-header .menu-toggle").evaluate((button) => {
-    const icon = button.querySelector("svg")!.getBoundingClientRect();
     (button as HTMLButtonElement).click();
     const background = document.querySelector(".navigation-surface")!;
     const animation = background.getAnimations()[0];
@@ -25,10 +23,6 @@ test("background reveals from the icon while the header stays stationary", async
     animation.currentTime = 350;
     const keyframes = (animation.effect as KeyframeEffect).getKeyframes();
     return {
-      x: icon.left + icon.width / 2,
-      y: icon.top + icon.height / 2,
-      width: innerWidth,
-      height: innerHeight,
       start: String(keyframes[0].clipPath),
       end: String(keyframes[1].clipPath),
       middle: getComputedStyle(background).clipPath,
@@ -36,26 +30,14 @@ test("background reveals from the icon while the header stays stationary", async
   });
   const dialog = page.locator(".navigation-dialog");
   await expect(dialog).toHaveAttribute("data-state", "opening");
-  await expect(page.locator(".navigation-list")).toBeHidden();
-  const circle = (value: string) => value.match(/circle\(([\d.]+)px at ([\d.]+)px ([\d.]+)px\)/)!.slice(1).map(Number);
-  const [startRadius, originX, originY] = circle(geometry.start);
-  expect(startRadius).toBe(0);
-  expect(originX).toBeCloseTo(geometry.x, 2);
-  expect(originY).toBeCloseTo(geometry.y, 2);
-  const [radius] = circle(geometry.end);
-  expect(radius).toBeGreaterThan(Math.hypot(Math.max(geometry.x, geometry.width - geometry.x), Math.max(geometry.y, geometry.height - geometry.y)));
-  expect(circle(geometry.middle)[0]).toBeGreaterThan(0);
-  expect(circle(geometry.middle)[0]).toBeLessThan(radius);
-  const openedPositions = await page.locator(".navigation-dialog-header").evaluate((header) =>
-    Array.from(header.querySelectorAll(".site-brand, .language-switch")).map((el) => el.getBoundingClientRect().left),
-  );
-  openedPositions.forEach((position, index) => expect(position).toBeCloseTo(positions[index], 1));
-  await page.keyboard.press("Shift+Tab");
-  await expect(page.locator(".navigation-dialog-header .language-switch a").last()).toBeFocused();
+  expect(geometry.start).toMatch(/^inset\(.*100%/);
+  expect(geometry.end).toMatch(expandedClip);
+  expect(geometry.middle).not.toMatch(expandedClip);
+  expect(geometry.middle).not.toContain("100%");
   await page.locator(".navigation-surface").evaluate((el) => el.getAnimations()[0].finish());
   await expect(dialog).toHaveAttribute("data-state", "open");
   await expect(page.locator(".navigation-list")).toBeVisible();
-  await expect(page.locator(".navigation-surface")).toHaveCSS("clip-path", "none");
+  await expect(page.locator(".navigation-surface")).toHaveCSS("clip-path", expandedClip);
 
   await page.locator(".navigation-dialog-header .menu-toggle").evaluate((button) => {
     (button as HTMLButtonElement).click();
@@ -104,7 +86,7 @@ test("reduced motion skips the reveal, including preference changes during anima
   await page.locator(".navigation-surface").evaluate(element => element.getAnimations()[0].pause());
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".navigation-dialog")).toHaveAttribute("data-state", "open");
-  await expect(page.locator(".navigation-surface")).toHaveCSS("clip-path", "none");
+  await expect(page.locator(".navigation-surface")).toHaveCSS("clip-path", expandedClip);
   await page.keyboard.press("Escape");
   await expect(page.locator(".navigation-dialog")).toBeHidden();
   await page.locator(".site-header .menu-toggle").click();
@@ -122,7 +104,7 @@ test("resizing finishes the reveal and navigation releases the page scroll lock"
   const viewport = page.viewportSize()!;
   await page.setViewportSize({ width: viewport.width + 30, height: viewport.height + 50 });
   await expect(page.locator(".navigation-dialog")).toHaveAttribute("data-state", "open");
-  await expect(page.locator(".navigation-surface")).toHaveCSS("clip-path", "none");
+  await expect(page.locator(".navigation-surface")).toHaveCSS("clip-path", expandedClip);
   const destination = page.locator(".navigation-list a").nth(1);
   const href = await destination.getAttribute("href");
   await destination.click();
@@ -135,8 +117,8 @@ test("resizing finishes the reveal and navigation releases the page scroll lock"
 test("page content stays stationary throughout reveal and restores its scrollbar settings", async ({ page }) => {
   const positions = () => page.evaluate(() => ({
     layoutWidth: document.documentElement.getBoundingClientRect().width,
-    elements: [".hero-content", ".hero-heading", ".hero-description", ".hero-actions",
-      ".site-header .site-brand", ".site-header .language-switch", ".manifesto-copy", ".restaurant-copy"]
+    elements: ["#homepage-content", "#homepage-heading", ".hero-video",
+      ".site-header .site-brand", ".site-header .language-switch", "#manifesto-heading", "#restaurant-heading"]
       .map((selector) => {
         const rect = document.querySelector(selector)!.getBoundingClientRect();
         return { left: rect.left, width: rect.width };

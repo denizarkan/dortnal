@@ -76,6 +76,62 @@
       "conceptNights": "KONSEPT GECELER"
     }
   },
+  "ReservationsPage": {
+    "intro": "Rezervasyon için bize telefon ya da WhatsApp üzerinden ulaşabilirsiniz.",
+    "whatsapp": "WhatsApp üzerinden rezervasyon yapın"
+  },
+  "StoryPage": {
+    "title": "Dörtnal’ın Hikayesi",
+    "tagline": "Gastropub & Mahalle Meyhanesi | Sahne",
+    "heading": "Her Şey Bir Hayalle Başladı",
+    "question": "\"Biz nasıl bir mekanda vakit geçirmek isterdik?\" dedik.",
+    "origins": "Dörtnal’ın şimdiki alanında bulunan eski nalbanthane ve demir atölyesini bir tasarım ofisine dönüştürme fikriyle yola çıkmıştık. “Şu köşeye bir kahve makinesi mi koysak?” derken konu konuyu açtı ve \"Bize sadece çay kahve değil, dostlarla paylaşılan samimi sofralar yakışır\" diyerek kendi sığınağımızı yarattık. Bizler sadece bir mekan işletmekten öte, hayata bakış açımızı ve duruşumuzu bu taş duvarlara işleyen ev sahipleriyiz.",
+    "hosts": "Şafak’ı mesleğinden arta kalan zamanlarda, barın arkasında size imza bir kokteyl hazırlarken ya da sahnede derinlikli bir sohbete yön verirken görebilirsiniz; Pınar ise bir şantiyeden dönüp masanızda keyifli vakit geçirmeniz için gecenin tüm ince detaylarını kurguluyor olabilir. Dörtnal’da her şey, ekibimizin el emeğinden süzülüp masanıza gelir.",
+    "values": "Burası bizim keyif alanımız ve bunu soframıza oturan misafirlerimizle paylaşmak tek önceliğimiz. Bu yüzden bilinen ezberlerin ve kalıpların dışında, sadece sahici bağlar kurmayı önemsiyoruz. Dumansız, gürültüsüz, samimi bir atmosferde; gerçek lezzetlerin ve derin sohbetlerin izini sürenler için burası her zaman Urla'nın kalbindeki en gerçek hikaye olarak kalacak.",
+    "heroPhotoAlt": "Dörtnal’ın loş ışıklı Taş Salon’unda uzun bir sofra etrafında buluşan konuklar",
+    "beforePhotoAlt": "Dörtnal açılmadan önce eski nalbanthane ve demir atölyesinin köşe cephesi",
+    "afterPhotoAlt": "Dörtnal’ın ışıkları yanan köşe binası ve sokağa açılan masaları",
+    "comparisonLabel": "Dörtnal’ın binasının eski ve bugünkü hâlini karşılaştır",
+    "comparisonValue": "Önce %{before}, sonra %{after}"
+  },
+  "VenuePage": {
+    "title": "Dışarıdan köşe bir mahalle barı, içeriden katman katman açılan bir sahne: Dörtnal",
+    "intro": "Urla’nın taş sokaklarında dolaşırken karşınıza çıkan, her köşesinde başka bir ritim, her alanında başka bir deneyim barındırır.",
+    "spaces": {
+      "corner": {
+        "title": "Köşe Salon (Bar&Mutfak)",
+        "description": "Taş fırından yükselen pizza ve odun ateşinden çıkan barbekü kokularının, vişne mermer barımızda sallanan imza kokteyllerle, bira ve rakıyla buluştuğu samimi alanımız.",
+        "imageAlt": "Köşe Salon’da renkli sarkıt lambaların aydınlattığı bar"
+      },
+      "stage": {
+        "title": "Taş Salon (Etkinlik & Sahne)",
+        "description": "Burası Dörtnal’ın buluşma, paylaşma ve eğlence salonu. Filmoterapi, Uzun Geceler, Karaoke, canlı müzik, konsept geceler ve Uzun Masa etkinliklerine ev sahipliği yapıyor. Sinema perdesi, tarihi taş duvarları ve bağımsız girişiyle burası; hem sanata açılan dinamik bir sahne hem de özel kutlamalar, kurumsal toplantılar ve kapalı gruplar için dış dünyadan tamamen izole bir etkinlik alanı.",
+        "imageAlt": "Taş Salon’da karaoke sahnesinde şarkı söyleyen bir konuk ve masalarda oturan izleyiciler"
+      },
+      "terrace": {
+        "title": "Teras (Üst Kat)",
+        "description": "Urla’nın o kendine has taş binalarına ve muhteşem çatılarına farklı bir bakış sunan, sakinliğiyle, rüzgarıyla ve nefis manzarasıyla baş başa kalmak isteyenlerin sığınağı.",
+        "imageAlt": "Dörtnal’ın ışıklandırılmış üst kat terasının sokaktan görünümü"
+      },
+      "garden": {
+        "title": "Bahçe",
+        "description": "Urla’nın meşhur Akpınar Deresi’nin kenarında yer alan açık bahçe alanımız. Bu alan; mahallenin o zamansız sakinliğini kendi ritminde yaşamak isteyen tüm müdavimlerimizin ortak buluşma noktasıdır.",
+        "imageAlt": "Bahçede açık havada bir masanın etrafında kadeh kaldıran konuklar"
+      },
+      "street": {
+        "title": "Sokak (Dükkan Önü)",
+        "description": "Akşam serinliğinde gelip geçeni izlemek, sokağın o tatlı ritmine ortak olmak ve neşeli bir Urla akşamının tam merkezinde yerinizi almak için en keyifli köşemiz.",
+        "imageAlt": "Dörtnal’ın kırmızı tentesi altında, taş sokağa bakan masalarda oturan konuklar"
+      }
+    }
+  },
+  "RestaurantPage": {
+    "title": "Dörtnal Mutfak",
+    "quote": "Bizi doğrudan Urla sokaklarının ruhunda bulabilirsiniz.",
+    "intro": "Dörtnal; sadeliğin, samimiyetin ve abartıdan uzak bir gastronomi anlayışının merkezinde filizlendi.",
+    "welcome": "Biz, masalarımızda ağırladığımız dostlarımızın huzurunu ve keyfini merkeze alan samimiyete inanıyoruz. Gündelik hayatın tüm koşturmasını ve yükünü bırakıp, masaya en huzurlu halinizle oturmak istiyorsanız; Dörtnal’dasınız.",
+    "heroAlt": "Dörtnal’da meze tabaklarıyla donatılmış bir sofra"
+  },
   "Restaurant": {
     "eyebrow": "DÖRTNAL RESTAURANT",
     "heading": "Dörtnal’da seçim de ritim de tamamen size ait.",
@@ -85,6 +141,7 @@
     "imageAlt": "Dörtnal lezzetleri — fotoğraf {number}"
   },
   "Admin": {
+    "ticketUrl": "Bilet bağlantısı (HTTPS)",
     "brand": "Dörtnal",
     "panel": "Yönetim paneli",
     "events": "Etkinlikler",
@@ -235,6 +292,8 @@
     "passwordChanged": "Şifreniz güncellendi. E-posta adresiniz ve yeni şifrenizle giriş yapın."
   },
   "Events": {
+    "eventDetails": "Etkinliği incele",
+    "buyTicket": "Bilet al",
     "heroEyebrow": "Dörtnal Sahne",
     "galleryLabel": "Dörtnal’dan kareler",
     "galleryPrevious": "Önceki fotoğraf",
@@ -246,10 +305,10 @@
     "eyebrow": "DÖRTNAL’DA BULUŞALIM",
     "title": "Yaklaşan Etkinlikler",
     "intro": "Fikrinden performansına kadar kendi tasarladığımız, eğlenceyi ve derinliği birleştiren benzersiz, imza etkinliklerimiz.",
+    "relatedEvents": "Diğer Etkinlikler",
     "next": "Sıradaki Etkinlik",
     "all": "Tüm etkinlikler",
     "weekly": "Her hafta",
-    "nextDay": "ertesi gün",
     "free": "Ücretsiz",
     "admissionTitle": "Katılım Bedeli",
     "empty": "Yeni buluşmalar hazırlanıyor. Etkinlik programımız yakında burada.",
@@ -292,10 +351,6 @@
     "cancel": "Vazgeç",
     "back": "Menüye dön",
     "saved": "Menü güncellendi.",
-    "photo": "Ürün fotoğrafı",
-    "photoHint": "JPG, PNG veya WebP · en fazla 3 MB",
-    "removePhoto": "Fotoğrafı kaldır",
-    "photoEmpty": "Fotoğraf ekleyin",
     "prices": "Fiyat seçenekleri",
     "extras": "İlaveler",
     "priceLabel": "Boyut / porsiyon",
@@ -322,7 +377,6 @@
       "missing": "Kayıt veya kategori artık bulunamıyor. Listeyi yenileyin.",
       "categoryNotEmpty": "Bu kategoriye bağlı ürünler var. Önce ürünleri başka kategoriye taşıyın veya silin.",
       "storage": "Kaydedilemedi. Bağlantıyı kontrol edip yeniden deneyin.",
-      "upload": "Geçerli bir JPG, PNG veya WebP fotoğraf seçin (en fazla 3 MB).",
       "notEmpty": "Başlangıç menüsü mevcut kayıtların üzerine yüklenemez."
     }
   },
@@ -335,7 +389,10 @@
     "food": "Yemekler",
     "drinks": "İçecekler",
     "categoryNavigation": "Menü kategorileri",
+    "previousCategories": "Önceki kategoriler",
+    "nextCategories": "Sonraki kategoriler",
     "search": "Menüde ara",
+    "searchPlaceholder": "Ara",
     "extras": "İlaveler",
     "empty": "Bu bölümde henüz ürün bulunmuyor.",
     "noResults": "Aramanıza uygun ürün bulunamadı.",
@@ -347,6 +404,7 @@
     "allergenGuide": "Alerjen ve besin değerleri tablosu (PDF)"
   },
   "Footer": {
+    "invitation": "Urla’da buluşalım.",
     "label": "Dörtnal iletişim ve bağlantılar",
     "heading": "Urla'nın kalbinde,",
     "headingAccent": "Sanat Sokağı'nın hemen yanı başında",
@@ -358,42 +416,44 @@
     "contact": "Urla’da buluşalım",
     "directions": "Yol tarifi alın",
     "legalNavigation": "Yasal bilgiler",
-    "privacy": "Gizlilik",
-    "cookies": "Çerez Politikası",
+    "privacy": "Gizlilik ve Çerez Politikası",
     "terms": "Kullanım Koşulları",
     "rights": "Tüm hakları saklıdır.",
     "backToTop": "Başa dön"
   },
   "Legal": {
-    "eyebrow": "Dörtnal · Yasal bilgiler",
-    "draftLabel": "Taslak metin",
-    "draftNotice": "Bu sayfa inceleme için hazırlanmış yerel bir taslaktır. İşletme bilgileri ve uygulamalar doğrulanmadan nihai politika olarak yayımlanmamalıdır.",
-    "back": "Ana sayfaya dön",
     "contactHeading": "İletişim",
     "contactBody": "Bu metinlerle ilgili sorularınızı e-posta yoluyla iletebilirsiniz.",
     "privacy": {
-      "title": "Gizlilik",
-      "intro": "Dörtnal internet sitesi için hazırlanmakta olan gizlilik bilgilendirmesi.",
-      "contactHeading": "Bize ulaştığınızda",
-      "contactBody": "E-posta veya telefon yoluyla paylaşılan iletişim ve talep bilgilerinin nasıl ele alındığı, amaçları ve saklama süreleri işletme tarafından doğrulanarak nihai metne eklenecektir.",
-      "websiteHeading": "İnternet sitesi ve bağlantılar",
-      "websiteBody": "Menü ve etkinlik bilgilerini hesap açmadan inceleyebilirsiniz. Instagram ve harita bağlantıları üçüncü taraf sitelere yönlendirir; bu hizmetlerin kendi gizlilik uygulamaları geçerlidir.",
-      "pendingHeading": "Tamamlanacak bilgiler",
-      "pendingBody": "Veri sorumlusunun resmî unvanı, veri toplama yöntemleri, işleme amaçları ve hukuki sebepler, alıcı grupları, saklama süreleri ve ilgili kişi başvuru usulü doğrulanacaktır."
+      "title": "Gizlilik Sözleşmesi ve KVKK Aydınlatma Metni",
+      "controllerHeading": "Veri sorumlusu",
+      "controllerBody": "Dörtnal internet sitesinin veri sorumlusu, {legalName} unvanlı şirkettir. Bu metin, siteyi ziyaret ettiğinizde ve Dörtnal ile iletişim kurduğunuzda kişisel verilerinizin nasıl işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında açıklar.",
+      "contactHeading": "Rezervasyon ve iletişim",
+      "contactBody": "Sitedeki menü ve etkinlik programını hesap açmadan inceleyebilirsiniz. Rezervasyon ve iletişim taleplerinizi telefon, WhatsApp veya e-posta üzerinden alırız. Paylaştığınız ad, iletişim bilgileri, mesaj içeriği ve varsa tarih, saat ve kişi sayısı gibi rezervasyon bilgilerini talebinizi yanıtlamak ve rezervasyonunuzu yürütmek için işleriz. Rezervasyon için gerekli bilgiler sözleşmenin kurulması veya ifası kapsamında (KVKK m. 5/2-c), genel sorulara yanıt vermek için gerekli bilgiler ise temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz kapsamında (m. 5/2-f) işlenir.",
+      "websiteHeading": "Site erişimi ve güvenlik",
+      "websiteBody": "Tarayıcınız sayfayı açtığında IP adresi, istek zamanı ve istenen sayfa gibi teknik bilgiler barındırma altyapısına iletilir. Bu bilgiler siteyi sunmak, hataları tespit etmek ve güvenliği sağlamak için temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz kapsamında (KVKK m. 5/2-f) işlenir.",
+      "recipientsHeading": "Hizmet sağlayıcılar ve veri aktarımı",
+      "recipientsBody": "Site erişimi ve güvenliği için gerekli teknik bilgiler barındırma ve güvenlik sağlayıcımız Cloudflare tarafından işlenebilir. İletişim için kullandığınız kanala bağlı olarak mesajlarınız e-posta veya WhatsApp altyapısı üzerinden iletilir. Instagram ve Google Haritalar bağlantılarını açtığınızda, bu hizmetlerin kendi gizlilik koşulları geçerlidir. Kanunen zorunlu olduğunda ilgili bilgiler yetkili kamu kurumlarına iletilir (KVKK m. 5/2-ç). Hizmet sağlayıcılar üzerinden yurt dışına veri aktarımı söz konusu olduğunda KVKK’nın 9. maddesindeki aktarım şartları uygulanır.",
+      "retentionHeading": "Saklama süresi",
+      "retentionBody": "Rezervasyon ve iletişim bilgileri talebin yürütülmesi, teknik kayıtlar ise güvenlik ve hata incelemesi için gerekli süre boyunca tutulur. Kanuni bir saklama yükümlülüğü varsa ilgili süre uygulanır. İşleme amacı ve saklama yükümlülüğü sona erdiğinde veriler silinir, yok edilir veya anonim hâle getirilir.",
+      "rightsHeading": "KVKK kapsamındaki haklarınız",
+      "rightsBody": "KVKK’nın 11. maddesi kapsamında kişisel verilerinizin işlenip işlenmediğini, hangi amaçla kullanıldığını ve kimlere aktarıldığını öğrenebilir, verileriniz hakkında bilgi isteyebilirsiniz. Kanundaki şartlar oluştuğunda verilerin düzeltilmesini, silinmesini veya yok edilmesini ve bu işlemlerin alıcılara bildirilmesini isteyebilirsiniz. Yalnızca otomatik analiz sonucu aleyhinize çıkan bir karara itiraz edebilir ve hukuka aykırı işleme nedeniyle uğradığınız zararın giderilmesini talep edebilirsiniz.",
+      "requestsHeading": "Başvuru ve iletişim",
+      "requestsBody": "KVKK’nın 13. maddesi kapsamındaki başvurunuzu yukarıdaki posta adresine yazılı olarak veya Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ’de belirtilen yöntemlerden biriyle iletebilirsiniz. İşletmeye daha önce bildirdiğiniz ve kayıtlı olan e-posta adresinizden aşağıdaki adrese de başvurabilirsiniz. Genel sorularınız için de bu adresi kullanabilirsiniz. KVKK başvuruları, talebin niteliğine göre mümkün olan en kısa sürede ve en geç 30 gün içinde sonuçlandırılır."
     },
     "cookies": {
       "title": "Çerez Politikası",
-      "intro": "İnternet sitesinde kullanılan çerezler için hazırlanan bilgilendirme taslağı.",
-      "functionalHeading": "İşlevsel çerezler",
-      "functionalBody": "Mevcut uygulama dil tercihi ve yönetici oturumları için çerez mekanizmaları içerir. Çerez adları, sağlayıcıları ve geçerlilik süreleri yayına alınacak yapılandırma üzerinde doğrulanarak listelenecektir.",
-      "externalHeading": "Harici hizmetler",
-      "externalBody": "Instagram ve harita bağlantılarını açtığınızda ilgili hizmetin çerez ve gizlilik politikaları uygulanır. Mevcut siteye analiz veya reklam izleme kodu eklenmemiştir.",
-      "pendingHeading": "Yayından önce",
-      "pendingBody": "Üretim ortamındaki çerez envanteri ve gerekli tercih mekanizmaları doğrulanacak; kullanılan hizmetlere uygun ayrıntılı açıklamalar tamamlanacaktır."
+      "functionalHeading": "Yönetim oturumu çerezleri",
+      "functionalBody": "Yönetim paneline giriş yapan yetkili kullanıcılar için Supabase oturum çerezleri, oturumu doğrulamak ve sürdürmek amacıyla kullanılır. Bu çerezler, yönetim oturumlarının güvenliğini sağlama yönündeki meşru menfaatimiz kapsamında, temel hak ve özgürlüklerinize zarar vermemek kaydıyla kullanılır (KVKK m. 5/2-f).",
+      "analyticsHeading": "Google Analytics",
+      "analyticsBody": "Ziyaret edilen sayfaları, siteye hangi kaynaklardan ulaşıldığını ve kullanılan cihaz ve tarayıcı türlerini ölçmek için Google Analytics 4 (GA4) kullanıyoruz. Ölçüm yalnızca analiz çerezlerine açık rıza vermeniz hâlinde yapılır (KVKK m. 5/1). Ölçüm verileri analiz hizmeti için Google’a iletilebilir ve yurt dışında işlenebilir. Yurt dışına veri aktarımı KVKK’nın 9. maddesindeki şartlara tabidir.",
+      "analyticsCookiesHeading": "Analiz çerezleri",
+      "analyticsCookiesBody": "Google Analytics’in _ga çerezi tarayıcıları ayırt etmeye, adı _ga_ ile başlayan ve kapsayıcı kimliğini içeren çerez ise oturum durumunu korumaya yarar. Her iki çerez için Google’ın varsayılan süresi iki yıldır. Geçerli süre, yapılandırmaya ve tarayıcı kısıtlarına bağlı olarak değişebilir.",
+      "preferencesHeading": "Çerez tercihleri",
+      "preferencesBody": "Analiz çerezlerine site üzerinden onay verebilir veya verdiğiniz onayı geri çekebilirsiniz. Analizi reddetmek menüye, etkinlik programına veya iletişim bilgilerine erişiminizi etkilemez. Tarayıcı ayarlarınızdan çerezleri silebilir veya engelleyebilirsiniz."
     },
     "terms": {
       "title": "Kullanım Koşulları",
-      "intro": "Dörtnal internet sitesinin kullanımına ilişkin inceleme taslağı.",
       "informationHeading": "Menü, etkinlik ve rezervasyon bilgileri",
       "informationBody": "Sitede Dörtnal’ın menüsü ve etkinlik programı yer alır. Güncel bilgi ve rezervasyon talepleri için işletmeyle telefon veya e-posta yoluyla iletişim kurabilirsiniz. Rezervasyon ve iptal koşulları işletme tarafından doğrulanarak ayrıca eklenecektir.",
       "contentHeading": "İçerik ve görseller",
@@ -403,16 +463,38 @@
     }
   },
   "Homepage": {
-    "headingLead": "Urla Sanat Sokağı’nda eşsiz bir",
-    "headingMain": "Gastropub, Mahalle Meyhanesi ve Etkinlik Mekanı",
+    "restaurantHeading": "Dörtnal Mutfak",
+    "heading": "Urla Sanat Sokağı’nda eşsiz bir gastropub, mahalle meyhanesi ve etkinlik mekanı",
     "facadeAlt": "Dörtnal’ın köşe binası, çatı terası ve sokak masalarının bordo mürekkeple çizimi",
+    "stageDrawingAlt": "Dörtnal Sahne’de püsküllü lambaların altında, mum ışığındaki masalarda oturan konuklara şarkı söyleyen bir karaoke sanatçısının çizimi",
+    "toastDrawingAlt": "Dörtnal’da meze sofrasının üzerinde rakı kadehlerini kaldıran iki misafirin çizimi",
     "signatureAlt": "Dörtnal Sahne — {name}",
     "quickNavigation": "Dörtnal’a hızlı erişim",
     "skipLink": "Ana içeriğe geç",
     "venuePhotoAlt": "Dörtnal’ın köşe binası, açık çatı terası ve Sanat Sokağı’na açılan masaları",
-    "headingLineOne": "Gastropub,",
-    "headingLineTwo": "Mahalle Meyhanesi",
-    "headingLineThree": "ve Etkinlik Mekanı",
+    "venueTerraceAlt": "Dörtnal’ın kırmızı tentesinin altında yemek yiyen konuklar",
+    "venueBarAlt": "Dörtnal’ın renkli lambalarla aydınlanan barı",
+    "venueTableAlt": "Dörtnal’da ortak sofrada buluşan konuklar",
+    "venueEntryAlt": "Akşam ışıklarıyla Dörtnal’ın girişi ve dışarıdaki masaları",
+    "venueDinnerAlt": "Dörtnal’da akşam yemeğini ve içkilerini paylaşan konuklar",
+    "venueWindowAlt": "Dörtnal’ın vitrininden aydınlatılmış bara bakış",
+    "venueGardenAlt": "Açık havada bir masanın etrafında kadeh kaldıran konuklar",
+    "venueBarSeatingAlt": "Dörtnal’ın barının yanındaki masada oturan iki konuk",
+    "venueBarWindowAlt": "Dörtnal’ın cam cephesi ve barın renkli ışıkları",
+    "venuePendantAlt": "Dörtnal’da bir sarkıt lambanın altında buluşan konuklar",
+    "venueSunsetAlt": "Gün batımında Dörtnal’ın köşe binası",
+    "venuePavementAlt": "Akşam saatlerinde Dörtnal’ın kaldırım masaları",
+    "venueDrinksAlt": "Dörtnal’ın barının yanında içkilerini paylaşan konuklar",
+    "venueCocktailAlt": "Sanat Sokağı’nda Dörtnal manzaralı bir kokteyl",
+    "venueSingerAlt": "Dörtnal’da mikrofonla şarkı söyleyen bir konuk",
+    "venueGuestsAtTableAlt": "Dörtnal’da bir masada gülümseyen iki konuk",
+    "venueMusicGuestAlt": "Dörtnal’da izleyiciler arasında şarkıya eşlik eden bir konuk",
+    "venueFilmScreeningAlt": "Dörtnal’da Filmoterapi gösterimini izleyen konuklar",
+    "venueLongTableAlt": "Dörtnal’ın taş salonunda uzun bir sofrada yemek yiyen konuklar",
+    "venueAudienceAlt": "Dörtnal’da sahneyi izleyen konuklar",
+    "venueGalleryLabel": "Dörtnal fotoğraf galerisi",
+    "venueGalleryPrevious": "Önceki fotoğraf",
+    "venueGalleryNext": "Sonraki fotoğraf",
     "previousEvents": "Önceki etkinlikler",
     "nextEvents": "Sonraki etkinlikler"
   }

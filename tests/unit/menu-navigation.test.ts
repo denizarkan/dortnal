@@ -1,39 +1,61 @@
 import { describe, expect, it } from "vitest";
-import { createMenuNavigation } from "../../src/lib/menu/navigation";
+import { publicMenuState } from "../../src/lib/menu/model";
+import { createMenuSections, menuCategoryName } from "../../src/lib/menu/navigation";
 import { createSourceMenu } from "../../src/lib/menu/source";
 
 describe("menu category navigation", () => {
-  it("combines only the requested drinks links while preserving every section", () => {
-    const menu = createSourceMenu();
-    const categories = menu.categories.filter(category => category.group === "drinks");
-    const original = structuredClone(categories);
-    const links = createMenuNavigation(categories, "tr");
-    for (const [name, count] of [["Alkolsüz İçecekler", 3], ["Biralar", 2], ["Viskiler", 5], ["Şaraplar", 5]] as const) {
-      const matches = links.filter(link => link.name === name);
-      expect(matches).toHaveLength(1);
-      expect(matches[0].categoryIds).toHaveLength(count);
-      expect(matches[0].targetId).toBe(matches[0].categoryIds[0]);
-    }
-    expect(links.flatMap(link => link.categoryIds).sort()).toEqual(categories.map(category => category.id).sort());
-    expect(links.map(link => link.name)).toEqual(expect.arrayContaining(["Kült Kokteyller", "Shotlar", "Cinler", "Votkalar", "Konyaklar"]));
-    expect(links.map(link => link.name)).not.toEqual(expect.arrayContaining(["Cult Cocktails", "Shots", "Gin", "Vodka", "Cognac"]));
-    expect(links.some(link => link.name === "Rakılar")).toBe(true);
-    expect(categories).toEqual(original);
+  it("orders food and drink groups and their subcategories by the public menu structure", () => {
+    const { categories } = publicMenuState(createSourceMenu());
+    const reversed = [...categories].reverse();
+    const food = createMenuSections(reversed, "food", "tr");
+    const drinks = createMenuSections(reversed, "drinks", "tr");
+    const labels = (entries: typeof food) => entries.map(entry =>
+      [entry.name, entry.categories.map(category => menuCategoryName(category, "tr"))]
+    );
+    expect(labels(food)).toEqual([
+      ["Girizgah", ["Soğuk Mezeler"]],
+      ["Paralel Kurgu", ["Bahçeden", "Eşlikçiler"]],
+      ["Sıcak Bir Fragman", ["Atıştırmalık", "Ara Sıcak"]],
+      ["Ana Sahne", ["Odun Ateşinde"]],
+      ["Gişe Rekortmeni", ["Taş Fırında Pizza"]],
+      ["Selam Tatlım!", ["Tatlı & Meyve"]],
+    ]);
+    expect(labels(drinks)).toEqual([
+      ["Antrakt", ["Sıcak İçecekler", "Soğuk İçecekler", "Taze Hazırlanan İçecekler"]],
+      ["Yakın Plan", ["Taze Fıçı Biralar", "Şişe Bira"]],
+      ["Kült Kokteyller", ["Cult Cocktails"]],
+      ["Uzun Metraj", ["Rakılar"]],
+      ["Kısa Film", ["Shots", "Gin", "Vodka"]],
+      ["Director's Cut", ["Smoky & Peaty", "Japanese Whisky", "Single Malts Scotch", "Blended Scotch", "Bourbon & Tennessee", "Cognac"]],
+      ["Kırmızı Halı", ["Kırmızı Şaraplar"]],
+      ["Beyaz Perde", ["Beyaz Şaraplar", "Rose & Blush", "Köpüren"]],
+    ]);
   });
 
-  it("targets the first remaining section when search hides other group members", () => {
+  it("keeps stable group anchors when search leaves a single matching subcategory", () => {
     const categories = createSourceMenu().categories.filter(category => ["Taze Hazırlanan İçecekler", "Şişe Bira", "Blended Scotch", "Köpüren"].includes(category.nameTr));
-    const links = createMenuNavigation(categories, "tr");
-    expect(links.map(link => link.name)).toEqual(["Alkolsüz İçecekler", "Biralar", "Viskiler", "Şaraplar"]);
-    expect(links.map(link => link.targetId)).toEqual(categories.map(category => category.id));
-    expect(createMenuNavigation([], "tr")).toEqual([]);
+    const sections = createMenuSections(categories, "drinks", "tr");
+    expect(sections.map(section => section.id)).toEqual(["category-group-antrakt", "category-group-yakin-plan", "category-group-directors-cut", "category-group-beyaz-perde"]);
+    expect(sections.flatMap(section => section.categories)).toEqual(categories);
+    expect(createMenuSections([], "drinks", "tr")).toEqual([]);
   });
 
-  it("localizes the grouped names and keeps food navigation separate", () => {
+  it("localizes the main names and retains links for additional admin categories", () => {
+    const { categories } = publicMenuState(createSourceMenu());
+    const extra = { ...categories[0], id: "new-category", nameTr: "Yeni", nameEn: "New Category" };
+    const food = createMenuSections([...categories, extra], "food", "en");
+    expect(food.map(section => section.name)).toEqual(["Prelude", "Parallel Cut", "A Hot Trailer", "Main Scene", "Box Office Hit", "Hello, Sweetheart!", "New Category"]);
+    expect(food.at(-1)).toMatchObject({ id: "category-new-category", grouped: false, categories: [extra] });
+  });
+
+  it("omits wines by the glass and its items from the public menu only", () => {
     const menu = createSourceMenu();
-    const drinks = createMenuNavigation(menu.categories.filter(category => category.group === "drinks"), "en");
-    expect(drinks.map(link => link.name)).toEqual(expect.arrayContaining(["Non-Alcoholic Drinks", "Beers", "Whiskies", "Wines", "Cult Cocktails", "Shots", "Gin", "Vodka", "Cognac"]));
-    const food = menu.categories.filter(category => category.group === "food");
-    expect(createMenuNavigation(food, "tr").map(link => link.name)).toEqual(food.map(category => category.nameTr));
+    const glasses = menu.categories.find(category => category.nameTr === "Kadeh Şaraplar")!;
+    const items = menu.items.filter(item => item.categoryId === glasses.id);
+    const publicMenu = publicMenuState(menu);
+    expect(items).toHaveLength(6);
+    expect(menu.categories).toContain(glasses);
+    expect(publicMenu.categories).not.toContain(glasses);
+    expect(publicMenu.items.some(item => item.categoryId === glasses.id)).toBe(false);
   });
 });

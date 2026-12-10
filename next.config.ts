@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/*": ["./node_modules/postgres/cf/**/*"],
   },
-  experimental: { serverActions: { bodySizeLimit: "4mb" } },
+  experimental: { agentUpgrade: "security", serverActions: { bodySizeLimit: "4mb" } },
 };
 
 export default withNextIntl(nextConfig);

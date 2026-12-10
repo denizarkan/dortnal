@@ -57,6 +57,20 @@
       "when": 1792427795864,
       "tag": "0007_live_music_event_type",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796748906821,
+      "tag": "0008_dry_hellcat",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796914373371,
+      "tag": "0009_remove_menu_item_images",
+      "breakpoints": true
     }
   ]
 }

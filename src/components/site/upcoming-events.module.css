@@ -1,320 +1,97 @@
-.section { padding: 90px clamp(22px, 6vw, 100px); background: var(--surface-programme); color: var(--text-primary); }
-.heading { max-width: 1200px; margin: 0 auto 96px; text-align: center; }
-.list { max-width: 1200px; margin: auto; display: grid; gap: 75px; }
-.card { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 100px); align-items: start; }
-.media, .copy { min-width: 0; align-self: start; }
-.media > img, .media > video { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; }
-/* Reserve an initial box, then use the media's intrinsic ratio once metadata loads. */
-.media > img { aspect-ratio: auto 3 / 4; }
-.media > video { aspect-ratio: auto 9 / 16; }
-.schedule {
-  --ticket-color: var(--ticket-default-border);
-  --ticket-ink: var(--ticket-default-ink);
-  --ticket-paper: var(--ticket-surface-paper);
-  --ticket-grain-opacity: .8;
-  --ticket-muted: var(--ticket-default-muted);
-  --ticket-detail: var(--ticket-default-detail);
-  --ticket-spectrum: linear-gradient(125deg, var(--ticket-spectrum-pink), var(--ticket-spectrum-blue) 20%, var(--ticket-spectrum-mint) 40%, var(--ticket-spectrum-gold) 60%, var(--ticket-spectrum-lilac) 80%, var(--ticket-spectrum-pink));
-  --ticket-border: 12px;
-  --ticket-gap: 32px;
-  --ticket-stub-width: clamp(8rem, 10vw, 9.5rem);
-  --ticket-seam-x: calc(100% - var(--ticket-border) - var(--ticket-stub-width) - var(--ticket-gap) * .5);
-  position: relative;
-  isolation: isolate;
-  cursor: default;
+﻿.agenda {
+  padding-bottom: clamp(48px, 6vw, 108px);
+}
+
+.month + .month {
+  margin-top: clamp(38px, 6vw, 86px);
+}
+
+.agenda .month h2 {
+  margin-bottom: clamp(16px, 2.2vw, 32px);
+  font-size: calc(var(--type-size-subheading) * 1.5);
+}
+
+.grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--ticket-stub-width);
-  gap: var(--ticket-gap);
-  max-width: 600px;
-  min-height: 14.5rem;
-  margin-bottom: 24px;
-  padding: var(--ticket-border);
-  border-radius: 18px;
-  background-color: var(--ticket-color);
-  /* The opaque paper panels keep the iridescent finish on the frame only. */
-  background-image:
-    radial-gradient(ellipse at var(--ticket-light-x, 50%) var(--ticket-light-y, 50%), rgba(var(--palette-white-rgb),var(--ticket-glare, 0)), transparent 65%),
-    linear-gradient(var(--ticket-sheen-angle, 115deg), transparent 15%, var(--ticket-sheen-soft) 25%, var(--ticket-sheen-strong) 29%, transparent 35%, transparent 58%, var(--ticket-sheen-medium) 64%, transparent 71%),
-    var(--ticket-spectrum);
-  background-size: 100% 100%, 200% 200%, 150% 150%;
-  background-position:
-    0 0,
-    var(--ticket-shift-x, 50%) var(--ticket-shift-y, 50%),
-    var(--ticket-shift-x, 50%) var(--ticket-shift-y, 50%);
-  /* Punch the tear-off notches and repeating pinholes out of the colored frame. */
-  mask-image:
-    radial-gradient(circle at var(--ticket-seam-x) 0, transparent 15px, var(--palette-black) 15.5px),
-    radial-gradient(circle at var(--ticket-seam-x) 100%, transparent 15px, var(--palette-black) 15.5px),
-    radial-gradient(circle at 0 50%, transparent 4.5px, var(--palette-black) 5px),
-    radial-gradient(circle at 100% 50%, transparent 4.5px, var(--palette-black) 5px);
-  mask-size: 100% 100%, 100% 100%, 100% 22px, 100% 22px;
-  mask-repeat: no-repeat, no-repeat, repeat-y, repeat-y;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-.schedule[data-event-type="longNights"] {
-  --ticket-color: var(--ticket-long-nights-base);
-  --ticket-ink: var(--ticket-long-nights-ink);
-  --ticket-muted: var(--ticket-long-nights-base);
-  --ticket-detail: var(--ticket-long-nights-ink);
-  --foil-shadow: var(--ticket-long-nights-ink);
-  --foil-base: var(--ticket-long-nights-base);
-  --foil-mid: var(--ticket-long-nights-mid);
-  --foil-light: var(--ticket-long-nights-light);
-  --foil-accent: var(--ticket-long-nights-accent);
-  --foil-accent-dark: var(--ticket-long-nights-accent-dark);
-  --foil-shadow-rgb: var(--ticket-long-nights-ink-rgb);
-  --foil-light-rgb: var(--ticket-long-nights-light-rgb);
-  --foil-accent-rgb: var(--ticket-long-nights-accent-rgb);
-  --foil-accent-dark-rgb: var(--ticket-long-nights-accent-dark-rgb);
-}
-.schedule[data-event-type="filmTherapy"] {
-  --ticket-color: var(--ticket-film-base);
-  --ticket-ink: var(--ticket-film-ink);
-  --ticket-muted: var(--ticket-film-base);
-  --ticket-detail: var(--ticket-film-ink);
-  --foil-shadow: var(--ticket-film-ink);
-  --foil-base: var(--ticket-film-base);
-  --foil-mid: var(--ticket-film-mid);
-  --foil-light: var(--ticket-film-light);
-  --foil-accent: var(--ticket-film-accent);
-  --foil-accent-dark: var(--ticket-film-accent-dark);
-  --foil-shadow-rgb: var(--palette-slate-rgb);
-  --foil-light-rgb: var(--ticket-film-light-rgb);
-  --foil-accent-rgb: var(--ticket-film-accent-rgb);
-  --foil-accent-dark-rgb: var(--ticket-film-accent-dark-rgb);
-}
-.schedule[data-event-type="karaoke"] {
-  --ticket-color: var(--ticket-karaoke-border);
-  --ticket-ink: var(--ticket-karaoke-border);
-  --foil-shadow: var(--ticket-karaoke-ink);
-  --foil-base: var(--ticket-karaoke-base);
-  --foil-mid: var(--ticket-karaoke-mid);
-  --foil-light: var(--ticket-karaoke-light);
-  --foil-accent: var(--ticket-karaoke-accent);
-  --foil-accent-dark: var(--ticket-karaoke-border);
-  --foil-shadow-rgb: var(--ticket-karaoke-ink-rgb);
-  --foil-light-rgb: var(--ticket-karaoke-light-rgb);
-  --foil-accent-rgb: var(--ticket-karaoke-accent-rgb);
-  --foil-accent-dark-rgb: var(--ticket-karaoke-border-rgb);
-  --ticket-muted: var(--ticket-karaoke-base);
-  --ticket-detail: var(--ticket-karaoke-ink);
-}
-.schedule[data-event-type="longTable"] {
-  --ticket-color: var(--ticket-long-table-base);
-  --ticket-ink: var(--ticket-long-table-ink);
-  --ticket-muted: var(--ticket-long-table-base);
-  --ticket-detail: var(--ticket-long-table-ink);
-  --foil-shadow: var(--ticket-long-table-ink);
-  --foil-base: var(--ticket-long-table-base);
-  --foil-mid: var(--ticket-long-table-mid);
-  --foil-light: var(--ticket-long-table-light);
-  --foil-accent: var(--ticket-long-table-accent);
-  --foil-accent-dark: var(--ticket-long-table-accent-dark);
-  --foil-shadow-rgb: var(--ticket-long-table-ink-rgb);
-  --foil-light-rgb: var(--ticket-long-table-light-rgb);
-  --foil-accent-rgb: var(--ticket-long-table-accent-rgb);
-  --foil-accent-dark-rgb: var(--ticket-long-table-accent-dark-rgb);
-}
-.schedule[data-event-type="special"],
-.schedule[data-event-type="liveMusic"] {
-  --ticket-color: var(--ticket-special-base);
-  --ticket-ink: var(--ticket-special-ink);
-  --ticket-muted: var(--ticket-special-base);
-  --ticket-detail: var(--ticket-special-ink);
-  --foil-shadow: var(--ticket-special-ink);
-  --foil-base: var(--ticket-special-base);
-  --foil-mid: var(--ticket-special-mid);
-  --foil-light: var(--ticket-special-light);
-  --foil-accent: var(--ticket-special-accent);
-  --foil-accent-dark: var(--ticket-special-accent-dark);
-  --foil-shadow-rgb: var(--ticket-special-ink-rgb);
-  --foil-light-rgb: var(--ticket-special-light-rgb);
-  --foil-accent-rgb: var(--ticket-special-accent-rgb);
-  --foil-accent-dark-rgb: var(--ticket-special-accent-dark-rgb);
-}
-.schedule[data-foil="layered"] {
-  --foil-highlight: color-mix(in srgb, var(--foil-light) 55%, var(--foil-base));
-  /* Layered foil: etched ridges, a moving caustic, narrow light sweeps,
-     diffraction bands and a counter-moving prism field. Paper stays opaque. */
-  background-image:
-    repeating-linear-gradient(18deg,
-      rgba(var(--foil-light-rgb),.26) 0 .5px, rgba(var(--foil-shadow-rgb),.28) 1px,
-      transparent 1.5px 4px),
-    repeating-linear-gradient(108deg,
-      rgba(var(--foil-accent-rgb),.28) 0 .5px, transparent 1px 6px),
-    radial-gradient(ellipse farthest-side at var(--ticket-light-x, 50%) var(--ticket-light-y, 50%),
-      rgba(var(--foil-accent-rgb),var(--foil-glint, .25)), rgba(var(--foil-light-rgb),.08) 22%,
-      rgba(var(--foil-shadow-rgb),.22) 48%, transparent 72%),
-    linear-gradient(var(--foil-beam-angle, 105deg),
-      transparent 18%, rgba(var(--foil-shadow-rgb),.8) 25%, rgba(var(--foil-accent-rgb),.7) 28%,
-      rgba(var(--foil-light-rgb),.38) 29%, transparent 31%, transparent 58%,
-      rgba(var(--foil-accent-dark-rgb),.6) 63%, rgba(var(--foil-light-rgb),.28) 64%, transparent 66%),
-    repeating-linear-gradient(var(--foil-spectrum-angle, 125deg),
-      var(--foil-shadow) 0%, var(--foil-base) 7%, var(--foil-mid) 13%,
-      var(--foil-highlight) 17%, var(--foil-accent) 21%, var(--foil-accent-dark) 27%,
-      var(--foil-base) 33%, var(--foil-shadow) 38%),
-    conic-gradient(from var(--foil-prism-angle, 180deg) at var(--ticket-light-x, 50%) var(--ticket-light-y, 50%),
-      var(--foil-shadow), var(--foil-base) 65deg, var(--foil-highlight) 115deg,
-      var(--foil-accent) 165deg, var(--foil-accent-dark) 225deg,
-      var(--foil-mid) 285deg, var(--foil-shadow));
-  background-size: 100% 100%, 100% 100%, 100% 100%, 280% 240%, 240% 240%, 160% 180%;
-  background-position:
-    var(--foil-grain-x, 9px) var(--foil-grain-y, 6px),
-    calc(0px - var(--foil-grain-x, 9px)) var(--foil-grain-y, 6px),
-    0 0,
-    var(--foil-counter-x, 50%) var(--foil-counter-y, 50%),
-    var(--foil-x, 50%) var(--foil-y, 50%),
-    var(--foil-counter-x, 50%) var(--foil-y, 50%);
-  background-blend-mode: soft-light, overlay, soft-light, soft-light, hard-light, normal;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .schedule[data-foil="layered"] {
-    transform: perspective(1100px) rotateX(var(--foil-tilt-x, 0deg)) rotateY(var(--foil-tilt-y, 0deg));
-    transition: transform 220ms cubic-bezier(.2,.7,.2,1);
-  }
-}
-/* Fixed monochrome grain adds printed-paper texture across every palette.
-   The ticket mask clips it to the same perforations as the foil. */
-.schedule::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  background: url("/assets/textures/ticket-grain.svg") repeat;
-  background-size: 160px 160px;
-  opacity: var(--ticket-grain-opacity);
-  mix-blend-mode: soft-light;
-  pointer-events: none;
-}
-.schedule::after {
-  content: "";
-  position: absolute;
-  top: 22px;
-  bottom: 22px;
-  left: var(--ticket-seam-x);
-  border-left: 2px dashed var(--ticket-paper);
-  transform: translateX(-1px);
-  pointer-events: none;
-}
-.ticketBody {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 26px;
-  padding: 24px;
-  border-radius: 13px;
-  background: var(--ticket-paper);
-}
-.ticketTitle {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(26px, 4vw, 68px) clamp(16px, 3vw, 52px);
   margin: 0;
-  font-family: var(--font-ticket), Impact, "Arial Narrow", sans-serif;
-  text-transform: uppercase;
-  font-size: clamp(2.125rem, 1.5rem + 1.4vw, 3rem);
-  font-weight: 800;
-  line-height: .98;
-  letter-spacing: -.02em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-  color: var(--ticket-ink);
+  padding: 0;
+  list-style: none;
 }
-.ticketSubtitle {
-  margin: 10px 0 0;
-  font-size: .8125rem;
+
+.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.poster {
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+}
+
+.poster :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardBody {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.cardBody time {
+  display: block;
+  font-size: clamp(.875rem, .78rem + .4vw, 1.25rem);
   font-weight: 500;
-  line-height: 1.6;
-  color: var(--ticket-muted);
-  text-wrap: pretty;
+}
+
+.cardTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 7px;
+}
+
+.cardTitle h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, .95rem + .75vw, 1.875rem);
+  font-weight: 500;
+  line-height: var(--type-leading-heading);
   overflow-wrap: anywhere;
 }
-.ticketStub {
-  min-width: 0;
+
+.cardTitle svg { flex-shrink: 0; }
+.card:hover h3 { color: var(--wine); text-decoration: underline; }
+
+.relatedHeader {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  margin-bottom: 28px;
+  padding-top: clamp(26px, 4vw, 64px);
+  border-top: 1px solid var(--ink);
+}
+
+.relatedHeader a {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 22px 10px;
-  border-radius: 13px;
-  background: var(--ticket-paper);
-  text-align: center;
+  gap: 8px;
+  text-decoration: underline;
 }
-.scheduleLabel { display: block; margin-bottom: 10px; font-size: 0.75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ticket-muted); }
-.scheduleValue { display: block; font-family: var(--font-body), Arial, sans-serif; font-size: clamp(1.125rem, .8rem + .75vw, 1.5rem); font-weight: 500; line-height: 1.4; color: var(--ticket-detail); }
-.scheduleTime { display: flex; align-items: baseline; justify-content: center; gap: .2em; font-size: clamp(.9375rem, .75rem + .3vw, 1.125rem); white-space: nowrap; color: var(--ticket-ink); }
-.ticketIcon { display: flex; justify-content: center; margin-top: 20px; color: var(--ticket-color); }
-.ticketIcon svg { flex-shrink: 0; }
-.badge { display: inline-block; font-size: 0.6875rem; letter-spacing: .05em; border: 1px solid var(--programme-border-badge); border-radius: 3px; padding: 4px 8px; margin: 0 0 16px; }
-.description { white-space: pre-line; font-size: 0.9375rem; line-height: 1.9; color: var(--programme-text-description); overflow-wrap: anywhere; }
-.admission { margin-top: 25px; padding-top: 18px; border-top: 1px solid var(--programme-border-admission); }
-.admissionTitle { margin: 0 0 8px; font-size: 0.8125rem; font-weight: 500; letter-spacing: .1em; color: var(--programme-text-admission); }
-.price { font-size: 1.5rem; font-weight: 500; }
-.priceNotes { margin-top: 8px; }
-.eventActions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; margin-top: 28px; }
-.programmeButton { max-width: 100%; white-space: normal; }
-.programmeButton:focus-visible { outline: 2px solid var(--action-primary); outline-offset: 5px; }
-.empty { text-align: center; max-width: 650px; margin: 20px auto; font-size: 1.1875rem; line-height: 1.7; }
-.page { min-height: 100svh; background: var(--surface-programme); color: var(--text-programme); }
-.page .eventsHero { padding-top: 0; }
-.heroImage { object-fit: cover; object-position: 50% 55%; z-index: -3; filter: brightness(.6); }
-.heroContent { padding-top: 128px; }
-.eventsHero .heroTitle { max-width: 1120px; margin-inline: auto; font-size: clamp(2rem, 4.4vw, 4.25rem); line-height: 1.15; text-shadow: 0 2px 24px var(--shadow-strong); }
-.eventsHero .heroSubtitle { max-width: 820px; margin: 28px auto 0; text-shadow: 0 2px 16px var(--shadow-text); }
-.page .section { padding-top: 160px; }
-.page .list { --event-gap: 75px; gap: var(--event-gap); }
-.page .card + .card { position: relative; }
-.page .card + .card::before {
-  content: ""; position: absolute; top: calc(var(--event-gap) / -2); left: 0; right: 0;
-  border-top: 1px solid var(--border-default); pointer-events: none;
+
+.empty { padding: 36px 0; color: var(--text-muted); }
+
+@media (width < 1024px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 1001px) {
-  .page .list { --event-gap: 144px; }
-}
-.richDescription p { margin: .7em 0; }
-.richDescription > :first-child { margin-top: 0; }
-.richDescription h3 { font-size: 1.2em; font-weight: 600; margin: .8em 0 .4em; }
-.richDescription ul { list-style: disc; padding-left: 1.5em; }
-.richDescription ol { list-style: decimal; padding-left: 1.5em; }
-.richDescription li { margin: .3em 0; }
-.richDescription blockquote { border-left: 3px solid var(--programme-border-quote); padding-left: 16px; margin: .7em 0; }
-.richDescription a { text-decoration: underline; color: var(--text-link); }
-.richDescription strong { font-weight: 700; }
-.richDescription em { font-style: italic; }
-@media (max-width: 1000px) {
-  .card { grid-template-columns: 1fr; gap: 30px; }
-  .schedule {
-    --ticket-border: 10px;
-    --ticket-gap: 28px;
-    --ticket-stub-height: 7rem;
-    --ticket-seam-y: calc(100% - var(--ticket-border) - var(--ticket-stub-height) - var(--ticket-gap) * .5);
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto var(--ticket-stub-height);
-    min-height: 0;
-    margin-inline: auto;
-    mask-image:
-      radial-gradient(circle at 0 var(--ticket-seam-y), transparent 15px, var(--palette-black) 15.5px),
-      radial-gradient(circle at 100% var(--ticket-seam-y), transparent 15px, var(--palette-black) 15.5px),
-      radial-gradient(circle at 50% 0, transparent 4.5px, var(--palette-black) 5px),
-      radial-gradient(circle at 50% 100%, transparent 4.5px, var(--palette-black) 5px);
-    mask-size: 100% 100%, 100% 100%, 22px 100%, 22px 100%;
-    mask-repeat: no-repeat, no-repeat, repeat-x, repeat-x;
-  }
-  .schedule::after { top: var(--ticket-seam-y); bottom: auto; left: 22px; right: 22px; border-left: 0; border-top: 2px dashed var(--ticket-paper); transform: translateY(-1px); }
-  .ticketBody { gap: 22px; padding: 22px; text-align: center;}
-  .ticketStub { flex-direction: row; flex-wrap: wrap; align-content: center; justify-content: center; gap: 8px 12px; padding: 16px 18px; }
-  .ticketStub .scheduleLabel { margin-bottom: 0; }
-  .scheduleTime { font-size: 1.125rem; }
-  .ticketIcon { flex-basis: 100%; margin-top: 0; }
-}
-@media (max-width: 650px) {
-  .heading { margin-bottom: 32px; }
-  .page .section { padding-top: 64px; }
-  .section { padding-top: 24px; padding-bottom: 24px; }
-  .list { gap: 60px; }
-  .page .list { --event-gap: 60px; }
-  .scheduleLabel { font-size: 0.6875rem; }
-  .eventsHero .heroTitle { font-size: clamp(2rem, 8vw, 2.65rem); }
-  .eventsHero .heroSubtitle { margin-top: 23px; }
-  .description { font-size: 0.875rem; }
+
+@media (width < 560px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
 }

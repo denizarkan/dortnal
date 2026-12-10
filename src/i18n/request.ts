@@ -1,6 +1,8 @@
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 import { routing } from "./routing";
+import tr from "./locales/tr.json";
+import en from "./locales/en.json";
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requestedLocale = await requestLocale;
@@ -10,7 +12,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    messages: (await import(`./locales/${locale}.json`)).default,
+    messages: locale === "tr" ? tr : en,
     timeZone: "Europe/Istanbul",
   };
 });

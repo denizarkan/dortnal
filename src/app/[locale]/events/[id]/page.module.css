@@ -1,0 +1,165 @@
+﻿.detail {
+  padding-block: clamp(26px, 4.5vw, 74px) clamp(48px, 6vw, 108px);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(18px, 3vw, 42px);
+  font-size: clamp(.875rem, .78rem + .4vw, 1.25rem);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "poster intro"
+    "poster content"
+    "poster copy";
+  align-items: start;
+  column-gap: clamp(28px, 5vw, 88px);
+}
+
+.poster { grid-area: poster; min-width: 0; }
+
+.poster :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 85svh;
+}
+
+.poster img {
+  object-fit: contain;
+  background: var(--surface-subtle);
+}
+
+.poster video {
+  object-fit: cover;
+  background: var(--black);
+}
+
+.intro { grid-area: intro; min-width: 0; }
+
+.intro h1 {
+  margin: 0;
+  font-size: calc(var(--type-size-heading) * 1.5);
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+}
+
+.content {
+  grid-area: content;
+  min-width: 0;
+}
+
+.schedule {
+  display: grid;
+  gap: 6px;
+  margin: clamp(18px, 2.4vw, 32px) 0 0;
+  padding-block: clamp(18px, 2vw, 30px);
+}
+
+.schedule dd { margin: 0; overflow-wrap: anywhere; }
+
+.eventDate {
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 3.125rem);
+  font-weight: 500;
+  line-height: var(--type-leading-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.eventTime {
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 3.125rem);
+  font-weight: 500;
+  line-height: var(--type-leading-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.admission {
+  border-top: 1px solid var(--border-divider);
+  margin-top: 56px;
+  padding-top: 56px;
+}
+
+.admission h3 {
+  margin: 0 0 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: calc(var(--type-size-subheading) * 1.5);
+}
+
+.admission p { 
+  margin: 36px 0;
+  white-space: pre-line;
+  font-size: clamp(1rem, .85rem + .4vw, 1.25rem);
+  line-height: var(--type-leading-compact);
+}
+
+.admissionPrice {
+  display: block;
+  margin: 4px 0;
+  font-size: clamp(1.3rem, .95rem + .75vw, 1.8rem);
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 0 36px 0;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: clamp(.9375rem, .85rem + .4vw, 1.125rem);
+  text-decoration: none;
+}
+
+.actions a svg { flex-shrink: 0; }
+
+.actions .primaryAction {
+  min-height: clamp(56px, 5vw, 76px);
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 3.125rem);
+  letter-spacing: .04em;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.actions .primaryAction:hover { text-decoration: underline; }
+
+.description { 
+  overflow-wrap: anywhere;
+  padding-top: clamp(18px, 2vw, 36px);
+}
+.copy { grid-area: copy; min-width: 0; }
+.description p + p { margin-top: 1em; }
+.description :is(ul, ol) { padding-inline-start: 1.5em; }
+.description ul { list-style: disc; }
+.description ol { list-style: decimal; }
+.description blockquote { padding-inline-start: 16px; border-inline-start: 2px solid var(--ink); }
+.description a { text-decoration: underline; }
+
+@media (width < 768px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "content" "poster" "copy";
+    grid-template-rows: auto;
+    row-gap: 20px;
+  }
+
+  .poster { width: min(100%, 520px); }
+  .schedule { margin-top: 0; }
+  .actions { margin-bottom: 0; }
+  .actions .primaryAction { width: 100%; justify-content: space-between; }
+}

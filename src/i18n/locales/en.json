@@ -76,6 +76,62 @@
       "conceptNights": "CONCEPT NIGHTS"
     }
   },
+  "ReservationsPage": {
+    "intro": "You can reach us by phone or WhatsApp to make a reservation.",
+    "whatsapp": "Make a reservation via WhatsApp"
+  },
+  "StoryPage": {
+    "title": "Dörtnal’s Story",
+    "tagline": "Gastropub & Neighbourhood Tavern | Stage",
+    "heading": "It All Started with a Dream",
+    "question": "We asked ourselves, “What kind of place would we want to spend time in?”",
+    "origins": "We started with the idea of turning the old farrier’s shop and ironworking workshop that now houses Dörtnal into a design office. “What if we put a coffee machine in that corner?” One conversation led to another, and we decided what really suited us was a welcoming table shared with friends over more than tea and coffee. So we made a place of our own. We’re hosts who have worked our outlook on life and what we stand for into these stone walls.",
+    "hosts": "Outside his day job, you might find Şafak behind the bar making you a signature cocktail or onstage guiding a thoughtful conversation. Pınar might have just come back from a construction site and be working through the little details that make your evening at the table. Everything that reaches your table at Dörtnal is shaped by our team’s own hands.",
+    "values": "This is where we enjoy ourselves, and our priority is to share that pleasure with the guests who join us at our table. We care about making genuine connections and doing things in our own way. For anyone in search of real flavours and meaningful conversations in a warm, smoke-free space where you can hear each other, this will always be our most honest story in the heart of Urla.",
+    "heroPhotoAlt": "Guests gathered around a long table in Dörtnal’s softly lit Taş Salon",
+    "beforePhotoAlt": "The corner façade of the former farrier’s shop and ironworking workshop before Dörtnal opened",
+    "afterPhotoAlt": "Dörtnal’s illuminated corner building with tables facing the street",
+    "comparisonLabel": "Compare Dörtnal’s building before and after",
+    "comparisonValue": "{before}% before, {after}% after"
+  },
+  "VenuePage": {
+    "title": "A neighbourhood bar on the outside, a stage that unfolds layer by layer within: Dörtnal",
+    "intro": "Find us as you wander Urla’s stone streets. Every corner has its own rhythm and every space offers a different experience.",
+    "spaces": {
+      "corner": {
+        "title": "Köşe Salon (Bar & Kitchen)",
+        "description": "Our cosy corner brings together the aromas of stone-oven pizza and wood-fired barbecue with signature cocktails shaken at our sour-cherry marble bar, alongside beer and rakı.",
+        "imageAlt": "The bar in Köşe Salon lit by colourful pendant lamps"
+      },
+      "stage": {
+        "title": "Taş Salon (Events & Stage)",
+        "description": "Taş Salon is where Dörtnal comes together to share an evening. It hosts Filmoterapi, Uzun Geceler, Karaoke, live music, themed nights, and Uzun Masa gatherings. With a cinema screen, historic stone walls, and its own entrance, it serves as a stage for the arts and a secluded venue for private celebrations, corporate meetings, and closed groups.",
+        "imageAlt": "A guest singing karaoke on the Taş Salon stage as others watch from their tables"
+      },
+      "terrace": {
+        "title": "Terrace (Upstairs)",
+        "description": "A quiet retreat with a breeze and a view, the upstairs terrace offers a different perspective on Urla’s distinctive stone buildings and rooftops.",
+        "imageAlt": "Dörtnal’s illuminated upstairs terrace viewed from the street"
+      },
+      "garden": {
+        "title": "Garden",
+        "description": "Our open-air garden sits beside Urla’s Akpınar Creek. It’s a meeting place for regulars who come to enjoy the neighbourhood’s timeless calm at their own pace.",
+        "imageAlt": "Guests raising glasses around an outdoor table in the garden"
+      },
+      "street": {
+        "title": "Street (Outside Dörtnal)",
+        "description": "Our favourite spot to watch people pass in the cool evening air, take in the rhythm of the street, and find yourself in the middle of a lively Urla evening.",
+        "imageAlt": "Guests seated under Dörtnal’s red awning at tables facing the stone street"
+      }
+    }
+  },
+  "RestaurantPage": {
+    "title": "Dörtnal Kitchen",
+    "quote": "You can find us in the very spirit of Urla’s streets.",
+    "intro": "Dörtnal grew from a love of simplicity, warmth, and an uncomplicated approach to food.",
+    "welcome": "We believe in hospitality that puts the comfort and enjoyment of the friends around our tables first. If you want to leave the rush and weight of daily life behind and sit down at the table feeling completely at ease, you’re at Dörtnal.",
+    "heroAlt": "A table set with meze dishes at Dörtnal"
+  },
   "Restaurant": {
     "eyebrow": "DÖRTNAL RESTAURANT",
     "heading": "At Dörtnal, the choices and the pace are entirely yours.",
@@ -85,6 +141,7 @@
     "imageAlt": "Food at Dörtnal — photograph {number}"
   },
   "Admin": {
+    "ticketUrl": "Ticket link (HTTPS)",
     "brand": "Dörtnal",
     "panel": "Admin panel",
     "events": "Events",
@@ -235,6 +292,8 @@
     "passwordChanged": "Your password has been updated. Sign in with your email address and new password."
   },
   "Events": {
+    "eventDetails": "View event",
+    "buyTicket": "Get tickets",
     "heroEyebrow": "Dörtnal Sahne",
     "galleryLabel": "Moments at Dörtnal",
     "galleryPrevious": "Previous photo",
@@ -246,10 +305,10 @@
     "eyebrow": "MEET US AT DÖRTNAL",
     "title": "What’s coming up?",
     "intro": "Let’s make plans for the next evening together.",
+    "relatedEvents": "More Events",
     "next": "Next Event",
     "all": "All events",
     "weekly": "Every week",
-    "nextDay": "next day",
     "free": "Free admission",
     "admissionTitle": "Admission",
     "empty": "New gatherings are taking shape. Our upcoming programme will appear here.",
@@ -292,10 +351,6 @@
     "cancel": "Vazgeç",
     "back": "Menüye dön",
     "saved": "Menü güncellendi.",
-    "photo": "Ürün fotoğrafı",
-    "photoHint": "JPG, PNG veya WebP · en fazla 3 MB",
-    "removePhoto": "Fotoğrafı kaldır",
-    "photoEmpty": "Fotoğraf ekleyin",
     "prices": "Fiyat seçenekleri",
     "extras": "İlaveler",
     "priceLabel": "Size / serving",
@@ -322,7 +377,6 @@
       "missing": "Kayıt veya kategori artık bulunamıyor. Listeyi yenileyin.",
       "categoryNotEmpty": "Bu kategoriye bağlı ürünler var. Önce ürünleri başka kategoriye taşıyın veya silin.",
       "storage": "Kaydedilemedi. Bağlantıyı kontrol edip yeniden deneyin.",
-      "upload": "Geçerli bir JPG, PNG veya WebP fotoğraf seçin (en fazla 3 MB).",
       "notEmpty": "Başlangıç menüsü mevcut kayıtların üzerine yüklenemez."
     }
   },
@@ -335,7 +389,10 @@
     "food": "Food",
     "drinks": "Drinks",
     "categoryNavigation": "Menu categories",
+    "previousCategories": "Previous categories",
+    "nextCategories": "Next categories",
     "search": "Search the menu",
+    "searchPlaceholder": "Search",
     "extras": "Extras",
     "empty": "There are no items in this section yet.",
     "noResults": "No items match your search.",
@@ -347,6 +404,7 @@
     "allergenGuide": "Allergen and nutritional information (PDF, Turkish)"
   },
   "Footer": {
+    "invitation": "Meet us in Urla.",
     "label": "Dörtnal contact and links",
     "heading": "In the heart of Urla,",
     "headingAccent": "right beside Art Street",
@@ -358,42 +416,44 @@
     "contact": "Meet us in Urla",
     "directions": "Get directions",
     "legalNavigation": "Legal information",
-    "privacy": "Privacy",
-    "cookies": "Cookie Policy",
+    "privacy": "Privacy and Cookie Policy",
     "terms": "Terms of Use",
     "rights": "All rights reserved.",
     "backToTop": "Back to top"
   },
   "Legal": {
-    "eyebrow": "Dörtnal · Legal information",
-    "draftLabel": "Draft document",
-    "draftNotice": "This page is a local draft prepared for review. It must not be published as a final policy until the business details and practices have been verified.",
-    "back": "Back to home",
     "contactHeading": "Contact",
     "contactBody": "You can email us with questions about these documents.",
     "privacy": {
       "title": "Privacy",
-      "intro": "A draft privacy notice being prepared for the Dörtnal website.",
-      "contactHeading": "When you contact us",
-      "contactBody": "The business will confirm how contact details and requests shared by email or telephone are handled, including purposes and retention periods, before these details are added to the final notice.",
-      "websiteHeading": "The website and external links",
-      "websiteBody": "You can browse the menu and event programme without creating an account. Instagram and map links lead to third-party websites, which have their own privacy practices.",
-      "pendingHeading": "Details to complete",
-      "pendingBody": "The legal identity of the data controller, collection methods, purposes and legal bases, recipient groups, retention periods and procedures for individual requests must be confirmed."
+      "controllerHeading": "Data controller",
+      "controllerBody": "Under Türkiye’s Personal Data Protection Law No. 6698 (KVKK), {legalName} is the data controller for the Dörtnal website. This notice explains how we process personal data when you visit the website or contact Dörtnal.",
+      "contactHeading": "Reservations and enquiries",
+      "contactBody": "You can browse the menu and event programme without an account. We receive reservations and enquiries by phone, WhatsApp or email. We use the name, contact details, message and any booking information you share, such as the date, time and number of guests, to reply and handle your booking. We process information needed for bookings to enter into or perform a contract (Article 5(2)(c)). For general enquiries, we rely on our legitimate interest in responding, provided it does not override your fundamental rights and freedoms (Article 5(2)(f)).",
+      "websiteHeading": "Website access and security",
+      "websiteBody": "When your browser requests a page, technical information such as the IP address, request time and requested page reaches our hosting infrastructure. We process it to deliver the website, diagnose errors and protect its security under our legitimate interests, provided these do not override your fundamental rights and freedoms (Article 5(2)(f)).",
+      "recipientsHeading": "Service providers and data transfers",
+      "recipientsBody": "Cloudflare may process technical data to host and protect the site. Depending on how you contact us, your messages are carried through email or WhatsApp. Instagram and Google Maps apply their own privacy terms when you open those links. Where disclosure is legally required, we provide the relevant information to the competent authorities (Article 5(2)(ç)). Transfers abroad through service providers are subject to the conditions in Article 9 of KVKK.",
+      "retentionHeading": "How long we keep data",
+      "retentionBody": "We keep booking and contact information for as long as needed to handle the request, and technical records for as long as needed for security and troubleshooting. Where the law requires a retention period, that period applies. Once the purpose and legal retention obligations end, the data is deleted, destroyed or anonymised.",
+      "rightsHeading": "Your rights under KVKK",
+      "rightsBody": "Under Article 11, you can ask whether your personal data is processed, why it is used and who receives it. You can request information about your data, ask for correction or deletion where the legal conditions are met, and ask for recipients to be notified of those changes. You can also object to an adverse decision based solely on automated analysis and seek compensation for harm caused by unlawful processing.",
+      "requestsHeading": "Privacy requests and contact",
+      "requestsBody": "For an Article 13 request, write to the postal address above or use a method specified in the communiqué on applications to the data controller. You may email the address below using an email address you have previously given us and that we hold on record. The same contact is available for general enquiries. We respond to KVKK requests as soon as the nature of the request permits and within 30 days."
     },
     "cookies": {
       "title": "Cookie Policy",
-      "intro": "A draft explanation of cookies used by the website.",
-      "functionalHeading": "Functional cookies",
-      "functionalBody": "The current application includes cookie mechanisms for language preferences and administrator sessions. Cookie names, providers and lifetimes will be verified against the launch configuration and listed in the final policy.",
-      "externalHeading": "External services",
-      "externalBody": "Opening Instagram or map links takes you to services with their own cookie and privacy policies. Analytics and advertising tracking code have not been added to the current website.",
-      "pendingHeading": "Before publication",
-      "pendingBody": "The production cookie inventory and any required preference mechanisms will be verified, and detailed explanations will be completed for the services in use."
+      "functionalHeading": "Administration session cookies",
+      "functionalBody": "Supabase session cookies authenticate authorised users and keep them signed in to the administration panel. We use these cookies under our legitimate interest in keeping those sessions secure, provided that interest does not override your fundamental rights and freedoms (Article 5(2)(f)).",
+      "analyticsHeading": "Google Analytics",
+      "analyticsBody": "We use Google Analytics 4 (GA4) to measure which pages people visit, how they reach the site, and the types of devices and browsers they use. Analytics runs only if you opt in to analytics cookies (Article 5(1) of KVKK). Measurement data may be sent to Google and processed abroad. Transfers abroad are subject to the conditions in Article 9 of KVKK.",
+      "analyticsCookiesHeading": "Analytics cookies",
+      "analyticsCookiesBody": "Google Analytics uses _ga to distinguish browsers and a cookie named with _ga_ followed by the container ID to maintain session state. Google’s default lifetime for both cookies is two years. The actual lifetime may vary with the configuration and browser restrictions.",
+      "preferencesHeading": "Your cookie choices",
+      "preferencesBody": "You can accept analytics cookies or withdraw your consent on the site. Declining analytics does not affect access to the menu, events or contact details. You can also delete or block cookies through your browser settings."
     },
     "terms": {
       "title": "Terms of Use",
-      "intro": "A review draft covering the use of the Dörtnal website.",
       "informationHeading": "Menus, events and reservations",
       "informationBody": "The site presents Dörtnal’s menu and event programme. Contact the business by telephone or email for current information and reservation requests. Reservation and cancellation conditions will be added after confirmation by the business.",
       "contentHeading": "Content and imagery",
@@ -403,16 +463,38 @@
     }
   },
   "Homepage": {
-    "headingLead": "On Urla Art Street",
-    "headingMain": "A unique gastropub, neighbourhood tavern and event venue",
+    "restaurantHeading": "Dörtnal Kitchen",
+    "heading": "A unique gastropub, neighbourhood tavern and event venue on Urla’s Art Street",
     "facadeAlt": "Burgundy ink drawing of Dörtnal’s corner building, rooftop terrace and street tables",
+    "stageDrawingAlt": "Line drawing of a karaoke performer singing to guests at candlelit tables beneath Dörtnal Sahne’s fringed lamps",
+    "toastDrawingAlt": "Line drawing of two guests raising their rakı glasses over a table of meze at Dörtnal",
     "signatureAlt": "Dörtnal Stage — {name}",
     "quickNavigation": "Explore Dörtnal",
     "skipLink": "Skip to content",
     "venuePhotoAlt": "Dörtnal’s corner building, open rooftop terrace and tables on Art Street",
-    "headingLineOne": "A unique gastropub,",
-    "headingLineTwo": "neighbourhood tavern",
-    "headingLineThree": "and event venue",
+    "venueTerraceAlt": "Guests dining beneath Dörtnal’s red awning",
+    "venueBarAlt": "Dörtnal’s bar lit by colorful pendant lamps",
+    "venueTableAlt": "Guests gathering around a shared table at Dörtnal",
+    "venueEntryAlt": "Dörtnal’s entrance and outdoor seating at night",
+    "venueDinnerAlt": "Guests sharing dinner and drinks at Dörtnal",
+    "venueWindowAlt": "A view of the illuminated bar through Dörtnal’s front window",
+    "venueGardenAlt": "Guests raising glasses around an outdoor table",
+    "venueBarSeatingAlt": "Two guests seated at a table beside Dörtnal’s bar",
+    "venueBarWindowAlt": "Dörtnal’s glass frontage and colorful bar lights",
+    "venuePendantAlt": "Guests gathered beneath a pendant lamp at Dörtnal",
+    "venueSunsetAlt": "Dörtnal’s corner building at sunset",
+    "venuePavementAlt": "Pavement tables outside Dörtnal in the evening",
+    "venueDrinksAlt": "Guests sharing drinks by Dörtnal’s bar",
+    "venueCocktailAlt": "A cocktail overlooking Dörtnal from across Art Street",
+    "venueSingerAlt": "A guest singing into a microphone at Dörtnal",
+    "venueGuestsAtTableAlt": "Two guests smiling at a table at Dörtnal",
+    "venueMusicGuestAlt": "A guest singing along in the audience at Dörtnal",
+    "venueFilmScreeningAlt": "Guests watching a Filmoterapi screening at Dörtnal",
+    "venueLongTableAlt": "Guests dining at a long table in Dörtnal’s stone hall",
+    "venueAudienceAlt": "Guests watching the stage at Dörtnal",
+    "venueGalleryLabel": "Dörtnal photo gallery",
+    "venueGalleryPrevious": "Previous photo",
+    "venueGalleryNext": "Next photo",
     "previousEvents": "Previous events",
     "nextEvents": "Next events"
   }

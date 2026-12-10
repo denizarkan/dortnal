@@ -12,7 +12,7 @@ import { createSourceMenu } from "./source";
 import { applyMenuMutation } from "./mutations";
 import { publicMenuState, type MenuMutation, type MenuState } from "./model";
 
-const readHosted = unstable_cache(async (): Promise<MenuState> => ({ categories: await getDb().select().from(menuCategories), items: await getDb().select().from(menuItems) }), ["menu-v1"], { tags: ["menu"], revalidate: 60 });
+const readHosted = unstable_cache(async (): Promise<MenuState> => ({ categories: await getDb().select().from(menuCategories), items: await getDb().select().from(menuItems) }), ["menu-v2"], { tags: ["menu"], revalidate: 60 });
 export async function publicMenu() {
   await connection();
   const mode = adminMode();

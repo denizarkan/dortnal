@@ -7,7 +7,7 @@ let entries: Map<string, Response>;
 let cache: Cache;
 let pending: Promise<unknown>[];
 const context = { waitUntil: (promise: Promise<unknown>) => { pending.push(promise); } };
-const html = () => new Response("public menu", { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store", "set-cookie": "NEXT_LOCALE=tr; Path=/", vary: "rsc, next-router-state-tree" } });
+const html = () => new Response("public menu", { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store", vary: "rsc, next-router-state-tree" } });
 beforeEach(() => {
   entries = new Map(); pending = [];
   cache = {
@@ -21,10 +21,11 @@ describe("public edge responses", () => {
     const render = vi.fn(async () => html());
     await publicResponseCache(request(), context, cache, "build-a", render);
     await Promise.all(pending);
-    const response = await publicResponseCache(request("/", { cookie: "NEXT_LOCALE=tr" }), context, cache, "build-a", render);
+    const response = await publicResponseCache(request(), context, cache, "build-a", render);
     expect(render).toHaveBeenCalledTimes(1);
     expect(response.headers.get("X-Dortnal-Cache")).toBe("HIT");
     expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+    expect(response.headers.has("Set-Cookie")).toBe(false);
     expect([...entries.values()][0].headers.get("Cache-Control")).toBe("public, max-age=60");
     expect([...entries.values()][0].headers.has("Set-Cookie")).toBe(false);
   });
@@ -40,9 +41,9 @@ describe("public edge responses", () => {
     }
     expect(render).toHaveBeenCalledTimes(5);
   });
-  it("bypasses admin, authentication, APIs, actions, unknown routes, query parameters, and signed-in users", () => {
-    for (const path of ["/admin", "/admin/login", "/auth/confirm", "/api/admin/event-media", "/unknown", "/menu?preview=1"]) expect(canCachePublicRequest(request(path))).toBe(false);
-    const privateHeaders: Record<string, string>[] = [{ authorization: "Bearer private" }, { "next-action": "action" }, { cookie: "sb-project-auth-token=session" }, { cookie: "dortnal-local-admin=session" }];
+  it("bypasses admin, authentication, APIs, actions, unknown routes, query parameters, and requests with cookies", () => {
+    for (const path of ["/admin", "/admin/login", "/auth/confirm", "/api/admin/event-media", "/unknown", "/menu?preview=1", "/iletisim", "/en/contact"]) expect(canCachePublicRequest(request(path))).toBe(false);
+    const privateHeaders: Record<string, string>[] = [{ authorization: "Bearer private" }, { "next-action": "action" }, { cookie: "sb-project-auth-token=session" }, { cookie: "dortnal-local-admin=session" }, { cookie: "NEXT_LOCALE=tr" }];
     for (const headers of privateHeaders) expect(canCachePublicRequest(request("/menu", headers))).toBe(false);
     expect(canCachePublicRequest(new Request(origin, { method: "POST" }))).toBe(false);
   });

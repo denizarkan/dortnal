@@ -1,0 +1,51 @@
+.reservations {
+  display: grid;
+  justify-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  padding-block: clamp(36px, 5vw, 96px) clamp(44px, 6vw, 112px);
+  text-align: center;
+}
+
+.reservations h1 {
+  margin: 0;
+  font-size: var(--type-size-display);
+}
+
+.reservations p {
+  max-width: 52ch;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.contacts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 46px);
+  margin-top: clamp(8px, 2vw, 24px);
+}
+
+.phone {
+  color: var(--black);
+  font-size: clamp(2rem, 1.05rem + 4.2vw, 4.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.whatsapp {
+  display: grid;
+  width: clamp(76px, 8vw, 112px);
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.whatsapp img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width < 620px) {
+  .contacts { flex-direction: column; }
+}

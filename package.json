@@ -58,6 +58,9 @@
     "vitest": "^3.0.0",
     "wrangler": "4.151.3"
   },
+  "overrides": {
+  "@swc/core": "1.16.20"
+},
   "engines": {
     "node": ">=22.0.0"
   }

@@ -9,6 +9,7 @@ import { routing } from "@/i18n/routing";
 import { SiteFrame, SiteShell } from "@/components/site/site-shell";
 import { UpcomingEventsCarousel } from "@/components/site/upcoming-events-carousel";
 import { siteContentImageSizes } from "@/lib/site-layout";
+import { publicPageMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -16,8 +17,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const t = await getTranslations({ locale, namespace: "RestaurantPage" });
-  return { title: `${t("title")} | Dörtnal`, description: t("intro") };
+  return publicPageMetadata("restaurant", locale);
 }
 
 export default async function RestaurantPage({ params }: Props) {
@@ -44,6 +44,7 @@ export default async function RestaurantPage({ params }: Props) {
         <h2 id="restaurant-quote" className={styles.quote}>{t("quote")}</h2>
         <div className={styles.copy}>
           <p>{t("intro")}</p>
+          <p>{t("kitchen")}</p>
           <p>{t("welcome")}</p>
           <div className={styles.actions}>
             <Link href="/menu">{nav("menu")} <ArrowUpRight size={20} aria-hidden="true" /></Link>

@@ -7,12 +7,12 @@ import { SiteFrame, SiteShell } from "@/components/site/site-shell";
 import { MenuBrowser } from "@/components/site/menu-browser";
 import { UpcomingEventsCarousel } from "@/components/site/upcoming-events-carousel";
 import { publicMenu } from "@/lib/menu/repository";
+import { publicPageMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params; if (!hasLocale(routing.locales, locale)) notFound();
-  const t = await getTranslations({ locale, namespace: "Menu" });
-  return { title: `${t("title")} | Dörtnal`, description: t("intro") };
+  return publicPageMetadata("menu", locale);
 }
 export default async function MenuPage({ params }: Props) {
   const { locale } = await params; if (!hasLocale(routing.locales, locale)) notFound(); setRequestLocale(locale);

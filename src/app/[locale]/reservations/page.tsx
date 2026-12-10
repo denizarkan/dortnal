@@ -7,6 +7,7 @@ import { SiteFrame, SiteShell } from "@/components/site/site-shell";
 import { UpcomingEventsCarousel } from "@/components/site/upcoming-events-carousel";
 import { routing } from "@/i18n/routing";
 import { siteContact } from "@/lib/site-contact";
+import { publicPageMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -14,11 +15,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const [nav, t] = await Promise.all([
-    getTranslations({ locale, namespace: "Navigation" }),
-    getTranslations({ locale, namespace: "ReservationsPage" }),
-  ]);
-  return { title: `${nav("reservation")} | Dörtnal`, description: t("intro") };
+  return publicPageMetadata("reservations", locale);
 }
 
 export default async function ReservationsPage({ params }: Props) {

@@ -163,6 +163,61 @@
 .phone { font-weight: 500; font-variant-numeric: tabular-nums; }
 .footerAddress { margin-top: 28px; font-style: normal; }
 .footerAddress a { display: flex; width: fit-content; align-items: center; gap: 16px; }
+.footerHoursTrigger {
+  display: inline-block;
+  margin-top: 12px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.footerHoursTrigger:focus-visible { outline: 2px solid var(--sand); outline-offset: 4px; }
+.footerHoursPopover {
+  --hours-panel-width: min(22rem, calc(100% - 24px));
+  position: fixed;
+  inset: auto;
+  bottom: calc(var(--hours-anchor-bottom, 0px) + 10px);
+  left: clamp(12px, var(--hours-anchor-left, 12px), calc(100% - var(--hours-panel-width) - 12px));
+  width: var(--hours-panel-width);
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--border-divider);
+  border-radius: 6px;
+  background: var(--surface-content);
+  color: var(--black);
+  box-shadow: 0 8px 24px var(--shadow-elevated);
+}
+.footerHoursPopover::after {
+  position: absolute;
+  bottom: -6px;
+  left: 20px;
+  width: 10px;
+  height: 10px;
+  rotate: 45deg;
+  border-right: 1px solid var(--border-divider);
+  border-bottom: 1px solid var(--border-divider);
+  background: inherit;
+  content: "";
+}
+.footerHours {
+  max-block-size: min(22rem, var(--hours-available-height, 22rem));
+  padding: 12px 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.footerHours dl { margin: 0; }
+.footerHours dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding-block: 3px;
+  font-size: 1rem;
+}
+.footerHours dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dinnerHours { margin-top: 8px; border-top: 1px solid var(--border-divider); }
+.dinnerHours summary { padding-block: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.dinnerHours summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .footerVisit a:focus-visible { outline-color: var(--sand); }
 .footerStorefront {
   display: block;

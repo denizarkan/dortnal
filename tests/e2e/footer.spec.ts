@@ -10,7 +10,7 @@ for (const locale of ["tr", "en"] as const) {
     await expect(footer.locator('a[href="tel:+905308511140"]')).toHaveText("0530 851 11 40");
     await expect(footer.getByRole("link", { name: "dortnalurla@gmail.com" })).toHaveAttribute("href", "mailto:dortnalurla@gmail.com");
     await expect(footer.locator('a[href="https://wa.me/905308511140"]')).toBeVisible();
-    await expect(footer.locator("address")).toContainText("Dere Sk. No.22");
+    await expect(footer.locator("address")).toContainText("Dere Sk. No.20");
     await expect(footer.locator("address")).toContainText("Urla - İzmir");
     await expect(footer.getByRole("link", { name: /Instagram.*@dortnalurla/ })).toHaveAttribute("href", "https://www.instagram.com/dortnalurla/");
     const navigation = footer.getByRole("navigation", { name: locale === "en" ? "Footer navigation" : "Alt menü", exact: true });

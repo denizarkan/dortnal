@@ -6,13 +6,13 @@ import { routing } from "@/i18n/routing";
 import { SiteFrame, SiteShell } from "@/components/site/site-shell";
 import { UpcomingEvents } from "@/components/site/upcoming-events";
 import { Courtyard } from "@/components/site/courtyard";
+import { publicPageMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const t = await getTranslations({ locale, namespace: "Navigation" });
-  return { title: `${t("events")} | Dörtnal`, robots: { index: false, follow: true } };
+  return publicPageMetadata("events", locale);
 }
 export default async function EventsPage({ params }: Props) {
   const { locale } = await params;

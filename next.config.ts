@@ -7,6 +7,16 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   reactStrictMode: true,
+  async redirects() {
+    return [
+      { source: "/dortnalinhikayesi", destination: "/hikayemiz", permanent: true },
+      { source: "/nedendortnal", destination: "/hikayemiz", permanent: true },
+      { source: "/etkinlikprogrami", destination: "/etkinlikler", permanent: true },
+      { source: "/urladahayatvar", destination: "/etkinlikler", permanent: true },
+      { source: "/yemekicinyasamak", destination: "/restaurant", permanent: true },
+      { source: "/iletisim", destination: "/rezervasyon", permanent: true },
+    ];
+  },
   images: { loader: "custom", loaderFile: "./src/lib/static-image-loader.ts" },
   // Preserve the incoming URL so locale rewrites stay on the local server.
   skipProxyUrlNormalize: true,

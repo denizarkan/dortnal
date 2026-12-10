@@ -1,13 +1,14 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { PreloadBodyFonts } from "@/app/preload-body-fonts";
 import { Link } from "@/i18n/navigation";
 import { siteContact } from "@/lib/site-contact";
 import { navigationItems } from "@/lib/navigation";
 import { legalDocuments } from "@/lib/legal";
 import { ContactIcons } from "./contact-icons";
+import { OpeningHoursPopover } from "./opening-hours-popover";
 import { SiteHeader } from "./site-header";
 import styles from "./site-shell.module.css";
 
@@ -80,8 +81,30 @@ async function ShellHeader() {
 }
 
 async function ShellFooter() {
-  const [footer, nav, brand] = await Promise.all([getTranslations("Footer"), getTranslations("Navigation"), getTranslations("Brand")]);
+  const [footer, nav, brand, locale] = await Promise.all([
+    getTranslations("Footer"), getTranslations("Navigation"), getTranslations("Brand"), getLocale(),
+  ]);
   const year = new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "Europe/Istanbul" }).format(new Date());
+  const clock = new Intl.DateTimeFormat(locale, {
+    hour: locale === "en" ? "numeric" : "2-digit",
+    minute: "2-digit",
+    hourCycle: locale === "en" ? "h12" : "h23",
+    timeZone: "UTC",
+  });
+  const displayTime = (time: string) => clock.format(new Date(`2000-01-01T${time}:00Z`));
+  const hoursList = (schedule: typeof siteContact.openingHours | typeof siteContact.dinnerHours) => (
+    <dl>
+      {schedule.map(({ day, opens, closes }) => (
+        <div key={day}>
+          <dt>{footer(`weekdays.${day}`)}</dt>
+          <dd>{opens && closes ? <>
+            <time dateTime={opens}>{displayTime(opens)}</time>–<time dateTime={closes}>{displayTime(closes)}</time>
+          </> : footer("closed")}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+
   return <footer className={styles.footer} aria-label={footer("label")}>
       <section className={styles.footerVisit} aria-labelledby="visit-heading">
         <SiteContent className={styles.footerVisitContent}>
@@ -101,6 +124,13 @@ async function ShellFooter() {
                 </a>
               </div>
             </address>
+            <OpeningHoursPopover label={footer("openingHours")}>
+              {hoursList(siteContact.openingHours)}
+              <details className={styles.dinnerHours}>
+                <summary>{footer("dinnerHours")}</summary>
+                {hoursList(siteContact.dinnerHours)}
+              </details>
+            </OpeningHoursPopover>
           </div>
           <Image className={styles.footerStorefront} src="/assets/illustrations/dortnal-corner.png"
             alt="" width={1086} height={1448} loading="lazy"

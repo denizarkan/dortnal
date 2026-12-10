@@ -5,9 +5,35 @@
     "reservationButton": "Join Our Table",
     "eventsButton": "What’s on Stage?"
   },
-  "Metadata": {
-    "title": "Dörtnal Urla | Gastropub, Neighbourhood Tavern & Events",
-    "description": "Discover Dörtnal on Urla Art Street: a gastropub, neighbourhood tavern and event venue bringing together meze, charcoal-grill traditions and stone-oven pizza."
+  "Seo": {
+    "home": {
+      "title": "Dörtnal Urla | Restaurant, Gastropub and Neighbourhood Tavern",
+      "description": "Dörtnal is a restaurant, neighbourhood tavern and event venue on Urla Art Street, serving Aegean meze, charcoal-grilled dishes and stone-oven pizza."
+    },
+    "restaurant": {
+      "title": "Urla Restaurant and Stone-Oven Pizza | Dörtnal Kitchen",
+      "description": "Looking for somewhere to eat in Urla? At Dörtnal Kitchen on Urla Art Street, we bring Aegean meze, charcoal-grilled dishes and stone-oven pizza to the same table."
+    },
+    "menu": {
+      "title": "Urla Restaurant Menu and Stone-Oven Pizza | Dörtnal",
+      "description": "Browse Dörtnal’s food and drinks menu with prices, including stone-oven pizza, meze, charcoal-grilled dishes and cocktails on Urla Art Street."
+    },
+    "events": {
+      "title": "Urla Events and Upcoming Dates | Dörtnal Stage",
+      "description": "See what’s on in Urla at Dörtnal Stage, including upcoming Filmoterapi, karaoke, live music and Long Table events."
+    },
+    "venue": {
+      "title": "Restaurant and Event Venue on Urla Art Street | Dörtnal",
+      "description": "Explore Dörtnal’s corner bar and kitchen, indoor Taş Salon event space, rooftop terrace and open-air garden beside Akpınar Creek in central Urla."
+    },
+    "story": {
+      "title": "From a Farrier’s Workshop to an Urla Tavern | Dörtnal",
+      "description": "Read how an old farrier’s and ironworking workshop became Dörtnal’s neighbourhood tavern in Urla, and compare photographs of the building then and now."
+    },
+    "reservations": {
+      "title": "Urla Restaurant Reservations | Dörtnal Urla",
+      "description": "Contact Dörtnal’s team by phone or WhatsApp to book a table at our restaurant on Urla Art Street."
+    }
   },
   "Navigation": {
     "home": "Home",
@@ -129,6 +155,7 @@
     "title": "Dörtnal Kitchen",
     "quote": "You can find us in the very spirit of Urla’s streets.",
     "intro": "Dörtnal grew from a love of simplicity, warmth, and an uncomplicated approach to food.",
+    "kitchen": "In our kitchen on Urla Art Street, we bring Aegean meze, charcoal-grilled dishes and stone-oven pizza to the same table.",
     "welcome": "We believe in hospitality that puts the comfort and enjoyment of the friends around our tables first. If you want to leave the rush and weight of daily life behind and sit down at the table feeling completely at ease, you’re at Dörtnal.",
     "heroAlt": "A table set with meze dishes at Dörtnal"
   },
@@ -304,7 +331,7 @@
     "heroImageAlt": "Guests gathering around a shared table under the lights at Dörtnal",
     "eyebrow": "MEET US AT DÖRTNAL",
     "title": "What’s coming up?",
-    "intro": "Let’s make plans for the next evening together.",
+    "intro": "Dörtnal Stage on Urla Art Street hosts Filmoterapi, karaoke, live music and Long Table gatherings. Browse the programme for upcoming dates and details.",
     "relatedEvents": "More Events",
     "next": "Next Event",
     "all": "All events",
@@ -415,6 +442,18 @@
     "explore": "Explore Dörtnal",
     "contact": "Meet us in Urla",
     "directions": "Get directions",
+    "openingHours": "Opening hours",
+    "dinnerHours": "Dinner hours",
+    "closed": "Closed",
+    "weekdays": {
+      "Monday": "Monday",
+      "Tuesday": "Tuesday",
+      "Wednesday": "Wednesday",
+      "Thursday": "Thursday",
+      "Friday": "Friday",
+      "Saturday": "Saturday",
+      "Sunday": "Sunday"
+    },
     "legalNavigation": "Legal information",
     "privacy": "Privacy and Cookie Policy",
     "terms": "Terms of Use",

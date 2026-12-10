@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { SiteFrame, SiteShell } from "@/components/site/site-shell";
 import { UpcomingEventsCarousel } from "@/components/site/upcoming-events-carousel";
 import { siteContentImageSizes } from "@/lib/site-layout";
+import { publicPageMetadata } from "@/lib/seo";
 import { BeforeAfter } from "./before-after";
 import styles from "./page.module.css";
 
@@ -15,8 +16,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const t = await getTranslations({ locale, namespace: "StoryPage" });
-  return { title: t("title"), description: t("tagline") };
+  return publicPageMetadata("story", locale);
 }
 
 export default async function StoryPage({ params }: Props) {

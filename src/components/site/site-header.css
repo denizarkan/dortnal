@@ -75,6 +75,7 @@
   .navigation-quick { display: none; }
   .navigation-content { grid-template-columns: minmax(0, 1fr); }
   .navigation-primary { padding: 32px 24px; }
+  .navigation-list { gap: 12px; }
   .navigation-list a { font-size: clamp(2.2rem, 6vw, 4rem); }
   .navigation-social { margin-top: 24px; }
   .navigation-events { grid-template-rows: none; border-left: 0; border-top: 1px solid var(--ink); }

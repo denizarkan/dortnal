@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -6,12 +7,15 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { eventCatalog } from "@/i18n/event-catalog";
-import { eventText, formatEventDate, formatPrice, nextOccurrence, occurrenceForDate, upcomingEvents } from "@/lib/events/model";
+import { eventText, formatEventDate, formatPrice, nextOccurrence, occurrenceForDate, upcomingEvents, type EventRecord } from "@/lib/events/model";
 import { publicEvents } from "@/lib/events/repository";
 import { SiteFrame, SiteShell } from "@/components/site/site-shell";
 import { EventPoster, eventFallbackPhoto } from "@/components/site/event-poster";
 import { RichTextContent } from "@/components/site/rich-text-content";
 import { RelatedEvents } from "@/components/site/upcoming-events";
+import { JsonLd } from "@/components/site/json-ld";
+import { publicMetadata } from "@/lib/seo";
+import { eventData, eventHref, eventImage, isIndexableOccurrence } from "@/lib/structured-data";
 import styles from "./page.module.css";
 
 type Props = {
@@ -19,30 +23,46 @@ type Props = {
   searchParams: Promise<{ date?: string | string[] }>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+const getProgramme = cache(async () => ({ events: await publicEvents(), now: new Date() }));
+
+function eventOccurrence(event: EventRecord, date: string | string[] | undefined, now: Date) {
+  if (Array.isArray(date)) return null;
+  if (date) return occurrenceForDate(event, date);
+  return nextOccurrence(event, now) ?? occurrenceForDate(event, event.date);
+}
+
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { id, locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const event = (await publicEvents()).find(item => item.id === id);
-  return { title: event ? `${eventText(event).title} | Dörtnal` : "Dörtnal", robots: { index: false, follow: true } };
+  const [{ events, now }, { date }] = await Promise.all([getProgramme(), searchParams]);
+  const event = events.find(item => item.id === id);
+  const occurrence = event && eventOccurrence(event, date, now);
+  if (!occurrence) notFound();
+  const text = eventText(occurrence.event);
+  return publicMetadata(eventHref(occurrence), locale, {
+    title: `${text.title} · ${formatEventDate(occurrence.start, locale)} | Dörtnal Urla`,
+    description: text.description.replace(/\s+/g, " ").trim().slice(0, 180),
+    image: eventImage(occurrence),
+    index: isIndexableOccurrence(occurrence, now),
+  });
 }
 
 export default async function EventPage({ params, searchParams }: Props) {
   const { locale, id } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const { date } = await searchParams;
-  if (Array.isArray(date)) notFound();
-  const events = await publicEvents();
+  const [{ events, now }, { date }] = await Promise.all([getProgramme(), searchParams]);
   const event = events.find(item => item.id === id);
   if (!event) notFound();
-  const occurrence = date ? occurrenceForDate(event, date) : nextOccurrence(event) ?? occurrenceForDate(event, event.date);
+  const occurrence = eventOccurrence(event, date, now);
   if (!occurrence) notFound();
   const t = await getTranslations("Events");
   const text = eventText(event);
   const category = eventCatalog[event.eventType];
-  const related = upcomingEvents(events.filter(item => item.id !== event.id), new Date(), 3);
+  const related = upcomingEvents(events.filter(item => item.id !== event.id), now, 3);
 
   return <SiteShell contentId="event-content">
+    {isIndexableOccurrence(occurrence, now) && <JsonLd value={eventData(occurrence, locale)} />}
     <SiteFrame>
       <div className={styles.detail}>
         <Link href="/events" className={styles.back}><ArrowLeft size={20} aria-hidden="true" />{t("all")}</Link>

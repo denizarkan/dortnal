@@ -13,7 +13,13 @@ vi.mock("@/components/site/site-shell", () => ({
 }));
 vi.mock("@/i18n/navigation", async () => {
   const { createElement, forwardRef } = await import("react");
-  return { Link: forwardRef<HTMLAnchorElement, ComponentProps<"a"> & { prefetch?: boolean }>((props, ref) => { const { prefetch, ...anchor } = props; void prefetch; return createElement("a", { ...anchor, ref }); }) };
+  return {
+    getPathname: ({ href, locale }: { href: string | { params: { id: string }; query: { date: string } }; locale: string }) =>
+      typeof href === "string"
+        ? `${locale === "en" ? "/en" : ""}${href}`
+        : `${locale === "en" ? "/en/events" : "/etkinlikler"}/${href.params.id}?date=${href.query.date}`,
+    Link: forwardRef<HTMLAnchorElement, ComponentProps<"a"> & { prefetch?: boolean }>((props, ref) => { const { prefetch, ...anchor } = props; void prefetch; return createElement("a", { ...anchor, ref }); }),
+  };
 });
 
 describe("public admission notes", () => {
@@ -40,7 +46,20 @@ describe("public admission notes", () => {
       searchParams: Promise.resolve({ date: "2090-10-17" }),
     }));
     const html = await new Response(stream).text();
-    expect(html.split(title)).toHaveLength(2);
+    expect(html).toContain(`<h1 id="event-heading" lang="tr">${title}</h1>`);
+    const json = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1];
+    const structured = JSON.parse(json!);
+    const eventPath = locale === "en" ? "/en/events" : "/etkinlikler";
+    expect(structured).toMatchObject({
+      "@type": "Event",
+      name: title,
+      url: `https://www.dortnalurla.com${eventPath}/${state.events[0].id}?date=2090-10-17`,
+      startDate: "2090-10-17T16:00:00.000Z",
+      endDate: "2090-10-17T20:00:00.000Z",
+      location: { address: { streetAddress: "Dere Sk. No.20" } },
+    });
+    if (priceKurus === null) expect(structured).not.toHaveProperty("offers");
+    else expect(structured.offers).toMatchObject({ price: priceKurus / 100, priceCurrency: "TRY" });
     expect(html).toContain("19:00");
     expect(html).toContain("23:00");
     expect(html).toContain("dateLabel");

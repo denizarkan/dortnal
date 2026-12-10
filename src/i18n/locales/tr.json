@@ -5,9 +5,35 @@
     "reservationButton": "Masamıza Katılın",
     "eventsButton": "Sahnede Ne Var?"
   },
-  "Metadata": {
-    "title": "Dörtnal Urla | Gastropub, Mahalle Meyhanesi ve Etkinlik Mekanı",
-    "description": "Urla Sanat Sokağı’nda meze, ocakbaşı ve taş fırın pizzalarıyla buluşan gastropub, mahalle meyhanesi ve etkinlik mekanı. Dörtnal’a hoş geldiniz."
+  "Seo": {
+    "home": {
+      "title": "Dörtnal Urla | Restoran, Gastropub ve Mahalle Meyhanesi",
+      "description": "Dörtnal, Urla Sanat Sokağı’nda Ege mezeleri, ocakbaşı ve taş fırın pizza sunan bir restoran, mahalle meyhanesi ve etkinlik mekânı. Menüyü ve etkinlik programını keşfedin."
+    },
+    "restaurant": {
+      "title": "Urla Restoran ve Taş Fırın Pizza | Dörtnal Mutfak",
+      "description": "Urla’da ne yenir? Dörtnal Mutfak’ta Ege mezeleri, ocakbaşı tabakları ve taş fırın pizzaları Urla Sanat Sokağı’nda aynı sofrada buluşur."
+    },
+    "menu": {
+      "title": "Urla Restoran Menüsü ve Taş Fırın Pizza | Dörtnal",
+      "description": "Dörtnal’ın güncel yemek ve içecek menüsünü inceleyin. Urla Sanat Sokağı’nda taş fırın pizzalar, mezeler, ocakbaşı tabakları, kokteyller ve fiyatlar."
+    },
+    "events": {
+      "title": "Urla Etkinlikleri ve Etkinlik Takvimi | Dörtnal Sahne",
+      "description": "Urla’da neler var? Dörtnal Sahne’nin güncel programında Filmoterapi, karaoke, canlı müzik, Uzun Masa ve diğer etkinliklerin tarihlerini inceleyin."
+    },
+    "venue": {
+      "title": "Urla Sanat Sokağı’nda Restoran ve Etkinlik Mekânı | Dörtnal",
+      "description": "Urla merkezindeki Dörtnal’ın Köşe Salon’unu, etkinliklere ev sahipliği yapan Taş Salon’unu, terasını ve Akpınar Deresi yanındaki açık hava bahçesini keşfedin."
+    },
+    "story": {
+      "title": "Eski Nalbant Atölyesinden Urla Mahalle Meyhanesine | Dörtnal",
+      "description": "Urla’daki eski nalbant ve demir atölyesinin nasıl Dörtnal’a dönüştüğünü, taş duvarların ardındaki hikâyeyi ve işletmenin geçmişten bugüne fotoğraflarını keşfedin."
+    },
+    "reservations": {
+      "title": "Urla Restoran Rezervasyonu | Dörtnal Urla",
+      "description": "Urla Sanat Sokağı’ndaki Dörtnal’da masa ayırtmak için ekibe telefon veya WhatsApp üzerinden ulaşın."
+    }
   },
   "Navigation": {
     "home": "Ana Sayfa",
@@ -129,6 +155,7 @@
     "title": "Dörtnal Mutfak",
     "quote": "Bizi doğrudan Urla sokaklarının ruhunda bulabilirsiniz.",
     "intro": "Dörtnal; sadeliğin, samimiyetin ve abartıdan uzak bir gastronomi anlayışının merkezinde filizlendi.",
+    "kitchen": "Urla Sanat Sokağı’ndaki mutfağımızda Ege mezelerini, ocakbaşı tabaklarını ve taş fırın pizzalarını aynı sofrada buluşturuyoruz.",
     "welcome": "Biz, masalarımızda ağırladığımız dostlarımızın huzurunu ve keyfini merkeze alan samimiyete inanıyoruz. Gündelik hayatın tüm koşturmasını ve yükünü bırakıp, masaya en huzurlu halinizle oturmak istiyorsanız; Dörtnal’dasınız.",
     "heroAlt": "Dörtnal’da meze tabaklarıyla donatılmış bir sofra"
   },
@@ -304,7 +331,7 @@
     "heroImageAlt": "Dörtnal’da sahne ışıkları altında ortak bir masada buluşan misafirler",
     "eyebrow": "DÖRTNAL’DA BULUŞALIM",
     "title": "Yaklaşan Etkinlikler",
-    "intro": "Fikrinden performansına kadar kendi tasarladığımız, eğlenceyi ve derinliği birleştiren benzersiz, imza etkinliklerimiz.",
+    "intro": "Urla Sanat Sokağı’ndaki Dörtnal Sahne’de Filmoterapi, karaoke, canlı müzik ve Uzun Masa gibi etkinlikler düzenliyoruz. Yaklaşan etkinliklerin tarihlerini ve ayrıntılarını programda bulabilirsiniz.",
     "relatedEvents": "Diğer Etkinlikler",
     "next": "Sıradaki Etkinlik",
     "all": "Tüm etkinlikler",
@@ -415,6 +442,18 @@
     "explore": "Dörtnal’ı keşfedin",
     "contact": "Urla’da buluşalım",
     "directions": "Yol tarifi alın",
+    "openingHours": "Çalışma saatleri",
+    "dinnerHours": "Akşam yemeği saatleri",
+    "closed": "Kapalı",
+    "weekdays": {
+      "Monday": "Pazartesi",
+      "Tuesday": "Salı",
+      "Wednesday": "Çarşamba",
+      "Thursday": "Perşembe",
+      "Friday": "Cuma",
+      "Saturday": "Cumartesi",
+      "Sunday": "Pazar"
+    },
     "legalNavigation": "Yasal bilgiler",
     "privacy": "Gizlilik ve Çerez Politikası",
     "terms": "Kullanım Koşulları",

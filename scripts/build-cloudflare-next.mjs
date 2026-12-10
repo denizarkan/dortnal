@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -13,9 +13,21 @@ const env = { ...process.env };
 for (const [name, value] of Object.entries(config.vars ?? {})) {
   if (name.startsWith("NEXT_PUBLIC_") && !env[name]) env[name] = String(value);
 }
-const result = spawnSync(process.execPath, [require.resolve("next/dist/bin/next"), "build"], {
-  cwd: root, env, stdio: "inherit", windowsHide: true,
-});
+// SWC rejects cache paths under shared writable parents such as Cloudflare's build home.
+// A private directory under Linux's sticky /tmp keeps the native cache checks enabled.
+const swcCache = process.platform === "linux" && !env.SWC_NATIVE_BINDING_CACHE
+  ? await mkdtemp("/tmp/dortnal-swc-")
+  : undefined;
+if (swcCache) env.SWC_NATIVE_BINDING_CACHE = swcCache;
+
+let result;
+try {
+  result = spawnSync(process.execPath, [require.resolve("next/dist/bin/next"), "build"], {
+    cwd: root, env, stdio: "inherit", windowsHide: true,
+  });
+} finally {
+  if (swcCache) await rm(swcCache, { recursive: true, force: true });
+}
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status ?? 1);
 await import("./prepare-cloudflare-trace.mjs");

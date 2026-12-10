@@ -34,7 +34,7 @@
     "drizzle-orm": "^0.44.0",
     "lucide-react": "^0.468.0",
     "next": "16.5.1",
-    "next-intl": "^4.0.0",
+    "next-intl": "4.15.1",
     "postgres": "^3.4.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -59,8 +59,8 @@
     "wrangler": "4.151.3"
   },
   "overrides": {
-  "@swc/core": "1.16.20"
-},
+    "@swc/core": "1.16.20"
+  },
   "engines": {
     "node": ">=22.0.0"
   }

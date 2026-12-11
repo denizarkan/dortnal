@@ -24,7 +24,6 @@ export default defineConfig({
       NEXT_PUBLIC_SITE_URL: bindings.text(publicEnv.NEXT_PUBLIC_SITE_URL),
       NEXT_PUBLIC_SUPABASE_URL: bindings.text(publicEnv.NEXT_PUBLIC_SUPABASE_URL),
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: bindings.text(publicEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY),
-      BLOB_READ_WRITE_TOKEN: bindings.secret(),
       IMAGES: bindings.images(),
     },
   }),

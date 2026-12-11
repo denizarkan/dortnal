@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const site = "https://www.dortnalurla.com";
 
-test("search crawlers can read the localized canonical pages and sitemap", async ({ request }) => {
+test("search crawlers can read the localized canonical pages and sitemap", async ({ request, page }) => {
   const robots = await request.get("/robots.txt");
   expect(await robots.text()).toContain(`Sitemap: ${site}/sitemap.xml`);
 
@@ -17,10 +17,16 @@ test("search crawlers can read the localized canonical pages and sitemap", async
       const response = await request.get(path, { headers: { "User-Agent": "Googlebot" } });
       expect(response.ok()).toBe(true);
       const html = await response.text();
-      expect(html).toContain(`rel="canonical" href="${site}${path}"`);
-      expect(html).toContain(`hrefLang="tr" href="${site}${tr}"`);
-      expect(html).toContain(`hrefLang="en" href="${site}${en}"`);
-      expect(html).toContain('name="robots" content="index, follow');
+      const metadata = await page.evaluate(markup => {
+        const head = new DOMParser().parseFromString(markup, "text/html").head;
+        return {
+          canonical: head.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+          tr: head.querySelector('link[rel="alternate"][hreflang="tr"]')?.getAttribute("href"),
+          en: head.querySelector('link[rel="alternate"][hreflang="en"]')?.getAttribute("href"),
+          robots: head.querySelector('meta[name="robots"]')?.getAttribute("content"),
+        };
+      }, html);
+      expect(metadata).toEqual({ canonical: site + path, tr: site + tr, en: site + en, robots: expect.stringContaining("index, follow") });
     }
   }
 

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { StrictMode, type ReactNode } from "react";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -21,7 +21,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale} data-scroll-behavior="smooth">
       <body>
         <PreloadBodyFonts weights={[400, 700]} />
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <StrictMode><NextIntlClientProvider>{children}</NextIntlClientProvider></StrictMode>
       </body>
     </html>
   );

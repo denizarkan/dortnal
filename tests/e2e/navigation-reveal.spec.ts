@@ -9,6 +9,7 @@ test.use({ launchOptions: {
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
+  await expect(page.locator(".site-header .menu-toggle")).toBeEnabled();
   await page.evaluate(() => document.fonts.ready);
 });
 

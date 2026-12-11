@@ -3,7 +3,7 @@ import { eq, sql } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { connection } from "next/server";
 import { randomUUID } from "node:crypto";
-import { getDb } from "@/db";
+import { getDb, withReadDatabase } from "@/db";
 import { menuCategories, menuItems } from "@/db/schema";
 import { requireAdmin } from "../admin/access";
 import { adminMode } from "../admin/mode";
@@ -12,7 +12,9 @@ import { createSourceMenu } from "./source";
 import { applyMenuMutation } from "./mutations";
 import { publicMenuState, type MenuMutation, type MenuState } from "./model";
 
-const readHosted = unstable_cache(async (): Promise<MenuState> => ({ categories: await getDb().select().from(menuCategories), items: await getDb().select().from(menuItems) }), ["menu-v2"], { tags: ["menu"], revalidate: 60 });
+const readHosted = unstable_cache(() => withReadDatabase(async (db): Promise<MenuState> => ({
+  categories: await db.select().from(menuCategories), items: await db.select().from(menuItems),
+})), ["menu-v2"], { tags: ["menu"], revalidate: 60 });
 export async function publicMenu() {
   await connection();
   const mode = adminMode();

@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": [
+      "esnext"
+    ],
+    "types": [
+      "node"
+    ],
+    "tsBuildInfoFile": ".cloudflare/worker.tsbuildinfo"
+  },
+  "include": [
+    ".cloudflare/types",
+    "worker",
+    "src/lib/worker-bindings.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/site/static-image";
 import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { navigationItems } from "@/lib/navigation";
 import { legalDocuments } from "@/lib/legal";
@@ -55,7 +55,10 @@ function hasLightBackground(element: Element | null): boolean {
   return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722 > 0.18;
 }
 
+const subscribeToHydration = () => () => {};
+
 export function SiteHeader() {
+  const interactive = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const nav = useTranslations("Navigation");
   const ui = useTranslations("Interface");
   const brand = useTranslations("Brand");
@@ -290,7 +293,7 @@ export function SiteHeader() {
   return (
     <>
       <header ref={header} className="site-header">
-        <button ref={trigger} type="button" className="menu-toggle" onClick={openMenu} aria-label={ui("menu")} aria-expanded={open} aria-controls="site-navigation">
+        <button ref={trigger} type="button" className="menu-toggle" disabled={!interactive} onClick={openMenu} aria-label={ui("menu")} aria-expanded={open} aria-controls="site-navigation">
           <Menu size={22} strokeWidth={1.5} aria-hidden="true" />
           <span>{ui("menu")}</span>
         </button>

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import en from "../../src/i18n/locales/en.json";
-import tr from "../../src/i18n/locales/tr.json";
+import en from "../../src/i18n/locales/en.json" with { type: "json" };
+import tr from "../../src/i18n/locales/tr.json" with { type: "json" };
 
 test.use({ javaScriptEnabled: false });
 

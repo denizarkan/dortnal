@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/site/static-image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CarouselControls } from "./carousel-controls";
 import styles from "./courtyard.module.css";

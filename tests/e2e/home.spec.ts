@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import english from "../../src/i18n/locales/en.json";
-import turkish from "../../src/i18n/locales/tr.json";
+import english from "../../src/i18n/locales/en.json" with { type: "json" };
+import turkish from "../../src/i18n/locales/tr.json" with { type: "json" };
 
 test("unprefixed homepage stays Turkish with an English browser preference", async ({ page }) => {
   await page.goto("/");

@@ -34,12 +34,14 @@ describe("public edge responses", () => {
     for (const [req, version] of [
       [request(), "a"], [request("/", { rsc: "1" }), "a"],
       [request("/", { rsc: "1", "next-router-state-tree": "tree-a" }), "a"],
+      [request("/", { rsc: "1", "x-vinext-rsc-state-fingerprint": "state-a" }), "a"],
+      [request("/", { "user-agent": "Googlebot" }), "a"],
       [request("/en"), "a"], [request(), "b"],
     ] as const) {
       await publicResponseCache(req, context, cache, version, render);
       await Promise.all(pending);
     }
-    expect(render).toHaveBeenCalledTimes(5);
+    expect(render).toHaveBeenCalledTimes(7);
   });
   it("bypasses admin, authentication, APIs, actions, unknown routes, query parameters, and requests with cookies", () => {
     for (const path of ["/admin", "/admin/login", "/auth/confirm", "/api/admin/event-media", "/unknown", "/menu?preview=1", "/iletisim", "/en/contact"]) expect(canCachePublicRequest(request(path))).toBe(false);

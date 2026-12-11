@@ -30,7 +30,7 @@ afterAll(async () => {
   }
   vi.unstubAllEnvs();
 });
-describe.sequential("local menu administration", () => {
+describe("local menu administration", { concurrent: false }, () => {
   it("requires admin access for reads and every mutation before processing input", async () => {
     await expect(repository.adminMenu()).rejects.toThrow("unauthorized");
     expect(await actions.saveMenuCategoryAction(null)).toEqual({ ok: false, error: "unauthorized" });

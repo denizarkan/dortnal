@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "@/components/site/static-image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";

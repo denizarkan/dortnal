@@ -3,13 +3,14 @@ import { and, desc, eq } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { unstable_cache } from "next/cache";
 import { connection } from "next/server";
-import { getDb } from "@/db";
+import { getDb, withReadDatabase } from "@/db";
 import { events } from "@/db/schema";
 import { adminMode } from "../admin/mode";
 import { AdminError, requireAdmin } from "../admin/access";
 import { changeLocalStore, readLocalStore } from "../admin/local-store";
 import { normalizeEventRecord, type EventInput, type EventRecord } from "./model";
-const readHostedPublic = unstable_cache(async () => (await getDb().select().from(events).orderBy(desc(events.date))).map(normalizeEventRecord), ["public-events-v6"], { tags: ["events"], revalidate: 60 });
+const readHostedPublic = unstable_cache(() => withReadDatabase(async db =>
+  (await db.select().from(events).orderBy(desc(events.date))).map(normalizeEventRecord)), ["public-events-v6"], { tags: ["events"], revalidate: 60 });
 export async function publicEvents(): Promise<EventRecord[]> {
   await connection();
   const mode = adminMode();

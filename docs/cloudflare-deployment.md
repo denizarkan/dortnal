@@ -1,164 +1,54 @@
-# Cloudflare deployment
+# Dörtnal on Cloudflare Workers
 
-This project deploys to Cloudflare Workers using the pinned OpenNext adapter.
-`cloudflare-worker.mjs` wraps the generated Worker with a public response cache.
-The Worker name is `dortnal` in `wrangler.jsonc`.
+The vinext configuration targets **dortnal-v2**. It declares no custom domains, zone routes or connection to the OpenNext Worker. The existing production site uses the OpenNext revision recorded in the [migration report](vinext-migration.md).
 
-## Git-connected Cloudflare builds
+## Local development and verification
 
-Use these settings in Cloudflare's build configuration:
+Use a supported Node release from the range in `package.json`. The migration was exercised with **Node 24.24.0** and **npm 11.15.0** on Windows. Use `npm ci` to install the committed lockfile.
 
-- Build command: `npm run build`.
-- Deploy command: `npm run deploy`.
-- Root directory: the repository root.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Generate static images and run Vite with Workers bindings on loopback port 3000. |
+| `npm run dev:local` | Run the existing filesystem-backed Next.js development workflow. Leave hosted service variables empty to enable its local admin mode. |
+| `npm run cf-typegen` | Generate Cloudflare runtime and binding types. |
+| `npm run typecheck` | Generate Next route validators and Worker types, then check the application and Worker TypeScript projects. |
+| `npm run lint` and `npm test` | Run ESLint, the color-token checks and the unit suites. |
+| `npm run build` | Generate hashed WebP variants and build the production Worker and assets. |
+| `npm start` or `npm run preview:cloudflare` | Serve the compiled production Worker through the Cloudflare Vite plugin on port 3000. |
+| `npm run test:e2e -- --workers=4` | Start its own compiled preview, then exercise desktop and mobile Chromium. Build first and leave port 3000 free. |
 
-`npm run build` runs the complete OpenNext build and creates both
-`.open-next/worker.js` and `.open-next/.build/open-next.config.edge.mjs`.
-OpenNext's explicit `buildCommand` invokes Next.js directly, supplies the public
-build variables, and prepares the middleware trace; it never invokes
-`npm run build` recursively. `npm run build:next` is available for Node.js-only
-builds and does not produce a deployable Cloudflare Worker.
+For a representative rehearsal, run an isolated Supabase Auth service and a PostgreSQL database with the existing Drizzle schema, a login inheriting `dortnal_runtime`, an Auth user with active `dortnal.admin_access`, a populated menu and scheduled events. Supply the local Auth URL, publishable key and site origin in the **build shell** before building. Set `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` in the preview shell to the restricted local login. Install the matching browser with `npx --no-install playwright install chromium`. The email/password test account belongs only in the isolated fixture. The production Worker has no filesystem admin fallback.
 
-Deployment is a separate step that consumes those artifacts. The dashboard's
-existing `npx wrangler deploy` command also works after this full build: Wrangler
-detects OpenNext and delegates to its deploy command. Do not rely on a Wrangler
-custom build hook: in Wrangler 4.151.3 that delegation happens before the hook,
-which caused the missing compiled-config failure. No database migration runs
-automatically during deployment.
+## Configuration
 
-Commit `package.json`, `package-lock.json`, `wrangler.jsonc`, `open-next.config.ts`,
-the preparation script, and `public/_headers`. Generated `.next`, `.open-next`,
-and `.wrangler` directories remain ignored.
+| Setting | Where and why |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public build and runtime value. Used for recovery redirects. The checked-in default matches the OpenNext configuration. Set it to the **v2** test origin for a v2-only recovery rehearsal and allow its callback in the test Supabase project. |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public build and Worker values used by Supabase Auth. Supply them as a pair. The defaults in `public-env.ts` reproduce the repository's public production settings. |
+| `ASSETS`, `IMAGES` | Native static-assets and Cloudflare Images bindings. The site's responsive photos normally use the build-time WebP files. |
+| `HYPERDRIVE` | References the existing Hyperdrive ID. The restricted origin login, TLS settings and SQL cache configuration belong to Hyperdrive. Local development defaults to the original localhost database setting. |
+| `WORKER_VERSION` | Native version metadata. Its ID namespaces the public edge cache per deployed Worker version. |
+| `BLOB_READ_WRITE_TOKEN` | Required Worker secret for authenticated Vercel Blob uploads. Provision the same store's credential from its trusted source. A new Worker has its own secrets. |
+| `DATABASE_MIGRATION_URL` | Privileged schema-maintenance tooling only. No migration runs during build or deploy. |
+| `DATABASE_URL` | Node development or maintenance connection. Workers use Hyperdrive. |
+| `RESEND_API_KEY`, `ADMIN_EMAIL_FROM`, `DORTNAL_LOCAL_NAMESPACE` | Optional filesystem-mode recovery and test isolation settings. Hosted recovery uses Supabase Auth's SMTP settings. |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Deployment CLI only for CI. An authenticated local CLI session is also supported. |
 
-## Check before publishing
+The browser build explicitly receives three public variables. Keep secret files outside the source tree or in ignored local files. Before the first hosted rehearsal, compare the names of variables and secrets on the existing Worker against this table and declare any additional dashboard-only settings that v2 needs.
 
-```sh
-npm ci
-npm run build
-npm run deploy -- --dry-run
+## First v2 deployment, when authorized
+
+1. Use a clean checkout of the reviewed migration commit, set the intended public build variables, run `npm ci`, then `npm run build`. A QA build compiled with localhost settings belongs only in QA.
+2. Inspect `.cloudflare/output/v1/workers/default/worker.config.json`. Verify the Worker name, Hyperdrive ID, public values, secret declaration and absence of routes and domains.
+3. For a new Worker with a declared secret, use the first-deploy form below. Set the secret file path to a private JSON or dotenv file containing the v2 Blob credential. The command publishes the prebuilt Worker.
+4. Use the v2 workers.dev address to verify its real bindings, an authorized disposable upload, and the recovery callback. Keep the existing production Worker and domain in service. Subsequent authorized v2 releases can use `npm run deploy`, which regenerates the images and builds the Worker before publishing. If using Workers Builds, connect **dortnal-v2** separately and call the npm deploy script so its image-generation hook runs.
+
+```powershell
+npx --no-install cf deploy --prebuilt --mode production --secrets-file "$env:DORTNAL_V2_SECRETS_FILE"
 ```
 
-The dry run bundles the completed build without uploading a Worker. To preview
-in the Workers runtime, run `npm run preview:cloudflare`. To publish deliberately,
-run `npm run deploy` after authenticating with Cloudflare.
+## Rollback
 
-Cloudflare's current Worker size limit is 64 MiB uncompressed on both Free and
-Paid plans. The former 3 MB / 10 MB compressed limits were removed on September 4,
-2026; see [Cloudflare's announcement](https://developers.cloudflare.com/changelog/post/2026-09-04-increased-worker-size-limit/).
+During this side-by-side rehearsal, production traffic continues to reach `dortnal`. If v2 fails, stop the rehearsal and continue serving that deployment. The original scripts, Wrangler bindings and OpenNext build are reproducible from Git revision `ed7624397398403f58ea8be4f716cbd0b4063c8f`. No database schema change or media relocation is part of this migration.
 
-OpenNext has limited Windows support. Cloudflare's Linux build environment is
-the deployment target; use Linux or WSL if a local Windows preview fails.
-
-## Middleware tracing workaround
-
-The failed deployment compiled Next.js successfully, then failed while bundling
-`src/proxy.ts`: the middleware contained the CommonJS OpenTelemetry files, but
-esbuild selected its missing ESM entry. This is
-[OpenNext issue #1400](https://github.com/opennextjs/opennextjs-cloudflare/issues/1400).
-
-`scripts/prepare-cloudflare-trace.mjs` runs after `next build`. It adds the API's
-ESM files to the middleware trace and corresponding standalone output before
-OpenNext copies them. It does not modify installed packages. Review removal of
-this workaround when upgrading to an adapter release that fixes the issue.
-
-## Production services
-
-Set public Next.js settings in the build environment and the required settings
-in the Worker's runtime Variables and Secrets. Runtime database and upload
-credentials must be secrets. `keep_vars` preserves variables set in the dashboard.
-
-The public Supabase URL and publishable key are configured in `wrangler.jsonc`.
-`scripts/build-cloudflare-next.mjs` also supplies these public settings to the
-Next.js build, so they reach browser bundles as well as the Worker runtime.
-Explicit build-environment values take precedence. Local `npm run dev` continues
-to use `.env.local` independently; do not partially configure hosted development
-before its database connection is ready.
-
-To prepare database setup, save the privileged Supabase connection string as
-`DATABASE_MIGRATION_URL` in the ignored `.env.local` file. Supabase's Connect
-dialog offers a Session pooler connection for networks without direct IPv6.
-Supply the actual database password privately in that file. The migration URL
-is not the runtime `DATABASE_URL`; the running site will use a separate database
-login with the `dortnal_runtime` role after migrations are applied.
-
-The production database migrations, restricted runtime login, owner access, and
-initial content have been configured. Deploy the updated application and its
-public media together to activate this connection on the live site.
-Password recovery uses Supabase's SMTP and redirect settings. New hosted
-uploads use Vercel Blob and still require its upload token; Cloudflare R2 is not
-configured by this deployment fix.
-`DATABASE_MIGRATION_URL` belongs in the trusted migration environment, not the
-running Worker. Never upload `.local/` or `.env.local` to GitHub or static assets.
-
-The production database is connected through `HYPERDRIVE`. Hyperdrive stores the
-restricted origin login, verifies Supabase's CA and hostname, and has SQL response
-caching disabled so permission changes and admin edits are read immediately.
-The Worker does not need a duplicate `DATABASE_URL` secret. Regular Node.js
-hosting continues to use `DATABASE_URL`.
-
-OpenNext's deploy command also initializes Wrangler's local binding proxies to
-read configuration. Hyperdrive requires a `localConnectionString` even though
-that deploy step performs no database queries. The checked-in localhost URL
-satisfies this requirement without exposing a production credential; deployed
-Workers still use the origin configured in Hyperdrive. For a local Workers
-preview, run a development PostgreSQL database at that URL or override it with
-`CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`. A remote preview
-(`npx wrangler dev --remote`) uses the real Hyperdrive binding instead.
-
-The driver must remain in `serverExternalPackages` with its `postgres/cf` files
-included in the server trace. Worker clients are request-scoped and closed by
-Next.js `after()`; they must not share a TCP connection between requests.
-
-Initial menu/event content is imported with `scripts/migrate-local-content.mjs`.
-It refuses to overwrite nonempty production tables. Only referenced public
-photos/videos are copied into `public/assets/images` and `public/assets/videos`;
-owner credentials and sessions remain private. The import payload and receipt
-are stored in ignored `.local/` files. Publish the accompanying assets together
-with the database-enabled application. New hosted uploads still require the
-existing Vercel Blob integration to be configured separately.
-
-For the Git-connected deployment, commit and push the source/configuration
-changes and all accompanying `public/assets/.../uploaded_*` media files. Do not
-include the ignored migration connection, generated content payload, or import
-receipt. After Cloudflare deploys that commit, open `/admin/login` and sign in
-with `dortnalurla@gmail.com` and the password created in Supabase. Check both the
-public menu and events before editing production content. A password reset
-email and a new media upload have not been verified by the database checks.
-
-## Public performance
-
-`scripts/optimize-images.mjs` generates responsive, content-hashed WebP variants
-before Next.js builds. The custom image loader serves them as static assets,
-avoiding CPU-heavy `/_next/image` requests. Generated files under
-`public/assets/optimized` are ignored and recreated in CI. Commit the source
-images, generator, and `src/generated/image-manifest.json` together. New uploads
-that are absent from the build manifest retain their original URLs. The
-`IMAGES` binding remains available for old image URLs.
-
-Bundled event videos have small checked-in poster images and `preload="none"`:
-they download when played. After replacing a bundled video, run
-`node scripts/create-video-posters.mjs` locally with Playwright Chromium installed
-and commit its generated poster files and manifest. The hero prefers WebM,
-starts after the initial page load, and pauses offscreen. Reduced-motion and
-data-saving preferences prevent automatic startup. Public links do not prefetch
-additional server-rendered pages in the background.
-
-The custom Worker uses Cloudflare's Cache API for an explicit list of public
-pages only. HTML and RSC responses have separate keys containing Next's router
-variation headers and the build ID. Only successful responses with no private
-cookies or unsupported `Vary` headers are stored. Admin, auth, API, POST/action,
-authenticated, and custom query-string requests bypass this cache.
-Signed-out admin requests also reject missing session cookies before constructing
-the Supabase client. A cookie's presence never authorizes access: Supabase
-identity verification and the active database admin grant remain required.
-
-Public responses expire after 60 seconds in each Cloudflare location. Admin
-changes remain immediate for signed-in users; other visitors can see the previous
-public content for up to 60 seconds. This cache is separate from Next's
-`revalidatePath`/`updateTag`, which do not purge edge copies. Browser responses
-remain private/uncached. No new paid resources are required. Cache misses still
-execute Next.js and can exceed the Free plan's 10 ms CPU budget; this reduces
-that workload but does not remove the plan limit. In the remote preview, cached
-public responses worked while an uncached `/admin` request still exceeded the
-CPU limit. Authenticated administration has not been tested with the owner's
-password. A persistent Next data cache is still not provisioned.
+Cloudflare documents separate Worker deployments, secret initialization and the Workers preview workflow in its [OpenNext migration guide](https://github.com/cloudflare/vinext/blob/main/docs/getting-started/migrating-from-opennext.mdx).

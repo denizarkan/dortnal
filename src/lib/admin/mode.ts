@@ -1,10 +1,9 @@
 import "server-only";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { workerDatabaseBinding } from "#worker-bindings";
 
 function databaseConfigured() {
-  if (process.env.DATABASE_URL) return true;
   try {
-    return !!(getCloudflareContext().env as { HYPERDRIVE?: { connectionString: string } }).HYPERDRIVE?.connectionString;
+    return Boolean(workerDatabaseBinding()?.connectionString ?? process.env.DATABASE_URL);
   } catch { return false; }
 }
 

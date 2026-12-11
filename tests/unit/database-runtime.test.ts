@@ -2,10 +2,10 @@ import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({ worker: false, binding: undefined as undefined | { connectionString: string } }));
 vi.mock("server-only", () => ({}));
-vi.mock("@opennextjs/cloudflare", () => ({
-  getCloudflareContext: () => {
-    if (!state.worker) throw new Error("Not running in a Worker");
-    return { env: { HYPERDRIVE: state.binding } };
+vi.mock("#worker-bindings", () => ({
+  workerDatabaseBinding: () => {
+    if (state.worker && !state.binding) throw new Error("Missing HYPERDRIVE");
+    return state.binding;
   },
 }));
 import { adminMode } from "../../src/lib/admin/mode";

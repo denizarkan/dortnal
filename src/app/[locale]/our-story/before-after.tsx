@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import Image from "next/image";
+import Image from "@/components/site/static-image";
 import { useTranslations } from "next-intl";
 import { ChevronsLeftRight } from "lucide-react";
 import styles from "./page.module.css";

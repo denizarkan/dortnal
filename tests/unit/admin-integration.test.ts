@@ -52,7 +52,7 @@ afterAll(async () => {
   vi.unstubAllEnvs();
 });
 
-describe.sequential("local event administration", () => {
+describe("local event administration", { concurrent: false }, () => {
   it("denies unauthenticated reads and mutations before parsing input", async () => {
     await expect(repository.adminEvents()).rejects.toThrow("unauthorized");
     expect(await actions.saveEventAction(payload(input))).toEqual({ ok: false, error: "unauthorized" });

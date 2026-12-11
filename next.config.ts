@@ -1,3 +1,4 @@
+import { metadataBots } from "./src/lib/metadata-bots.ts";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -5,6 +6,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1", "192.168.1.72"],
   poweredByHeader: false,
+  htmlLimitedBots: metadataBots,
   devIndicators: false,
   reactStrictMode: true,
   async redirects() {
@@ -20,11 +22,7 @@ const nextConfig: NextConfig = {
   images: { loader: "custom", loaderFile: "./src/lib/static-image-loader.ts" },
   // Preserve the incoming URL so locale rewrites stay on the local server.
   skipProxyUrlNormalize: true,
-  // Let OpenNext select the database driver's Workers-specific transport.
   serverExternalPackages: ["postgres"],
-  outputFileTracingIncludes: {
-    "/*": ["./node_modules/postgres/cf/**/*"],
-  },
   experimental: { agentUpgrade: "security", serverActions: { bodySizeLimit: "4mb" } },
 };
 

@@ -68,7 +68,7 @@ afterAll(async () => {
   vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs();
 });
 
-describe.sequential("email login and local password recovery", () => {
+describe("email login and local password recovery", { concurrent: false }, () => {
   it("requires email at setup and normalizes the account address", async () => {
     expect(await auth.signInAction("tr", {}, form({ password, confirm: password, setup: "yes" }))).toEqual({ error: "invalid" });
     await expect(auth.signInAction("tr", {}, form({ email: " OWNER@EXAMPLE.COM ", password, confirm: password, setup: "yes" }))).rejects.toThrow("redirect:/admin");

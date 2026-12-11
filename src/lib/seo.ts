@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import staticImageLoader from "./static-image-loader";
 
 export const siteOrigin = new URL("https://www.dortnalurla.com");
 
@@ -28,7 +27,7 @@ export function localizedUrls(href: PublicHref) {
 }
 
 export function imageUrl(src: string) {
-  return new URL(staticImageLoader({ src, width: 1280 }), siteOrigin).href;
+  return new URL(src, siteOrigin).href;
 }
 
 export function publicMetadata(

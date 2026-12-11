@@ -19,7 +19,15 @@ const nextConfig: NextConfig = {
       { source: "/iletisim", destination: "/rezervasyon", permanent: true },
     ];
   },
-  images: { loader: "custom", loaderFile: "./src/lib/static-image-loader.ts" },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.public.blob.vercel-storage.com",
+      },
+    ],
+  },
   // Preserve the incoming URL so locale rewrites stay on the local server.
   skipProxyUrlNormalize: true,
   serverExternalPackages: ["postgres"],

@@ -3,7 +3,7 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import staticImageLoader from "@/lib/static-image-loader";
+import { getImageProps } from "next/image";
 
 export function HeroVideo({
   poster = "/assets/images/dortnal_venue_16.jpg",
@@ -70,7 +70,7 @@ export function HeroVideo({
   return (
     <>
       <video ref={video} className="hero-video" src={activeSource} muted loop playsInline
-        poster={poster ? staticImageLoader({ src: poster, width: 1280 }) : undefined}
+        poster={poster ? (poster.startsWith("/assets/") ? getImageProps({ src: poster, alt: "", width: 1280, height: 720 }).props.src : poster) : undefined}
         preload="none" aria-hidden="true" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <button type="button" className="video-toggle" onClick={togglePlayback} aria-label={playing ? t("pauseVideo") : t("playVideo")} title={playing ? t("pauseVideo") : t("playVideo")}>
         {playing ? <Pause size={16} strokeWidth={1.5} aria-hidden="true" /> : <Play size={16} strokeWidth={1.5} aria-hidden="true" />}

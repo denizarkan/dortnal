@@ -1,5 +1,5 @@
+import { getImageProps } from "next/image";
 import { isVideoPoster } from "@/lib/events/media";
-import staticImageLoader from "@/lib/static-image-loader";
 import videoPosters from "@/generated/video-posters.json";
 import type { EventType } from "@/i18n/event-catalog";
 
@@ -14,20 +14,29 @@ export function eventFallbackPhoto(type: EventType) {
   return `/assets/images/${fallbackPhotos[type] ?? "dortnal_venue_01.jpg"}`;
 }
 
+function optimizeStaticAsset(src: string, alt: string, width?: number, height?: number) {
+  if (!src.startsWith("/assets/")) return { src, srcSet: undefined };
+  const { props } = getImageProps({ src, alt, width: width ?? 960, height: height ?? 1200 });
+  return { src: props.src, srcSet: props.srcSet };
+}
+
 export function EventPoster({ src, alt, width, height, video = isVideoPoster(src), thumbnail = false, fallbackPoster }: {
   src: string; alt: string; width?: number; height?: number; video?: boolean; thumbnail?: boolean; fallbackPoster?: string;
 }) {
   const poster = video
-    ? (videoPosters as Record<string, string>)[src] ?? (fallbackPoster && staticImageLoader({ src: fallbackPoster, width: width ?? 960 }))
+    ? (videoPosters as Record<string, string>)[src] ?? (fallbackPoster ? optimizeStaticAsset(fallbackPoster, "", width, height).src : undefined)
     : undefined;
 
   if (video && !thumbnail) {
     return <video src={src} poster={poster} width={width} height={height} controls muted playsInline preload="none" aria-label={alt}>{alt}</video>;
   }
 
-  const imageSrc = video ? poster : staticImageLoader({ src, width: width ?? 960 });
-  if (!imageSrc) return null;
-  // Uploaded media can be served from local storage or a public Blob store.
+  const resolved = video
+    ? (poster ? optimizeStaticAsset(poster, "", width, height) : undefined)
+    : optimizeStaticAsset(src, alt, width, height);
+  if (!resolved) return null;
+  // Uploaded media can be served from local API routes, blob previews, or a public Vercel Blob store.
+  // Static assets under /assets/ use native Next.js / Cloudflare Images optimization via getImageProps().
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={imageSrc} alt={video ? "" : alt} width={width} height={height} loading="lazy" decoding="async" />;
+  return <img src={resolved.src} srcSet={resolved.srcSet} alt={video ? "" : alt} width={width} height={height} loading="lazy" decoding="async" />;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "@/components/site/static-image";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { Menu, X } from "lucide-react";

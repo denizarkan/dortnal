@@ -1,4 +1,4 @@
-import Image from "@/components/site/static-image";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";

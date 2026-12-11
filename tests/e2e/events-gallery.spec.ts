@@ -59,14 +59,25 @@ for (const locale of locales) {
     await expect(events.photo).toHaveAttribute("alt", firstPhoto);
 
     for (const name of photoOrder) {
-      await expect(events.photo).toHaveAttribute("src", new RegExp(`^/assets/optimized/${name}-[a-f0-9]+-\\d+\\.webp$`));
+      await expect(events.photo).toHaveAttribute("src", new RegExp(`^/_next/image\\?url=%2Fassets%2Fimages%2F${name}\\.`));
       const image = await events.photo.evaluate(async (element: HTMLImageElement) => {
         await element.decode();
-        return { source: new URL(element.currentSrc).pathname, candidates: element.srcset.split(",").map(candidate => candidate.trim().split(" ")[0]) };
+        const current = new URL(element.currentSrc);
+        return {
+          pathname: current.pathname,
+          sourceUrl: current.searchParams.get("url"),
+          width: Number(current.searchParams.get("w")),
+          candidates: element.srcset.split(",").map(candidate => candidate.trim().split(" ")[0]),
+        };
       });
-      expect(image.source).toMatch(new RegExp(`^/assets/optimized/${name}-[a-f0-9]+-\\d+\\.webp$`));
+      expect(image.pathname).toBe("/_next/image");
+      expect(image.sourceUrl).toMatch(new RegExp(`^/assets/images/${name}\\.`));
+      expect(image.width).toBeGreaterThan(0);
       expect(new Set(image.candidates).size).toBeGreaterThan(1);
-      expect(image.candidates.every(candidate => candidate.startsWith(`/assets/optimized/${name}-`) && candidate.endsWith(".webp"))).toBe(true);
+      expect(image.candidates.every(candidate => {
+        const parsed = new URL(candidate, "http://127.0.0.1");
+        return parsed.pathname === "/_next/image" && new RegExp(`^/assets/images/${name}\\.`).test(parsed.searchParams.get("url") ?? "");
+      })).toBe(true);
       await next.click();
     }
     await expect(events.photo).toHaveAttribute("alt", firstPhoto);

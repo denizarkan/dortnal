@@ -4,7 +4,7 @@ import { publicEnv } from "./public-env.ts";
 
 export default defineConfig({
   worker: defineWorker({
-    name: "dortnal-v2",
+    name: "dortnal",
     entrypoint: "./worker/index.ts",
     compatibilityDate: "2026-10-19",
     compatibilityFlags: ["nodejs_compat", "global_fetch_strictly_public"],

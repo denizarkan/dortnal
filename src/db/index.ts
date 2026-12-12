@@ -7,23 +7,43 @@ import { workerDatabaseBinding } from "#worker-bindings";
 import { z } from "zod";
 import * as schema from "./schema";
 
+type HyperdriveLike = {
+  connectionString: string;
+  host?: string;
+  port?: number;
+  user?: string;
+  password?: string;
+  database?: string;
+};
+
 let database: PostgresJsDatabase<typeof schema> | undefined;
 
-function createWorkerClient(connectionString: string) {
+function createWorkerClient(binding: HyperdriveLike) {
   // Hyperdrive owns the origin pool. Keep each Worker connection request-scoped
   // and close it after rendering so sockets never leak into another request.
-  return postgres(connectionString, { prepare: true, fetch_types: false, max: 1, connect_timeout: 10 });
+  const options = { prepare: true, fetch_types: false, max: 1, connect_timeout: 10 } as const;
+  if (binding.host && binding.user && binding.database) {
+    return postgres({
+      host: binding.host,
+      port: binding.port ?? 5432,
+      user: binding.user,
+      password: binding.password ?? "",
+      database: binding.database,
+      ...options,
+    });
+  }
+  return postgres(binding.connectionString, options);
 }
 
-const workerDatabase = cache((connectionString: string) => {
-  const client = createWorkerClient(connectionString);
+const workerDatabase = cache((binding: HyperdriveLike) => {
+  const client = createWorkerClient(binding);
   after(() => client.end({ timeout: 5 }));
   return drizzle(client, { schema });
 });
 
 export function getDb() {
   const binding = workerDatabaseBinding();
-  if (binding) return workerDatabase(binding.connectionString);
+  if (binding) return workerDatabase(binding);
   if (database) return database;
   const connectionString = z.string().min(1).parse(process.env.DATABASE_URL);
   const client = postgres(connectionString, { prepare: false, max: 1 });
@@ -36,7 +56,7 @@ export function getDb() {
 export async function withReadDatabase<T>(read: (db: PostgresJsDatabase<typeof schema>) => Promise<T>) {
   const binding = workerDatabaseBinding();
   if (!binding) return read(getDb());
-  const client = createWorkerClient(binding.connectionString);
+  const client = createWorkerClient(binding);
   try {
     return await read(drizzle(client, { schema }));
   } finally {

@@ -197,8 +197,8 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
         const content = menuText(item, locale);
         return <article className={isFood ? styles.foodRow : styles.drinkRow} key={item.id}>
           <div className={styles.itemCopy}><ItemHeading>{content.name}</ItemHeading>{content.description && <p>{content.description}</p>}</div>
-          <div className={styles.itemPrices}>{options(item.variants)}{!isFood && item.extras.length > 0 && <div className={styles.extras}><p className={styles.extrasHeading}>{t("extras")}</p>{options(item.extras, true)}</div>}</div>
-          {isFood && item.extras.length > 0 && <div className={styles.extras}><p className={styles.extrasHeading}>{t("extras")}</p>{options(item.extras, true)}</div>}
+          <div className={styles.itemPrices}>{options(item.variants)}{!isFood && item.extras.length > 0 && <div className={styles.extras}>{options(item.extras, true)}</div>}</div>
+          {isFood && item.extras.length > 0 && <div className={styles.extras}>{options(item.extras, true)}</div>}
         </article>;
       })}</div>
       {note && <p className={styles.categoryNote}>{note}</p>}

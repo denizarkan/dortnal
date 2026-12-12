@@ -12,8 +12,17 @@ export interface MediaBucket {
   delete(key: string): Promise<void>;
 }
 
+export interface WorkerDatabaseBinding {
+  connectionString: string;
+  host?: string;
+  port?: number;
+  user?: string;
+  password?: string;
+  database?: string;
+}
+
 // Node development and maintenance scripts connect through DATABASE_URL.
-export function workerDatabaseBinding(): { connectionString: string } | undefined {
+export function workerDatabaseBinding(): WorkerDatabaseBinding | undefined {
   return undefined;
 }
 

@@ -49,7 +49,6 @@ export function DrinkTable({ items, allItems, locale, headingId, itemHeading, it
           {item.extras.length > 0 && <tr className={styles.drinkExtrasRow}>
             <th scope="row"><span className="sr-only">{text.name} — {extrasHeading}</span></th>
             <td colSpan={columns.length}><div className={styles.extras}>
-              <p className={styles.extrasHeading}>{extrasHeading}</p>
               <dl className={styles.prices}>{item.extras.map((option, index) => <div key={index}><dt>{locale === "en" ? option.labelEn : option.labelTr}</dt><dd>+{formatPrice(option.priceKurus, locale)}</dd></div>)}</dl>
             </div></td>
           </tr>}

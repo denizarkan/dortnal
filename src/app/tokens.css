@@ -26,7 +26,7 @@
   --text-inverse: var(--ivory);
   --text-inverse-strong: var(--surface-content);
   --text-inverse-caption: rgba(245,239,229,.6);
-  --focus-ring: #8c493a;
+  --focus-ring: transparent;
   --border-divider: #ded0bf;
   --surface-media-control: rgba(13,20,16,.2);
   --surface-media-control-hover: rgba(245,239,229,.15);

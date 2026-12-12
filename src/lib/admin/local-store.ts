@@ -5,10 +5,12 @@ import { randomBytes, scryptSync, timingSafeEqual, createHash } from "node:crypt
 import { normalizeEventRecord, type EventRecord, type LegacyEventRecord } from "../events/model";
 import { adminMode } from "./mode";
 import type { MenuState } from "../menu/model";
+import type { HeroMediaRecord } from "../hero/model";
 import { adminEmailSchema, sendLocalRecoveryEmail } from "./email";
 type LocalStore = {
   events: EventRecord[];
   menu?: MenuState;
+  heroMedia?: HeroMediaRecord[];
   owner?: {
     email?: string;
     salt: string; hash: string; sessions: { hash: string; expires: number }[];

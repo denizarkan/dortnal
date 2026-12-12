@@ -71,6 +71,13 @@
       "when": 1796914373371,
       "tag": "0009_remove_menu_item_images",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797092842173,
+      "tag": "0010_clear_zombie",
+      "breakpoints": true
     }
   ]
 }

@@ -4,8 +4,24 @@
 .illustration .paperIllustration { filter: url("#dortnal-illustration-palette"); }
 .intro { min-height: 361px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-block: 6rem; }
 .intro h1 { margin: 0; max-inline-size: min(100%, 24ch); font-size: var(--type-size-display); }
-.heroMedia { position: relative; isolation: isolate; height: 615px; overflow: hidden; }
-.heroMedia :global(.hero-video) { z-index: 0; object-position: 50% 70%; }
+.heroMedia {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 21 / 10;
+  max-height: 85svh;
+  min-height: 360px;
+  overflow: hidden;
+}
+.heroMedia :global(.hero-video) { 
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .heroMedia :global(.video-toggle) { z-index: 1; left: 25px; bottom: 25px; width: 40px; height: 40px; background: var(--surface-dark); color: var(--text-inverse); border-color: var(--border-media-control); }
 .textLink { display: inline-block; width: fit-content; font-size: var(--type-size-body); line-height: var(--type-leading-compact); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 .textLink:hover { color: var(--wine); text-decoration-thickness: 2px; }
@@ -50,18 +66,22 @@
   .editorialCopy { padding: 50px; }
   .intro { padding-block: 4rem; }
 }
+@media (width <= 1024px) {
+  .heroMedia {
+    aspect-ratio: 4 / 5;
+  }
+}
 @media (width < 1024px) {
   .intro { min-height: 200px; justify-content: flex-start; padding-block: 2rem; }
-  .heroMedia { height: 470px; }
   .heroMedia :global(.video-toggle) { width: 36px; height: 36px; left: 16px; bottom: 18px; }
   .editorialRow { display: flex; flex-direction: column; min-height: 0; }
   .editorialRow::before { inset-inline: 0; }
   .editorialRow::after { display: none; }
-  .illustration { padding: 22px 15px 0; min-height: 240px; }
+  .illustration { padding: 22px 0 0; min-height: 240px; }
   .illustration img { max-width: 560px; }
   .reverse > .illustration { order: 0; }
   .reverse > .editorialCopy { order: 0; }
-  .editorialCopy { padding: 26px 24px 40px; align-self: stretch; }
+  .editorialCopy { padding: 26px 0 40px; align-self: stretch; }
   .editorialCopy > p { margin-top: 18px; }
   .signatureList { gap: .75rem 1.5rem; margin-top: 20px; }
 }

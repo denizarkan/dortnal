@@ -144,7 +144,7 @@
   gap: clamp(24px, 3vw, 56px);
   align-items: center;
   min-height: clamp(480px, 38vw, 800px);
-  padding-block: clamp(32px, 3.5vw, 64px);
+  padding-block: clamp(64px, 3.5vw, 128px);
 }
 .footerInvitation { width: min(100%, 28em); }
 .footerInvitation h2 {
@@ -162,7 +162,7 @@
 }
 .phone { font-weight: 500; font-variant-numeric: tabular-nums; }
 .footerAddress { margin-top: 28px; font-style: normal; }
-.footerAddress a { display: flex; width: fit-content; align-items: center; gap: 16px; }
+.footerAddress a { display: flex; align-items: center; gap: 16px; }
 .footerHoursTrigger {
   display: inline-block;
   margin-top: 12px;
@@ -186,6 +186,7 @@
   border-radius: 6px;
   background: var(--surface-content);
   color: var(--black);
+  text-align: start;
   box-shadow: 0 8px 24px var(--shadow-elevated);
 }
 .footerHoursPopover::after {
@@ -216,7 +217,7 @@
 }
 .footerHours dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dinnerHours { margin-top: 8px; border-top: 1px solid var(--border-divider); }
-.dinnerHours summary { padding-block: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.dinnerHours summary { padding-block: 8px; font-size: 1rem; font-weight: 500; cursor: pointer; }
 .dinnerHours summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .footerVisit a:focus-visible { outline-color: var(--sand); }
 .footerStorefront {
@@ -291,7 +292,12 @@
   .frame { padding-bottom: 16px; }
   .frame::before, .frame::after { display: none; }
   .frameFoot { display: none; }
-  .footerVisitContent { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .footerVisitContent { grid-template-columns: minmax(0, 1fr); justify-items: center; min-height: 0; text-align: center; }
+  .footerInvitation { margin-inline: auto; }
+  .footerBooking { justify-content: center; }
+  .footerReserve { padding-inline: 10px; }
+  .footerAddress { text-align: center; }
+  .footerAddress a { justify-content: center; width: fit-content; margin-inline: auto; }
   .footerStorefront { max-width: 500px; margin-block: 0; }
   .footerDirectory { gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
   .footerBrand { max-width: 240px; }
@@ -306,9 +312,13 @@
   .footerInvitation h2 { font-size: clamp(3.4rem, 10vw, 4.8rem); }
   .footerBooking { gap: 12px 16px; }
   .footerAddress { margin-top: 18px; }
-  .footerDirectory { grid-template-columns: 1fr; gap: 28px; }
-  .footerBrand { margin-bottom: 10px; }
-  .footerBottom { flex-direction: column; }
+  .footerDirectory { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 28px; }
+  .footerBrand { margin-inline: auto; margin-bottom: 10px; }
+  .footerNav ul { justify-content: center; justify-items: center; }
+  .footerContact { justify-content: center; }
+  .footerDirectory .footerContact > a { justify-items: center; justify-content: center; }
+  .footerBottom { flex-direction: column; align-items: center; text-align: center; }
+  .footerBottom nav { justify-content: center; }
 }
 @media (max-width: 370px) {
   .masthead :global(.site-header > .language-switch) { gap: 8px; }

@@ -30,15 +30,21 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
   const [navigationPosition, setNavigationPosition] = useState({ overflow: false, previous: false, next: false });
   const browserRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
+  const searchWrapRef = useRef<HTMLDivElement>(null);
   const navigationRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const browser = browserRef.current;
     const sticky = stickyRef.current;
+    const searchWrap = searchWrapRef.current;
     if (!browser || !sticky) return;
-    const updateHeight = () => browser.style.setProperty("--menu-sticky-height", `${sticky.getBoundingClientRect().height}px`);
+    const updateHeight = () => {
+      const active = sticky.getBoundingClientRect().height > 0 ? sticky : searchWrap;
+      browser.style.setProperty("--menu-sticky-height", `${active?.getBoundingClientRect().height ?? 0}px`);
+    };
     updateHeight();
     const observer = new ResizeObserver(updateHeight);
     observer.observe(sticky);
+    if (searchWrap) observer.observe(searchWrap);
     return () => observer.disconnect();
   }, []);
   const categoryItems = (categoryId: string) => menu.items.filter(item => item.categoryId === categoryId && `${menuText(item, locale).name} ${menuText(item, locale).description}`.toLocaleLowerCase(locale).includes(query.toLocaleLowerCase(locale)));
@@ -102,11 +108,11 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
   }
 
   function switchGroup() {
-    const sticky = stickyRef.current;
+    const sticky = stickyRef.current && stickyRef.current.getBoundingClientRect().height > 0 ? stickyRef.current : searchWrapRef.current;
     const browser = browserRef.current;
     if (sticky && browser) {
       const menuTop = browser.getBoundingClientRect().top;
-      const stickyTop = parseFloat(getComputedStyle(sticky).top);
+      const stickyTop = parseFloat(getComputedStyle(sticky).top) || 0;
       if (menuTop < stickyTop) window.scrollBy({ top: menuTop - stickyTop, behavior: "instant" });
     }
     setSelectedSection(null);
@@ -115,6 +121,7 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
   useEffect(() => {
     const browser = browserRef.current;
     const sticky = stickyRef.current;
+    const searchWrap = searchWrapRef.current;
     const panel = browser?.querySelector<HTMLElement>(`#menu-panel-${group}`);
     if (!browser || !sticky || !panel) return;
     const sections = Array.from(panel.querySelectorAll<HTMLElement>(":scope > section[id^='category-']"));
@@ -122,8 +129,9 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
 
     function updateActiveCategory() {
       frame = 0;
-      if (!sticky) return;
-      const activationLine = sticky.getBoundingClientRect().bottom + 8;
+      const activeBar = sticky && sticky.getBoundingClientRect().height > 0 ? sticky : searchWrap;
+      if (!activeBar) return;
+      const activationLine = activeBar.getBoundingClientRect().bottom + 8;
       let active: HTMLElement | undefined = sections[0];
       for (const section of sections) {
         if (section.getBoundingClientRect().top > activationLine) break;
@@ -189,7 +197,8 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
         const content = menuText(item, locale);
         return <article className={isFood ? styles.foodRow : styles.drinkRow} key={item.id}>
           <div className={styles.itemCopy}><ItemHeading>{content.name}</ItemHeading>{content.description && <p>{content.description}</p>}</div>
-          <div className={styles.itemPrices}>{options(item.variants)}{item.extras.length > 0 && <div className={styles.extras}><p className={styles.extrasHeading}>{t("extras")}</p>{options(item.extras, true)}</div>}</div>
+          <div className={styles.itemPrices}>{options(item.variants)}{!isFood && item.extras.length > 0 && <div className={styles.extras}><p className={styles.extrasHeading}>{t("extras")}</p>{options(item.extras, true)}</div>}</div>
+          {isFood && item.extras.length > 0 && <div className={styles.extras}><p className={styles.extrasHeading}>{t("extras")}</p>{options(item.extras, true)}</div>}
         </article>;
       })}</div>
       {note && <p className={styles.categoryNote}>{note}</p>}
@@ -224,10 +233,12 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
           disabled={!navigationPosition.next} onClick={() => pageCategories("next")}
         ><ChevronRight size={16} aria-hidden="true" /></button>}
       </div>
-      <label className={styles.search}>
-        <Search size={16} aria-hidden="true" />
-        <input type="search" aria-label={t("search")} placeholder={t("searchPlaceholder")} value={query} onChange={event => setQuery(event.target.value)} />
-      </label>
+      <div className={styles.searchWrap} ref={searchWrapRef}>
+        <label className={styles.search}>
+          <Search size={16} aria-hidden="true" />
+          <input type="search" aria-label={t("search")} placeholder={t("searchPlaceholder")} value={query} onChange={event => setQuery(event.target.value)} />
+        </label>
+      </div>
     </div>
     {(["food", "drinks"] as const).map(section => <div id={`menu-panel-${section}`} role="region" aria-label={t(section)} hidden={group !== section} className={styles.group} key={section}>
       {!sections[section].length && <p className={styles.empty}>{t(query ? "noResults" : "empty")}</p>}

@@ -52,3 +52,15 @@ export const menuItems = dortnal.table("menu_items", {
   visible: boolean("visible").notNull().default(true), sortOrder: integer("sort_order").notNull(), version: integer("version").notNull().default(1),
   createdAt: timestamp("created_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(), updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
 }, table => [index("menu_items_category_idx").on(table.categoryId, table.sortOrder), check("menu_item_names", sql`length(trim(${table.nameTr})) between 1 and 180 and length(trim(${table.nameEn})) between 1 and 180`), check("menu_item_prices", sql`jsonb_typeof(${table.variants}) = 'array' and jsonb_array_length(${table.variants}) between 1 and 20`)]);
+
+export const heroMedia = dortnal.table("hero_media", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  mediaUrl: text("media_url").notNull(),
+  mediaKind: text("media_kind").$type<"image" | "video">().notNull(),
+  label: text("label").notNull().default(""),
+  published: boolean("published").notNull().default(false),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+}, table => [
+  check("hero_media_kind", sql`${table.mediaKind} in ('image', 'video')`),
+  check("hero_media_label", sql`length(${table.label}) <= 160`),
+]);

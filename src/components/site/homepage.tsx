@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import videoPosters from "@/generated/video-posters.json";
+import { publicHeroMedia } from "@/lib/hero/repository";
 import { SiteFrame, SiteShell } from "./site-shell";
 import { HeroVideo } from "./hero-video";
 import { UpcomingEventsCarousel } from "./upcoming-events-carousel";
@@ -11,10 +12,11 @@ import styles from "./homepage.module.css";
 const signatures = ["longNights", "filmTherapy", "karaoke", "longTable"] as const;
 
 export async function Homepage({ locale }: { locale: string }) {
-  const [home, t, restaurant, manifesto, stage, nav, brand] = await Promise.all([
+  const [home, t, restaurant, manifesto, stage, nav, brand, hero] = await Promise.all([
     getTranslations("Home"), getTranslations("Homepage"), getTranslations("Restaurant"),
     getTranslations("Manifesto"), getTranslations("Stage"), getTranslations("Navigation"),
     getTranslations("Brand"),
+    publicHeroMedia().catch(() => null),
   ]);
 
   return <SiteShell contentId="homepage-content">
@@ -26,8 +28,15 @@ export async function Homepage({ locale }: { locale: string }) {
       </section>
 
       <section className={styles.heroMedia} aria-label={brand("logoAlt")}>
-        <HeroVideo poster={videoPosters["/assets/videos/uploaded_9626afe00e48df736d796465.mp4"]}
-          src="/assets/videos/homepage-hero-v1.mp4" mobileSrc="/assets/videos/homepage-hero-mobile-v1.mp4" />
+        {hero?.mediaKind === "image" ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="hero-video" src={hero.mediaUrl} alt={hero.label || brand("logoAlt")} />
+        ) : hero?.mediaKind === "video" ? (
+          <HeroVideo poster={null} src={hero.mediaUrl} />
+        ) : (
+          <HeroVideo poster={videoPosters["/assets/videos/uploaded_9626afe00e48df736d796465.mp4"]}
+            src="/assets/videos/homepage-hero-v1.mp4" mobileSrc="/assets/videos/homepage-hero-mobile-v1.mp4" />
+        )}
       </section>
 
       <UpcomingEventsCarousel locale={locale} fullBleed={false} />

@@ -2,7 +2,7 @@
   filter: url("#dortnal-illustration-ink");
 }
 .illustration .paperIllustration { filter: url("#dortnal-illustration-palette"); }
-.intro { min-height: 361px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-block: 70px 94px; }
+.intro { min-height: 361px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-block: 6rem; }
 .intro h1 { margin: 0; max-inline-size: min(100%, 24ch); font-size: var(--type-size-display); }
 .heroMedia { position: relative; isolation: isolate; height: 615px; overflow: hidden; }
 .heroMedia :global(.hero-video) { z-index: 0; object-position: 50% 70%; }
@@ -48,9 +48,10 @@
 .signatureList span + span { margin-top: 3px; font-size: var(--type-size-small); }
 @media (max-width: 1200px) {
   .editorialCopy { padding: 50px; }
+  .intro { padding-block: 4rem; }
 }
 @media (width < 1024px) {
-  .intro { min-height: 200px; justify-content: flex-start; padding-block: 26px 50px; }
+  .intro { min-height: 200px; justify-content: flex-start; padding-block: 2rem; }
   .heroMedia { height: 470px; }
   .heroMedia :global(.video-toggle) { width: 36px; height: 36px; left: 16px; bottom: 18px; }
   .editorialRow { display: flex; flex-direction: column; min-height: 0; }

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { StrictMode, type ReactNode } from "react";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -5,7 +6,12 @@ import { notFound } from "next/navigation";
 import { PreloadBodyFonts } from "@/app/preload-body-fonts";
 import { PageTransition } from "@/components/site/page-transition";
 import { routing } from "@/i18n/routing";
+import { siteOrigin } from "@/lib/seo";
 import "../globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: siteOrigin,
+};
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 

@@ -24,7 +24,7 @@ describe("public edge responses", () => {
     const response = await publicResponseCache(request(), context, cache, "build-a", render);
     expect(render).toHaveBeenCalledTimes(1);
     expect(response.headers.get("X-Dortnal-Cache")).toBe("HIT");
-    expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+    expect(response.headers.get("Cache-Control")).toBe("public, max-age=0, must-revalidate");
     expect(response.headers.has("Set-Cookie")).toBe(false);
     expect([...entries.values()][0].headers.get("Cache-Control")).toBe("public, max-age=60");
     expect([...entries.values()][0].headers.has("Set-Cookie")).toBe(false);

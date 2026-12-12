@@ -14,10 +14,10 @@ vi.mock("@/components/site/site-shell", () => ({
 vi.mock("@/i18n/navigation", async () => {
   const { createElement, forwardRef } = await import("react");
   return {
-    getPathname: ({ href, locale }: { href: string | { params: { id: string }; query: { date: string } }; locale: string }) =>
+    getPathname: ({ href, locale }: { href: string | { params: { id: string }; query?: { date?: string } }; locale: string }) =>
       typeof href === "string"
         ? `${locale === "en" ? "/en" : ""}${href}`
-        : `${locale === "en" ? "/en/events" : "/etkinlikler"}/${href.params.id}?date=${href.query.date}`,
+        : `${locale === "en" ? "/en/events" : "/etkinlikler"}/${href.params.id}${href.query?.date ? `?date=${href.query.date}` : ""}`,
     Link: forwardRef<HTMLAnchorElement, ComponentProps<"a"> & { prefetch?: boolean }>((props, ref) => { const { prefetch, ...anchor } = props; void prefetch; return createElement("a", { ...anchor, ref }); }),
   };
 });
@@ -53,10 +53,10 @@ describe("public admission notes", () => {
     expect(structured).toMatchObject({
       "@type": "Event",
       name: title,
-      url: `https://www.dortnalurla.com${eventPath}/${state.events[0].id}?date=2090-10-17`,
-      startDate: "2090-10-17T16:00:00.000Z",
-      endDate: "2090-10-17T20:00:00.000Z",
-      location: { address: { streetAddress: "Dere Sk. No.20" } },
+      url: `https://www.dortnalurla.com${eventPath}/${state.events[0].id}`,
+      startDate: "2090-10-17T19:00:00+03:00",
+      endDate: "2090-10-17T23:00:00+03:00",
+      location: { address: { streetAddress: "Dere Sk. No.20", postalCode: "35430" } },
     });
     if (priceKurus === null) expect(structured).not.toHaveProperty("offers");
     else expect(structured.offers).toMatchObject({ price: priceKurus / 100, priceCurrency: "TRY" });
@@ -66,7 +66,7 @@ describe("public admission notes", () => {
     expect(html).toContain("timeLabel");
     expect(html).toContain('href="https://example.com/tickets"');
     expect(html).toContain("Etkinlik açıklaması");
-    expect(html.indexOf("<h3>admissionTitle</h3>")).toBeGreaterThan(html.indexOf("Etkinlik açıklaması"));
+    expect(html.indexOf("<h2>admissionTitle</h2>")).toBeGreaterThan(html.indexOf("Etkinlik açıklaması"));
     if (priceKurus === null) {
       expect(html).not.toContain("data-currency");
     } else {

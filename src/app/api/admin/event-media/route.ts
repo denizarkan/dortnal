@@ -1,12 +1,8 @@
 import { adminMode } from "@/lib/admin/mode";
-import { requireAdmin, AdminError } from "@/lib/admin/access";
+import { requireAdmin, requireSameOrigin, AdminError } from "@/lib/admin/access";
 import { savePoster } from "@/lib/events/posters";
 import { VIDEO_LIMIT } from "@/lib/events/media";
 
-function requireSameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  if (!origin || new URL(origin).host !== request.headers.get("host")) throw new AdminError("unauthorized");
-}
 export async function POST(request: Request) {
   try {
     const mode = adminMode();

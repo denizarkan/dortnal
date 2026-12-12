@@ -1,7 +1,17 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { getSupabaseConfig } from "./config";
+import { z } from "zod";
+
+function getSupabaseConfig() {
+  return z.object({
+    url: z.url(),
+    publishableKey: z.string().min(1),
+  }).parse({
+    url: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    publishableKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  });
+}
 
 export async function createClient() {
   const cookieStore = await cookies();

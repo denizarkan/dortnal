@@ -49,9 +49,10 @@ export function publicMetadata(
       siteName: "Dörtnal",
       url: canonical,
       locale: locale === "tr" ? "tr_TR" : "en_GB",
+      alternateLocale: [locale === "tr" ? "en_GB" : "tr_TR"],
       title,
       description,
-      images: [socialImage],
+      images: [{ url: socialImage, alt: title }],
     },
     twitter: { card: "summary_large_image", title, description, images: [socialImage] },
   };

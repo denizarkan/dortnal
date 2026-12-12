@@ -8,7 +8,7 @@
   "Seo": {
     "home": {
       "title": "Dörtnal Urla | Restoran, Gastropub ve Mahalle Meyhanesi",
-      "description": "Dörtnal, Urla Sanat Sokağı’nda Ege mezeleri, ocakbaşı ve taş fırın pizza sunan bir restoran, mahalle meyhanesi ve etkinlik mekânı. Menüyü ve etkinlik programını keşfedin."
+      "description": "Urla Sanat Sokağı’nda Ege mezeleri, ocakbaşı ve taş fırın pizza sunan restoran, mahalle meyhanesi ve etkinlik mekânı Dörtnal’ı keşfedin."
     },
     "restaurant": {
       "title": "Urla Restoran ve Taş Fırın Pizza | Dörtnal Mutfak",
@@ -28,11 +28,11 @@
     },
     "story": {
       "title": "Eski Nalbant Atölyesinden Urla Mahalle Meyhanesine | Dörtnal",
-      "description": "Urla’daki eski nalbant ve demir atölyesinin nasıl Dörtnal’a dönüştüğünü, taş duvarların ardındaki hikâyeyi ve işletmenin geçmişten bugüne fotoğraflarını keşfedin."
+      "description": "Urla’daki eski nalbant atölyesinin nasıl Dörtnal’a dönüştüğünü, taş duvarların ardındaki hikâyeyi ve geçmişten bugüne fotoğrafları keşfedin."
     },
     "reservations": {
       "title": "Urla Restoran Rezervasyonu | Dörtnal Urla",
-      "description": "Urla Sanat Sokağı’ndaki Dörtnal’da masa ayırtmak için ekibe telefon veya WhatsApp üzerinden ulaşın."
+      "description": "Urla Sanat Sokağı’ndaki Dörtnal’da akşam yemeği, taş fırın pizza, meze sofrası veya etkinlik geceleri için telefon ya da WhatsApp’tan masa ayırtın."
     }
   },
   "Navigation": {

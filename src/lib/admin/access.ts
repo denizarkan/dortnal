@@ -16,6 +16,21 @@ export async function assertLocalRequest() {
   if (!/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)) throw new AdminError("unauthorized");
   return host;
 }
+export function requireSameOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) throw new AdminError("unauthorized");
+  try {
+    const parsedOrigin = new URL(origin);
+    const requestUrl = new URL(request.url);
+    const expectedHost = request.headers.get("host") || requestUrl.host;
+    if (parsedOrigin.host !== expectedHost || parsedOrigin.protocol !== requestUrl.protocol) {
+      throw new AdminError("unauthorized");
+    }
+  } catch (error) {
+    if (error instanceof AdminError) throw error;
+    throw new AdminError("unauthorized");
+  }
+}
 export async function requireAdmin() {
   const mode = adminMode();
   if (mode === "local") {

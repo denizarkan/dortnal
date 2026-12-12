@@ -13,8 +13,26 @@ function venueAddress() {
     streetAddress: siteContact.address.street,
     addressLocality: "Urla",
     addressRegion: "İzmir",
+    postalCode: "35430",
     addressCountry: "TR",
   };
+}
+
+function istanbulIso(iso: string) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  const parts = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Europe/Istanbul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).formatToParts(date);
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "00";
+  return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}:${get("second")}+03:00`;
 }
 
 export function homeData(locale: Locale, description: string) {
@@ -38,18 +56,26 @@ export function homeData(locale: Locale, description: string) {
         url: siteUrl("/", locale),
         telephone: siteContact.telephone.slice("tel:".length),
         email: siteContact.email,
+        priceRange: "₺₺",
         address: venueAddress(),
-        openingHoursSpecification: siteContact.openingHours.map(({ day, opens, closes }) => ({
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: day,
-          opens: opens ?? "00:00",
-          closes: closes ?? "00:00",
-        })),
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 38.3228,
+          longitude: 26.7647,
+        },
+        openingHoursSpecification: siteContact.openingHours
+          .filter(({ opens, closes }) => Boolean(opens && closes))
+          .map(({ day, opens, closes }) => ({
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: `https://schema.org/${day}`,
+            opens,
+            closes,
+          })),
         hasMap: siteContact.map,
         sameAs: [siteContact.instagram, "https://visiturla.com/mekanlar/dortnal-urla/"],
         image: [
           "/assets/images/dortnal_main_01.jpg",
-          "/assets/images/dortnal_food_07.avif",
+          "/assets/images/dortnal_venue_01.jpg",
           "/assets/images/dortnal_venue_12.jpg",
         ].map(imageUrl),
         servesCuisine: locale === "tr" ? ["Ege mezeleri", "Ocakbaşı", "Taş fırın pizza"] : ["Aegean meze", "Charcoal grill", "Stone-oven pizza"],
@@ -61,6 +87,12 @@ export function homeData(locale: Locale, description: string) {
 }
 
 export function eventHref(occurrence: Occurrence) {
+  if (!occurrence.event.weekly) {
+    return {
+      pathname: "/events/[id]",
+      params: { id: occurrence.event.id },
+    } as const;
+  }
   return {
     pathname: "/events/[id]",
     params: { id: occurrence.event.id },
@@ -90,15 +122,22 @@ export function eventData(occurrence: Occurrence, locale: Locale) {
     name: text.title,
     description: text.description,
     url,
-    startDate: start,
-    endDate: end,
+    startDate: istanbulIso(start),
+    endDate: istanbulIso(end),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     image: [imageUrl(eventImage(occurrence))],
     location: { "@type": "Place", name: "Dörtnal", address: venueAddress() },
+    performer: { "@type": "PerformingGroup", name: "Dörtnal Sahne" },
     organizer: { "@type": "Organization", "@id": restaurantId, name: "Dörtnal", url: siteUrl("/", locale) },
-    ...(event.ticketUrl && event.priceKurus !== null ? {
-      offers: { "@type": "Offer", url: event.ticketUrl, price: event.priceKurus / 100, priceCurrency: "TRY" },
+    ...(event.priceKurus !== null ? {
+      offers: {
+        "@type": "Offer",
+        url: event.ticketUrl || url,
+        price: event.priceKurus / 100,
+        priceCurrency: "TRY",
+        availability: "https://schema.org/InStock",
+      },
     } : {}),
   };
 }

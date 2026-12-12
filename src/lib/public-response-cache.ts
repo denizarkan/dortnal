@@ -30,12 +30,13 @@ export async function publicResponseCache(request: Request, context: Context, ca
   variation.push(metadataBots.test(request.headers.get("user-agent") ?? "") ? "blocking-head" : "streamed-head");
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(variation)));
   const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  url.searchParams.delete("_rsc");
   url.searchParams.set("__public_cache", `${version}-${hash}`);
   const key = new Request(url, { method: "GET" });
   const hit = await cache.match(key).catch(() => undefined);
   if (hit) {
     const response = new Response(hit.body, hit);
-    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
     response.headers.set("X-Dortnal-Cache", "HIT");
     return response;
   }
@@ -43,6 +44,7 @@ export async function publicResponseCache(request: Request, context: Context, ca
   const varies = (response.headers.get("vary") ?? "").toLowerCase().split(",").map(value => value.trim()).filter(Boolean);
   const type = response.headers.get("content-type") ?? "";
   // Never cache redirects, errors, unexpected variants, or responses that set cookies.
+  // Allowlisted public SSR routes emit Next.js's default `private, no-store`, which we override at the edge for cookie-free requests.
   if (response.status === 200 && /^(text\/html|text\/x-component)(;|$)/.test(type)
     && !response.headers.has("Set-Cookie")
     && varies.every(name => variationHeaders.includes(name))) {

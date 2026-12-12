@@ -63,17 +63,18 @@ export async function addHeroMedia(input: {
       return store.heroMedia;
     });
   }
-  const db = getDb();
-  const current = await db.select({ id: heroMedia.id }).from(heroMedia);
-  if (current.length >= HERO_MEDIA_LIMIT) throw new HeroMediaError("limit");
-  if (input.publish) await db.update(heroMedia).set({ published: false });
-  await db.insert(heroMedia).values({
-    mediaUrl: input.mediaUrl,
-    mediaKind: input.mediaKind,
-    label: input.label,
-    published: input.publish,
+  return getDb().transaction(async tx => {
+    const current = await tx.select({ id: heroMedia.id }).from(heroMedia);
+    if (current.length >= HERO_MEDIA_LIMIT) throw new HeroMediaError("limit");
+    if (input.publish) await tx.update(heroMedia).set({ published: false });
+    await tx.insert(heroMedia).values({
+      mediaUrl: input.mediaUrl,
+      mediaKind: input.mediaKind,
+      label: input.label,
+      published: input.publish,
+    });
+    return tx.select().from(heroMedia).orderBy(desc(heroMedia.createdAt));
   });
-  return db.select().from(heroMedia).orderBy(desc(heroMedia.createdAt));
 }
 
 export async function publishHeroMedia(id: string): Promise<HeroMediaRecord[]> {
@@ -86,12 +87,13 @@ export async function publishHeroMedia(id: string): Promise<HeroMediaRecord[]> {
       return [...store.heroMedia].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     });
   }
-  const db = getDb();
-  const [target] = await db.select({ id: heroMedia.id }).from(heroMedia).where(eq(heroMedia.id, id)).limit(1);
-  if (!target) throw new HeroMediaError("missing");
-  await db.update(heroMedia).set({ published: false });
-  await db.update(heroMedia).set({ published: true }).where(eq(heroMedia.id, id));
-  return db.select().from(heroMedia).orderBy(desc(heroMedia.createdAt));
+  return getDb().transaction(async tx => {
+    const [target] = await tx.select({ id: heroMedia.id }).from(heroMedia).where(eq(heroMedia.id, id)).limit(1);
+    if (!target) throw new HeroMediaError("missing");
+    await tx.update(heroMedia).set({ published: false });
+    await tx.update(heroMedia).set({ published: true }).where(eq(heroMedia.id, id));
+    return tx.select().from(heroMedia).orderBy(desc(heroMedia.createdAt));
+  });
 }
 
 export async function unpublishHeroMedia(): Promise<HeroMediaRecord[]> {

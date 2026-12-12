@@ -1,6 +1,6 @@
 "use server";
 import { z } from "zod";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "../auth/server";
@@ -9,6 +9,12 @@ import { assertLocalRequest, LOCAL_COOKIE, requireAdmin } from "./access";
 import { changeLocalStore, localSignIn, sessionHash, requestLocalPasswordReset, resetLocalPassword, LOCAL_RECOVERY_COOKIE } from "./local-store";
 import { adminEmailSchema, localRecoveryConfig } from "./email";
 import { adminUrl } from "../events/model";
+const ALLOWED_HOSTED_HOSTS = new Set(["www.dortnalurla.com", "dortnalurla.com", "dortnal.dortnalurla.workers.dev"]);
+async function hostedOrigin() {
+  const host = (await headers()).get("host")?.toLowerCase().split(":")[0];
+  if (host && ALLOWED_HOSTED_HOSTS.has(host)) return `https://${host}`;
+  return z.url().parse(process.env.NEXT_PUBLIC_SITE_URL);
+}
 export type AuthState = { error?: "invalid" | "signinFailed" | "connection" | "passwordMismatch" | "recoveryUnavailable" | "expired"; sent?: boolean };
 export async function signInAction(locale: string, _state: AuthState, data: FormData): Promise<AuthState> {
   if (locale !== "tr" && locale !== "en") return { error: "invalid" };
@@ -60,7 +66,7 @@ export async function resetPasswordAction(locale: string, _state: AuthState, dat
       return { sent: true };
     }
     if (adminMode() !== "hosted") return { error: "connection" };
-    const origin = z.url().parse(process.env.NEXT_PUBLIC_SITE_URL);
+    const origin = await hostedOrigin();
     const callback = new URL("/auth/confirm", origin);
     callback.searchParams.set("locale", locale);
     const { error } = await (await createClient()).auth.resetPasswordForEmail(email.data, { redirectTo: callback.href });

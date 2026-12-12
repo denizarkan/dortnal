@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import videoPosters from "@/generated/video-posters.json";
 import { publicHeroMedia } from "@/lib/hero/repository";
 import { SiteFrame, SiteShell } from "./site-shell";
 import { HeroVideo } from "./hero-video";
@@ -30,11 +29,11 @@ export async function Homepage({ locale }: { locale: string }) {
       <section className={styles.heroMedia} aria-label={brand("logoAlt")}>
         {hero?.mediaKind === "image" ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="hero-video" src={hero.mediaUrl} alt={hero.label || brand("logoAlt")} />
+          <img className="hero-video" src={hero.mediaUrl} alt={hero.label || brand("logoAlt")} fetchPriority="high" />
         ) : hero?.mediaKind === "video" ? (
-          <HeroVideo poster={null} src={hero.mediaUrl} />
+          <HeroVideo poster="/assets/images/dortnal_main_01.jpg" src={hero.mediaUrl} />
         ) : (
-          <HeroVideo poster={videoPosters["/assets/videos/uploaded_9626afe00e48df736d796465.mp4"]}
+          <HeroVideo poster="/assets/images/dortnal_main_01.jpg"
             src="/assets/videos/homepage-hero-v1.mp4" mobileSrc="/assets/videos/homepage-hero-mobile-v1.mp4" />
         )}
       </section>

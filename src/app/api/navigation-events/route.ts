@@ -15,8 +15,8 @@ export async function GET() {
         eventType: event.eventType,
         ticketUrl: event.ticketUrl,
       }));
-    return NextResponse.json(events, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json(events, { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
   } catch {
-    return NextResponse.json({ error: "unavailable" }, { status: 503, headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ error: "unavailable" }, { status: 503, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
   }
 }

@@ -31,6 +31,14 @@ function eventOccurrence(event: EventRecord, date: string | string[] | undefined
   return nextOccurrence(event, now) ?? occurrenceForDate(event, event.date);
 }
 
+function truncateMetaDescription(text: string, maxLength = 155) {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxLength) return normalized;
+  const slice = normalized.slice(0, maxLength - 1);
+  const lastSpace = slice.lastIndexOf(" ");
+  return `${(lastSpace > maxLength * 0.6 ? slice.slice(0, lastSpace) : slice).trimEnd()}…`;
+}
+
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { id, locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -41,7 +49,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const text = eventText(occurrence.event);
   return publicMetadata(eventHref(occurrence), locale, {
     title: `${text.title} · ${formatEventDate(occurrence.start, locale)} | Dörtnal Urla`,
-    description: text.description.replace(/\s+/g, " ").trim().slice(0, 180),
+    description: truncateMetaDescription(text.description),
     image: eventImage(occurrence),
     index: isIndexableOccurrence(occurrence, now),
   });
@@ -97,7 +105,7 @@ export default async function EventPage({ params, searchParams }: Props) {
               <RichTextContent document={event.descriptionRichTr} fallback={text.description} className={styles.description} />
             </div>
             {(event.priceKurus !== null || event.priceNotes) && <section className={styles.admission}>
-              <h3>{t("admissionTitle")}</h3>
+              <h2>{t("admissionTitle")}</h2>
               {event.priceKurus !== null && <data className={styles.admissionPrice} value={(event.priceKurus / 100).toFixed(2)} data-currency="TRY">
                 {event.priceKurus === 0 ? t("free") : formatPrice(event.priceKurus, locale)}
               </data>}

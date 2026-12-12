@@ -168,7 +168,7 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
     return <figure className={styles.categoryPhoto}>
       <Image
         src={categoryPhoto}
-        alt=""
+        alt={`${menuCategoryName(category, locale)} — Dörtnal`}
         fill
         sizes={siteContentImageSizes}
       />

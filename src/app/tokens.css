@@ -19,44 +19,26 @@
   --surface-page: var(--paper);
   --surface-content: var(--white);
   --surface-subtle: var(--lightgrey);
-  --surface-warm: var(--ivory);
   --surface-dark: var(--burgundy);
-  --surface-black: var(--black);
   --text-primary: var(--burgundy);
   --text-muted: #735f54;
   --text-accent: var(--wine);
-  --text-heading: #181818;
   --text-inverse: var(--ivory);
   --text-inverse-strong: var(--surface-content);
-  --text-inverse-muted: #c9b7af;
-  --text-inverse-secondary: #e5d9d0;
-  --text-inverse-description: #d0cbc4;
   --text-inverse-caption: rgba(245,239,229,.6);
-  --text-inverse-hero: rgba(255,248,238,1);
-  --text-on-action: var(--white);
-  --action-primary: var(--wine);
   --focus-ring: #8c493a;
   --border-divider: #ded0bf;
-  --border-inverse: #f5efe530;
-  --border-inverse-strong: rgba(245,239,229,.35);
-  --border-brand: color-mix(in srgb, var(--gold) 33.33%, transparent);
-  --surface-inverse-hover: #f5efe512;
   --surface-media-control: rgba(13,20,16,.2);
   --surface-media-control-hover: rgba(245,239,229,.15);
   --border-media-control: rgba(245,239,229,.48);
-  --overlay-stage: rgba(0,0,0,.6);
   --shadow-elevated: rgba(0,0,0,.22);
-  --shadow-strong: #0005;
   --shadow-text: #0008;
   --shadow-button: rgba(0,0,0,.18);
   --shadow-button-hover: rgba(0,0,0,.24);
 
-  /* Shared button states and glow */
+  /* Shared button states */
   --button-surface-active: color-mix(in srgb, var(--wine) 80%, var(--black));
   --button-surface-hover: color-mix(in srgb, var(--ink) 25%, var(--wine));
-  --button-border: color-mix(in srgb, var(--paper) 33%, transparent);
-  --button-border-hover: color-mix(in srgb, var(--paper) 55%, transparent);
-  --button-glow: var(--white);
 
   /* Admin palette: 10 base colors. Admin styles derive tints and overlays from these values. */
   --admin-surface-page: #f6f3ee;
@@ -70,28 +52,12 @@
   --admin-text-paused: #8b6330;
   --admin-text-error: #942b27;
 
-  /* Foundation control tokens: retain the current neutral values */
-  --control-text-inverse: oklch(0.985 0 0);
-  --control-surface-neutral: oklch(0.97 0 0);
-  --control-text-neutral: oklch(0.205 0 0);
-  --control-text-muted: oklch(0.556 0 0);
-  --control-destructive: oklch(0.577 0.245 27.325);
+  /* Foundation control tokens */
   --control-border: oklch(0.922 0 0);
   --control-focus-ring: oklch(0.708 0 0);
 
   /* Tailwind theme roles */
-  --background: var(--surface-dark);
   --foreground: var(--text-inverse);
-  --primary: var(--surface-dark);
-  --primary-foreground: var(--control-text-inverse);
-  --secondary: var(--control-surface-neutral);
-  --secondary-foreground: var(--control-text-neutral);
-  --muted: var(--control-surface-neutral);
-  --muted-foreground: var(--control-text-muted);
-  --accent: var(--control-surface-neutral);
-  --accent-foreground: var(--control-text-neutral);
-  --destructive: var(--control-destructive);
   --border: var(--control-border);
-  --input: var(--control-border);
   --ring: var(--control-focus-ring);
 }

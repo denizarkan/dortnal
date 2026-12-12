@@ -52,6 +52,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ name
   const object = await bucket.get(key);
   if (!object) return new Response(null, { status: 404 });
   if (object.httpEtag && request.headers.get("if-none-match") === object.httpEtag) {
+    await object.body.cancel().catch(() => undefined);
     return new Response(null, { status: 304, headers: { ETag: object.httpEtag, "Cache-Control": "public, max-age=31536000, immutable" } });
   }
   return new Response(object.body, { status: 200, headers: baseHeaders(extension, object.size, object.httpEtag) });

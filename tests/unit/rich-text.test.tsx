@@ -16,7 +16,7 @@ describe("saved rich event descriptions", () => {
   it("validates and renders formatting and lists while keeping a plain-text representation", () => {
     expect(isRichTextDocument(document)).toBe(true);
     const html = renderToStaticMarkup(<RichTextContent document={document} fallback="" />);
-    expect(html).toContain("<h3>Buluşma</h3>");
+    expect(html).toContain("<h2>Buluşma</h2>");
     expect(html).toContain("<u><strong>Kalın</strong></u>");
     expect(html).toContain("<em> ve italik</em>");
     expect(html).toContain("<ul><li><p>Bir madde</p></li></ul>");

@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { getImageProps } from "next/image";
 
 export function HeroVideo({
-  poster = "/assets/images/dortnal_venue_16.jpg",
-  src = "/assets/videos/uploaded_9626afe00e48df736d796465.mp4",
+  poster = "/assets/images/dortnal_main_01.jpg",
+  src = "/assets/videos/homepage-hero-v1.mp4",
   mobileSrc,
   autoPlay = true,
 }: {

@@ -38,7 +38,7 @@ export default async function VenuePage({ params }: Props) {
         <p>{t("intro")}</p>
       </header>
       <div className={styles.spaces}>
-        {spaces.map(({ id, image }) => {
+        {spaces.map(({ id, image }, index) => {
           const titleId = `venue-space-${id}`;
           return <section key={id} className={styles.space} data-space={id} aria-labelledby={titleId}>
             <div className={styles.photo}>
@@ -46,6 +46,7 @@ export default async function VenuePage({ params }: Props) {
                 src={`/assets/images/${image}`}
                 alt={t(`spaces.${id}.imageAlt`)}
                 fill
+                preload={index === 0}
                 sizes="(max-width: 719px) 90vw, (max-width: 1920px) 45vw, 830px"
               />
             </div>

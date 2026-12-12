@@ -16,7 +16,7 @@ function renderNode(node: RichTextNode, key: string): ReactNode {
   const content = (node.content ?? []).map((child, index) => renderNode(child, `${key}-${index}`));
   switch (node.type) {
     case "paragraph": return <p key={key}>{content}</p>;
-    case "heading": return <h3 key={key}>{content}</h3>;
+    case "heading": return <h2 key={key}>{content}</h2>;
     case "bulletList": return <ul key={key}>{content}</ul>;
     case "orderedList": return <ol key={key} start={typeof node.attrs?.start === "number" ? node.attrs.start : 1}>{content}</ol>;
     case "listItem": return <li key={key}>{content}</li>;

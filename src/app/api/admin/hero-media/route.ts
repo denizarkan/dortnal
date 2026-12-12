@@ -1,15 +1,10 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { adminMode } from "@/lib/admin/mode";
-import { AdminError, requireAdmin } from "@/lib/admin/access";
+import { AdminError, requireAdmin, requireSameOrigin } from "@/lib/admin/access";
 import { VIDEO_LIMIT } from "@/lib/events/media";
 import { HERO_MEDIA_LIMIT, HeroMediaError, sanitizeHeroLabel } from "@/lib/hero/model";
 import { addHeroMedia, adminHeroMedia } from "@/lib/hero/repository";
 import { saveHeroFile } from "@/lib/hero/storage";
-
-function requireSameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  if (!origin || new URL(origin).host !== request.headers.get("host")) throw new AdminError("unauthorized");
-}
 
 export async function POST(request: Request) {
   let uploaded: Awaited<ReturnType<typeof saveHeroFile>> | undefined;

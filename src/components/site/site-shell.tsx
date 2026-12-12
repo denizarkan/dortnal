@@ -75,7 +75,7 @@ async function ShellHeader() {
     </div>
 
     <div className={styles.skyline} aria-hidden="true">
-      <Image src="/assets/illustrations/dortnal-sahne-collage.svg" width={1440} height={330} alt="" unoptimized preload />
+      <Image src="/assets/illustrations/dortnal-sahne-collage.svg" width={1440} height={330} alt="" unoptimized />
     </div>
   </>;
 }
@@ -142,7 +142,7 @@ async function ShellFooter() {
           <Link prefetch={false} href="/" className={styles.footerLogo} aria-label={brand("homeLabel")}>
             <Image src="/assets/logos/logo.png" alt={brand("logoAlt")} width={2758} height={617} sizes="(max-width: 719px) 220px, 320px" />
           </Link>
-          <p lang="en">Gastropub &amp; Entertainment</p>
+          <p>{footer("tagline")}</p>
         </div>
         <nav aria-label={footer("navigation")} className={styles.footerNav}>
           <h2>{footer("explore")}</h2>

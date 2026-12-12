@@ -415,6 +415,8 @@
     "intro": "Odun ateşinden ortak masalara; damak zevkinize göre bir Dörtnal seçkisi.",
     "food": "Yemekler",
     "drinks": "İçecekler",
+    "goToDrinks": "İçecekler Menüsüne Git",
+    "goToFood": "Yemekler Menüsüne Git",
     "categoryNavigation": "Menü kategorileri",
     "previousCategories": "Önceki kategoriler",
     "nextCategories": "Sonraki kategoriler",

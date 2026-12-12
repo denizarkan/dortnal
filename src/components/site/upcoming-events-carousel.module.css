@@ -20,7 +20,7 @@
   --event-columns: 1;
   --event-gap: clamp(16px, 2cqi, 24px);
   display: flex;
-  justify-content: safe center;
+  justify-content: flex-start;
   gap: var(--event-gap);
   padding-bottom: 8px;
   overflow-x: auto;
@@ -36,7 +36,7 @@
 .event { flex: 0 0 calc((100% - var(--event-gap) * (var(--event-columns) - 1)) / var(--event-columns)); min-width: 0; scroll-snap-align: start; }
 .eventLink { display: block; }
 .eventMedia { position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--surface-dark); }
-.eventMedia img, .eventMedia video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.eventMedia img, .eventMedia video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
 .eventLink:hover .eventMedia img, .eventLink:hover .eventMedia video { transform: scale(1.025); }
 .eventCopy { padding-top: 18px; }
 .eventCopy time { font-size: var(--type-size-small); }

@@ -10,7 +10,7 @@
 
   /* Ink and gold mixes */
   --paper: color-mix(in srgb, var(--ink) 9%, var(--white));
-  --wine: rgb(from var(--ink) round(calc(r * .57), 1) round(calc(g * .31), 1) round(calc(b * .70), 1));
+  --wine: #59081e;
   --burgundy: color-mix(in srgb, var(--ink) 20%, var(--black));
   --sand: color-mix(in srgb, var(--gold) 60%, var(--white));
   --sandpaper: color-mix(in srgb, var(--gold) 15%, var(--white));

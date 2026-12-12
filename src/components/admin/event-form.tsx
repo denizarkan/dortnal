@@ -13,7 +13,7 @@ import { RichTextEditor } from "./rich-text-editor";
 import { plainTextToRichText, richTextToPlain } from "@/lib/events/rich-text";
 import styles from "./admin.module.css";
 
-export function EventForm({ event, locale, mode }: { event?: EventRecord; locale: string; mode: "local" | "hosted" }) {
+export function EventForm({ event, locale }: { event?: EventRecord; locale: string; mode?: "local" | "hosted" }) {
   const t = useTranslations("Admin");
   const router = useRouter();
   const [weekly, setWeekly] = useState(event?.weekly ?? false);
@@ -67,19 +67,16 @@ export function EventForm({ event, locale, mode }: { event?: EventRecord; locale
           const media = await inspectMedia(file);
           if (!media) { setError(t("errors.upload")); return; }
           if (uploadedMedia.current?.file !== file) {
-            if (mode === "hosted") {
-              const { upload } = await import("@vercel/blob/client");
-              const uploaded = await upload(`events/${crypto.randomUUID()}.${media.extension}`, file, {
-                access: "public", handleUploadUrl: "/api/admin/event-media", contentType: media.contentType, multipart: file.size > 5 * 1024 * 1024,
-              });
-              uploadedMedia.current = { file, url: uploaded.url };
-            } else {
-              const body = new FormData(); body.set("poster", file);
-              const response = await fetch("/api/admin/event-media", { method: "POST", body });
-              const uploaded = await response.json();
-              if (!response.ok) { setError(t(uploaded.error === "unauthorized" ? "errors.unauthorized" : "errors.upload")); return; }
-              uploadedMedia.current = { file, url: uploaded.url };
+            const body = new FormData(); body.set("poster", file);
+            const response = await fetch("/api/admin/event-media", { method: "POST", body });
+            const uploaded = await response.json();
+            if (!response.ok) {
+              const code: "unauthorized" | "storage" | "upload" =
+                uploaded.error === "unauthorized" ? "unauthorized" : uploaded.error === "storage" ? "storage" : "upload";
+              setError(t(`errors.${code}`));
+              return;
             }
+            uploadedMedia.current = { file, url: uploaded.url };
           }
           input.posterUrl = uploadedMedia.current!.url;
         }
@@ -122,8 +119,8 @@ export function EventForm({ event, locale, mode }: { event?: EventRecord; locale
             </section>
           </aside>
         </div>
-        <div className={styles.savebar}><div>{error ? <p ref={errorRef} tabIndex={-1} role="alert" className={styles.error}>{error}</p> : <p>{t("liveNotice")}</p>}</div><button className={styles.primary} type="submit" disabled={pending}><Check size={18} />{t(pending ? "saving" : "save")}</button></div>
       </fieldset>
+      <div className={styles.savebar}><div>{error ? <p ref={errorRef} tabIndex={-1} role="alert" className={styles.error}>{error}</p> : <p>{t("liveNotice")}</p>}</div><button className={styles.primary} type="submit" disabled={pending}><Check size={18} />{t(pending ? "saving" : "save")}</button></div>
     </form>
   </>;
 }

@@ -24,6 +24,7 @@ export default defineConfig({
       NEXT_PUBLIC_SITE_URL: bindings.text(publicEnv.NEXT_PUBLIC_SITE_URL),
       NEXT_PUBLIC_SUPABASE_URL: bindings.text(publicEnv.NEXT_PUBLIC_SUPABASE_URL),
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: bindings.text(publicEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY),
+      EVENT_MEDIA: bindings.r2({ name: "dortnal-media" }),
       IMAGES: bindings.images(),
     },
   }),

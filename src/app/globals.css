@@ -50,6 +50,27 @@
   .video-toggle { left: 24px; bottom: 26px; }
 }
 
+.page-transition-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--surface-content);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out;
+}
+.page-transition[data-state="leaving"] .page-transition-veil {
+  opacity: 1;
+  pointer-events: auto;
+}
+.page-transition[data-state="entering"] .page-transition-veil {
+  animation: page-veil-out 280ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes page-veil-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
 }

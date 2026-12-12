@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { menuText, type MenuCategory, type MenuState, type PriceOption } from "@/lib/menu/model";
 import { createMenuSections, menuCategoryLanguage, menuCategoryName } from "@/lib/menu/navigation";
 import { siteContentImageSizes } from "@/lib/site-layout";
@@ -197,6 +197,12 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
   }
 
   return <div className={styles.browser} ref={browserRef}>
+    <div className={styles.menuSwitchWrap}>
+      <button className={styles.menuSwitch} type="button" aria-controls={`menu-panel-${otherGroup}`} onClick={switchGroup}>
+        <span>{t(otherGroup === "drinks" ? "goToDrinks" : "goToFood")}</span>
+        <ArrowRight size={22} strokeWidth={2} aria-hidden="true" />
+      </button>
+    </div>
     <div className={styles.sticky} ref={stickyRef}>
       <div className={styles.categoryPagination}>
         {navigationPosition.overflow && <button
@@ -222,9 +228,6 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
         <Search size={16} aria-hidden="true" />
         <input type="search" aria-label={t("search")} placeholder={t("searchPlaceholder")} value={query} onChange={event => setQuery(event.target.value)} />
       </label>
-      <button className={styles.menuSwitch} type="button" aria-controls={`menu-panel-${otherGroup}`} onClick={switchGroup}>
-        {t(otherGroup)}
-      </button>
     </div>
     {(["food", "drinks"] as const).map(section => <div id={`menu-panel-${section}`} role="region" aria-label={t(section)} hidden={group !== section} className={styles.group} key={section}>
       {!sections[section].length && <p className={styles.empty}>{t(query ? "noResults" : "empty")}</p>}

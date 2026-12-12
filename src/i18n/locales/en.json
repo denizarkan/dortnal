@@ -415,6 +415,8 @@
     "intro": "From the wood fire to shared tables — a Dörtnal selection to suit your taste.",
     "food": "Food",
     "drinks": "Drinks",
+    "goToDrinks": "Go to Drinks Menu",
+    "goToFood": "Go to Food Menu",
     "categoryNavigation": "Menu categories",
     "previousCategories": "Previous categories",
     "nextCategories": "Next categories",

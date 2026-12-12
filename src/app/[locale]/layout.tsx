@@ -3,6 +3,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PreloadBodyFonts } from "@/app/preload-body-fonts";
+import { PageTransition } from "@/components/site/page-transition";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -21,7 +22,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale} data-scroll-behavior="smooth">
       <body>
         <PreloadBodyFonts weights={[400, 700]} />
-        <StrictMode><NextIntlClientProvider>{children}</NextIntlClientProvider></StrictMode>
+        <StrictMode><NextIntlClientProvider><PageTransition>{children}</PageTransition></NextIntlClientProvider></StrictMode>
       </body>
     </html>
   );

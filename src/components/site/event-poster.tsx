@@ -35,8 +35,8 @@ export function EventPoster({ src, alt, width, height, video = isVideoPoster(src
     ? (poster ? optimizeStaticAsset(poster, "", width, height) : undefined)
     : optimizeStaticAsset(src, alt, width, height);
   if (!resolved) return null;
-  // Uploaded media can be served from local API routes, blob previews, or a public Vercel Blob store.
+  // Uploaded media can be served from local API routes, blob previews, or Cloudflare R2.
   // Static assets under /assets/ use native Next.js / Cloudflare Images optimization via getImageProps().
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={resolved.src} srcSet={resolved.srcSet} alt={video ? "" : alt} width={width} height={height} loading="lazy" decoding="async" />;
+  return <img src={resolved.src} srcSet={resolved.srcSet} alt={video ? "" : alt} width={width ?? 640} height={height ?? 1138} loading="lazy" decoding="async" />;
 }

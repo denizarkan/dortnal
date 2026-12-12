@@ -241,7 +241,7 @@
 .footerDirectory h2 { margin: 0 0 16px; font-size: 1.75rem; font-weight: 600; text-transform: uppercase; }
 .footerBrand p { margin: 14px 0 0; line-height: var(--type-leading-compact); }
 .footerContact { margin: 0 0 16px; }
-.footerContact > a { justify-items: start; }
+.footerDirectory .footerContact > a { justify-items: start; justify-content: start; width: auto; min-width: 32px; }
 .footerNav ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 6px 24px; margin: 0; padding: 0; list-style: none; }
 .footerBottom {
   display: flex;

@@ -6,7 +6,7 @@
   display: grid;
   justify-items: center;
   gap: 14px;
-  padding-block: clamp(32px, 3.8vw, 72px);
+  padding-block: clamp(32px, 3.8vw, 72px) clamp(20px, 2.5vw, 36px);
   text-align: center;
 }
 

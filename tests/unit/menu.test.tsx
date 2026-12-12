@@ -87,7 +87,7 @@ describe("menu content and validation", () => {
     expect(output).toContain(locale === "en" ? "Complete description &lt;script&gt;" : "Tam açıklama &lt;script&gt;");
     expect(output).not.toContain("<script>");
     expect(output.match(/<button\b/g)).toHaveLength(1);
-    expect(output).toContain(`aria-controls="menu-panel-drinks">${locale === "en" ? "Drinks" : "İçecekler"}</button>`);
+    expect(output).toContain(`aria-controls="menu-panel-drinks"><span>${locale === "en" ? "Go to Drinks Menu" : "İçecekler Menüsüne Git"}</span>`);
     const titles = ["Cult Cocktails", "Shots", "Gin", "Vodka", "Cognac"];
     const headings = [...output.matchAll(/<h3\b[^>]*>(.*?)<\/h3>/g)].map(match => match[1]);
     expect(headings).toEqual(expect.arrayContaining(titles));

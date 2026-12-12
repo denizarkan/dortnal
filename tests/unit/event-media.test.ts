@@ -24,11 +24,13 @@ describe("event media", () => {
     Object.defineProperty(image, "size", { value: IMAGE_LIMIT + 1 });
     expect(await inspectMedia(image)).toBeNull();
   });
-  it("accepts local video poster URLs and identifies videos with query strings", () => {
+  it("accepts local and R2 video poster URLs and identifies videos with query strings", () => {
     expect(isPosterUrl("/api/local-posters/8a5a16c2-8798-4f98-8642-6e6aa0064271.mp4")).toBe(true);
+    expect(isPosterUrl("/api/event-media/8a5a16c2-8798-4f98-8642-6e6aa0064271.mp4")).toBe(true);
     expect(isPosterUrl("/assets/videos/hero_temp.webm")).toBe(true);
     expect(isPosterUrl("/api/local-posters/../../passwords.mp4")).toBe(false);
-    expect(isVideoPoster("https://test.public.blob.vercel-storage.com/poster.mp4?download=1")).toBe(true);
+    expect(isPosterUrl("/api/event-media/../../passwords.mp4")).toBe(false);
+    expect(isVideoPoster("/api/event-media/8a5a16c2-8798-4f98-8642-6e6aa0064271.mp4?download=1")).toBe(true);
     expect(isVideoPoster("/assets/images/poster.png")).toBe(false);
   });
 });

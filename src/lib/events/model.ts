@@ -29,13 +29,10 @@ const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => {
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const requiredText = (max: number) => z.string().trim().min(1).max(max);
 export function isPosterUrl(value: string) {
-  if (/^\/api\/local-posters\/[a-f0-9-]+\.(png|jpg|webp|mp4|webm)$/.test(value)) return true;
+  if (/^\/api\/(?:local-posters|event-media)\/[a-f0-9-]+\.(png|jpg|webp|mp4|webm)$/.test(value)) return true;
   if (/^\/assets\/images\/[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/.test(value)) return true;
   if (/^\/assets\/videos\/[a-zA-Z0-9_-]+\.(mp4|webm)$/.test(value)) return true;
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && /^[a-z0-9-]+\.public\.blob\.vercel-storage\.com$/.test(url.hostname) && !url.username && !url.password && !url.port;
-  } catch { return false; }
+  return false;
 }
 export const eventInputSchema = z.object({
   eventType: z.enum(EVENT_TYPES),

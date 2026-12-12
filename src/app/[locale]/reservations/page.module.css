@@ -1,8 +1,10 @@
 .reservations {
   display: grid;
   justify-items: center;
-  gap: clamp(14px, 2vw, 24px);
-  padding-block: clamp(36px, 5vw, 96px) clamp(44px, 6vw, 112px);
+  align-content: center;
+  min-height: clamp(500px, 64svh, 760px);
+  gap: clamp(16px, 2.2vw, 28px);
+  padding-block: clamp(96px, 12vw, 190px) clamp(110px, 13vw, 210px);
   text-align: center;
 }
 
@@ -35,7 +37,7 @@
 
 .whatsapp {
   display: grid;
-  width: clamp(76px, 8vw, 112px);
+  width: clamp(44px, 3.8vw, 56px);
   aspect-ratio: 1;
   place-items: center;
 }

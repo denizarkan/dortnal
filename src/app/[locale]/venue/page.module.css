@@ -64,7 +64,14 @@
     grid-column: 1 / -1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto;
-    align-items: center;
+    align-items: stretch;
+  }
+
+  .space[data-space="street"] .copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 1px solid var(--ink);
   }
 }
 

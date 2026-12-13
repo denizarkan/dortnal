@@ -37,6 +37,7 @@
 }
 
 .poster video {
+  aspect-ratio: 9 / 16;
   object-fit: cover;
   background: var(--black);
 }
@@ -88,11 +89,11 @@
   padding-top: 56px;
 }
 
-.admission h2 {
+.detail .admission h2 {
   margin: 0 0 6px;
   font-weight: 700;
   text-transform: uppercase;
-  font-size: calc(var(--type-size-subheading) * 0.75);
+  font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
 }
 
 .admission p { 

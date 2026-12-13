@@ -342,25 +342,31 @@
 }
 
 /* Drink listings */
-.drinkTableWrap { overflow-x: auto; border-top: 1px solid var(--border-divider); }
+.drinkTableWrap { overflow-x: clip; }
 .drinkTable {
   width: 100%;
-  min-width: calc(260px + var(--serving-columns) * 90px);
+  min-width: min(100%, calc(220px + var(--serving-columns) * 84px));
   table-layout: auto;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   text-align: left;
 }
 .drinkNameColumn { width: 50%; }
 .drinkTable[data-wide] .drinkNameColumn { width: 32%; }
 .drinkTable thead th {
+  position: sticky;
+  top: calc(var(--site-header-height) + var(--menu-sticky-height, 56px));
+  z-index: 2;
+  background: var(--surface-content);
+  border-bottom: 1px solid var(--border-divider);
   padding: 14px 8px;
   font-weight: 400;
   overflow-wrap: anywhere;
 }
-.drinkTable tbody tr { border-bottom: 1px solid var(--border-divider); }
-.drinkTable tbody tr[data-has-extras] { border-bottom: 0; }
-.drinkTable tbody th { padding: 23px 24px 23px 0; font-weight: 400; vertical-align: middle; }
-.drinkTable tbody td { padding: 23px 8px; color: var(--text-accent); font-weight: 500; white-space: nowrap; vertical-align: middle; }
+.drinkTable tbody :is(th, td) { border-bottom: 1px solid var(--border-divider); }
+.drinkTable tbody tr[data-has-extras] :is(th, td) { border-bottom: 0; }
+.drinkTable tbody th { padding: 16px 24px 16px 0; font-weight: 400; vertical-align: middle; }
+.drinkTable tbody td { padding: 8px 8px; color: var(--text-accent); font-weight: 500; white-space: nowrap; vertical-align: middle; }
 .drinkIdentity { display: flex; align-items: flex-start; gap: 20px; }
 .drinkIdentity .itemCopy { min-width: 0; padding: 0; }
 .drinkIdentity :is(h3, h4),
@@ -373,7 +379,7 @@
 .drinkTable .drinkExtrasRow th, .drinkTable .drinkExtrasRow td { padding-top: 0; }
 .drinkTable .extras { border: 0; margin: 0; padding: 0; white-space: normal; }
 .drinkTable .extras .prices { grid-template-columns: 1fr; }
-.drinkTable .extras .prices > div { display: flex; justify-content: space-between; gap: 12px; }
+.drinkTable .extras .prices > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .drinkTable .extras dt { min-width: 0; overflow-wrap: anywhere; }
 .drinkTable .extras dd { flex-shrink: 0; }
 .drinkList {

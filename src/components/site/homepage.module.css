@@ -38,8 +38,8 @@
   background: var(--ink);
   pointer-events: none;
 }
-/* Overlap the inset SVG strokes so subpixel rounding cannot open a seam. */
-.editorialRow::before { inset-inline: -1px; height: 1px; }
+/* Extend across the content gutter to meet the inner strokes of both frame rails. */
+.editorialRow::before { left: 50%; width: calc(100cqi - 2 * var(--frame-rail-width) + 2px); transform: translateX(-50%); height: 1px; }
 .editorialRow::after { left: calc(50% - .5px); bottom: 0; width: 1px; }
 .editorialCopy { padding: 60px 80px; align-self: flex-start; }
 .editorialCopy > p { margin: 22px 0 0; }
@@ -75,7 +75,7 @@
   .intro { min-height: 200px; justify-content: flex-start; padding-block: 2rem; }
   .heroMedia :global(.video-toggle) { width: 36px; height: 36px; left: 16px; bottom: 18px; }
   .editorialRow { display: flex; flex-direction: column; min-height: 0; }
-  .editorialRow::before { inset-inline: 0; }
+  .editorialRow::before { inset-inline: 0; width: auto; transform: none; }
   .editorialRow::after { display: none; }
   .illustration { padding: 22px 0 0; min-height: 240px; }
   .illustration img { max-width: 560px; }

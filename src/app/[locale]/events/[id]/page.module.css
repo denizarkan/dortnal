@@ -33,7 +33,6 @@
 
 .poster img {
   object-fit: contain;
-  background: var(--surface-subtle);
 }
 
 .poster video {

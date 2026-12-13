@@ -236,14 +236,14 @@
   padding-top: clamp(72px, 6vw, 120px);
 }
 .footerDirectory > * { min-width: 0; }
-.footerBrand { width: min(100%, 320px); text-align: center; }
+.footerBrand { width: min(100%, 320px); container-type: inline-size; text-align: center; }
 .footerLogo { display: block; }
 .footerLogo img { display: block; width: 100%; height: auto; }
 .footerDirectory h2 { margin: 0 0 16px; font-size: 1.75rem; font-weight: 600; text-transform: uppercase; }
-.footerBrand p { margin: 14px 0 0; line-height: var(--type-leading-compact); }
+.footerBrand p { margin: 14px 0 0; font-size: clamp(0.875rem, 4.6cqi, 1rem); line-height: var(--type-leading-compact); }
 .footerContact { margin: 0 0 16px; }
 .footerDirectory .footerContact > a { justify-items: start; justify-content: start; width: auto; min-width: 32px; }
-.footerNav ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 6px 24px; margin: 0; padding: 0; list-style: none; }
+.footerNav ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 6px 64px; margin: 0; padding: 0; list-style: none; }
 .footerBottom {
   display: flex;
   align-items: baseline;
@@ -303,7 +303,7 @@
   .footerBrand { max-width: 240px; }
   .footerDirectory h2 { margin-bottom: 8px; font-size: 1.25rem; }
   .footerContact { margin-bottom: 8px; }
-  .footerNav ul { gap: 4px 16px; }
+  .footerNav ul { gap: 4px 32px; }
   .footerBottom { gap: 8px 20px; padding-block: 20px; font-size: .875rem; }
   .footerBottom nav { gap: 4px 12px; }
   .footerBottom > a svg { width: 14px; height: 14px; }
@@ -314,7 +314,7 @@
   .footerAddress { margin-top: 18px; }
   .footerDirectory { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 28px; }
   .footerBrand { margin-inline: auto; margin-bottom: 10px; }
-  .footerNav ul { justify-content: center; justify-items: center; }
+  .footerNav ul { justify-content: center; justify-items: start; text-align: start; }
   .footerContact { justify-content: center; }
   .footerDirectory .footerContact > a { justify-items: center; justify-content: center; }
   .footerBottom { flex-direction: column; align-items: center; text-align: center; }

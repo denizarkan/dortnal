@@ -221,7 +221,7 @@ function EditorFrame({ title, children, pending, submit, close, feedback }: { ti
     <div className={`${base.pageHeading} ${base.editorHeading}`}><h1>{title}</h1></div>
     <fieldset className={base.formFieldset} disabled={pending}>{children}</fieldset>
     {feedback}
-    <div className={base.savebar}><p>{t("liveNotice")}</p><div className={styles.actions}><button type="button" disabled={pending} className={base.secondary} onClick={leave}>{t("cancel")}</button><button className={base.primary} disabled={pending}>{t(pending ? "saving" : "save")}</button></div></div>
+    <div className={base.savebar}><p>{t("liveNotice")}</p><div className={styles.savebarActions}><button type="button" disabled={pending} className={base.secondary} onClick={leave}>{t("cancel")}</button><button className={base.primary} disabled={pending}>{t(pending ? "saving" : "save")}</button></div></div>
   </form>;
 }
 

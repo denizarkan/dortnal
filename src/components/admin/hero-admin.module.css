@@ -42,7 +42,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 20px;
-  align-items: end;
+  align-items: start;
 }
 
 .uploadFooter {
@@ -56,7 +56,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 22px;
 }
 
@@ -132,12 +132,96 @@
   flex: 1;
 }
 
+@media (max-width: 900px) {
+  .uploadCard {
+    padding: 22px;
+  }
+
+  .uploadHeader h2 {
+    font-size: 1.5rem;
+  }
+
+  .counter {
+    font-size: 0.9375rem;
+    padding: 5px 12px;
+  }
+
+  .cardTitle {
+    font-size: 1.125rem;
+  }
+
+  .cardMeta {
+    font-size: 0.9375rem;
+  }
+}
+
 @media (max-width: 800px) {
   .uploadGrid {
     grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .manager {
+    gap: 18px;
+  }
+
+  .uploadCard {
+    padding: 18px 14px;
+  }
+
+  .uploadHeader {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .uploadHeader h2 {
+    font-size: 1.25rem;
+  }
+
+  .counter {
+    font-size: 0.875rem;
+    padding: 4px 10px;
+  }
+
+  .uploadFooter {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .uploadFooter button {
+    width: 100%;
+  }
+
+  .cardBody {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .cardTop {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cardTitle {
+    font-size: 1.0625rem;
+  }
+
+  .cardMeta {
+    font-size: 0.875rem;
+  }
+
+  .cardActions {
+    gap: 8px;
+    padding-top: 6px;
   }
 }

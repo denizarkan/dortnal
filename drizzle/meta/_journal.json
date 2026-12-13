@@ -85,6 +85,13 @@
       "when": 1797100859249,
       "tag": "0011_hero_media_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797169700000,
+      "tag": "0012_menu_main_categories",
+      "breakpoints": true
     }
   ]
 }

@@ -81,14 +81,14 @@ describe("email login and local password recovery", { concurrent: false }, () =>
     const salt = randomBytes(16).toString("hex");
     await store.changeLocalStore(data => {
       data.owner = { salt, hash: scryptSync(password, salt, 64).toString("hex"), sessions: [] };
-      data.menu = { categories: [], items: [] };
+      data.menu = { mainCategories: [], categories: [], items: [] };
     });
     expect(await auth.signInAction("tr", {}, form({ email, password: "wrong-password" }))).toEqual({ error: "signinFailed" });
     expect((await store.readLocalStore()).owner?.email).toBeUndefined();
     await expect(auth.signInAction("tr", {}, form({ email, password }))).rejects.toThrow("redirect:/admin");
     session = state.cookies.get(access.LOCAL_COOKIE)!;
     expect(await access.requireAdmin()).toMatchObject({ id: "local-owner" });
-    expect((await store.readLocalStore()).menu).toEqual({ categories: [], items: [] });
+    expect((await store.readLocalStore()).menu).toEqual({ mainCategories: [], categories: [], items: [] });
     const raw = await readFile(path.join(directory, "events.json"), "utf8");
     expect(raw).not.toContain(password); expect(raw).not.toContain(session);
   });
@@ -155,7 +155,7 @@ describe("email login and local password recovery", { concurrent: false }, () =>
     await expect(access.requireAdmin()).rejects.toThrow("unauthorized");
     expect(await store.localSignIn(password, false, email)).toBeNull();
     expect(await store.localSignIn(nextPassword, false, email)).toHaveLength(64);
-    expect((await store.readLocalStore()).menu).toEqual({ categories: [], items: [] });
+    expect((await store.readLocalStore()).menu).toEqual({ mainCategories: [], categories: [], items: [] });
   });
 
   it("expires links and supersedes an older link when a new one is emailed", async () => {

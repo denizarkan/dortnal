@@ -1,37 +1,5 @@
-import { menuText, type MenuCategory } from "./model";
-
-const menuSections = {
-  food: [
-    { id: "girizgah", tr: "Girizgah", en: "Prelude", names: ["Soğuk Mezeler"] },
-    { id: "paralel-kurgu", tr: "Paralel Kurgu", en: "Parallel Cut", names: ["Bahçeden", "Eşlikçiler"] },
-    { id: "sicak-bir-fragman", tr: "Sıcak Bir Fragman", en: "A Hot Trailer", names: ["Atıştırmalık", "Ara Sıcak"] },
-    { id: "ana-sahne", tr: "Ana Sahne", en: "Main Scene", names: ["Odun Ateşinde"] },
-    { id: "gise-rekortmeni", tr: "Gişe Rekortmeni", en: "Box Office Hit", names: ["Taş Fırında Pizza"] },
-    { id: "selam-tatlim", tr: "Selam Tatlım!", en: "Hello, Sweetheart!", names: ["Tatlı & Meyve"] },
-  ],
-  drinks: [
-    { id: "antrakt", tr: "Antrakt", en: "Intermission", names: ["Sıcak İçecekler", "Soğuk İçecekler", "Taze Hazırlanan İçecekler"] },
-    { id: "yakin-plan", tr: "Yakın Plan", en: "Close-Up", names: ["Taze Fıçı Biralar", "Şişe Bira"] },
-    { id: "kult-kokteyller", tr: "Kült Kokteyller", en: "Cult Classics", names: ["Cult Cocktails"] },
-    { id: "uzun-metraj", tr: "Uzun Metraj", en: "Feature Film", names: ["Rakılar"] },
-    { id: "kisa-film", tr: "Kısa Film", en: "Short Film", names: ["Shots", "Gin", "Vodka"] },
-    { id: "directors-cut", tr: "Director's Cut", en: "Director's Cut", names: ["Smoky & Peaty", "Japanese Whisky", "Single Malts Scotch", "Blended Scotch", "Bourbon & Tennessee", "Cognac"], notesAtEnd: true, englishTitle: true },
-    { id: "kirmizi-hali", tr: "Kırmızı Halı", en: "Red Carpet", names: ["Kırmızı Şaraplar"] },
-    { id: "beyaz-perde", tr: "Beyaz Perde", en: "Silver Screen", names: ["Beyaz Şaraplar", "Rose & Blush", "Köpüren"], notesAtEnd: true },
-  ],
-};
-
-const categoryAliases = new Map([
-  ["Kült Kokteyller", "Cult Cocktails"],
-  ["Shotlar", "Shots"],
-  ["Cinler", "Gin"],
-  ["Votkalar", "Vodka"],
-  ["Konyaklar", "Cognac"],
-  ["Single Malt Scotch", "Single Malts Scotch"],
-  ["Rosé & Blush", "Rose & Blush"],
-  ["Tatlı - Meyve", "Tatlı & Meyve"],
-  ["Taze İçecekler", "Taze Hazırlanan İçecekler"],
-]);
+import { categoryAliases, defaultMainCategories, defaultMainCategoryById } from "./default-main-categories";
+import { menuText, type MenuCategory, type MenuMainCategory } from "./model";
 
 const drinkLabels = new Set(["Cult Cocktails", "Shots", "Gin", "Vodka", "Cognac"]);
 const englishDrinkNames = new Set([
@@ -54,35 +22,66 @@ export function menuCategoryLanguage(category: MenuCategory, locale: string) {
   return locale === "en" || (category.group === "drinks" && englishDrinkNames.has(name)) ? "en" : "tr";
 }
 
-type MenuSection = {
+export type MenuSection = {
   id: string;
   name: string;
   language: "tr" | "en";
   categories: MenuCategory[];
   grouped: boolean;
+  imageUrl?: string;
   notesAtEnd?: boolean;
 };
 
 // Pass only categories with visible items so search results never produce empty links.
-export function createMenuSections(categories: MenuCategory[], group: MenuCategory["group"], locale: string): MenuSection[] {
+export function createMenuSections(
+  categories: MenuCategory[],
+  group: MenuCategory["group"],
+  locale: string,
+  mainCategories?: MenuMainCategory[],
+): MenuSection[] {
   const available = categories.filter(category => category.group === group);
   const assigned = new Set<string>();
   const sections: MenuSection[] = [];
 
-  for (const section of menuSections[group]) {
-    const members = section.names.flatMap(name => available.filter(
-      category => (categoryAliases.get(category.nameTr) ?? category.nameTr) === name
-    ));
-    if (!members.length) continue;
-    for (const category of members) assigned.add(category.id);
-    sections.push({
-      id: `category-group-${section.id}`,
-      name: locale === "en" ? section.en : section.tr,
-      language: locale === "en" || ("englishTitle" in section && section.englishTitle) ? "en" : "tr",
-      categories: members,
-      grouped: true,
-      notesAtEnd: "notesAtEnd" in section && section.notesAtEnd,
-    });
+  if (mainCategories) {
+    const groupMains = mainCategories
+      .filter(mc => mc.group === group)
+      .sort((a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id));
+
+    for (const mc of groupMains) {
+      const defaultMeta = defaultMainCategoryById.get(mc.id);
+      const members = available
+        .filter(category => category.mainCategoryId === mc.id)
+        .sort((a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id));
+      if (!members.length) continue;
+      for (const category of members) assigned.add(category.id);
+      sections.push({
+        id: `category-group-${defaultMeta?.slug ?? mc.id}`,
+        name: locale === "en" ? mc.nameEn : mc.nameTr,
+        language: locale === "en" || defaultMeta?.englishTitle ? "en" : "tr",
+        categories: members,
+        grouped: true,
+        imageUrl: mc.imageUrl || undefined,
+        notesAtEnd: defaultMeta?.notesAtEnd,
+      });
+    }
+  } else {
+    for (const section of defaultMainCategories.filter(entry => entry.group === group)) {
+      const members = section.memberNames.flatMap(name => available.filter(
+        category => (categoryAliases.get(category.nameTr) ?? category.nameTr) === name
+      ));
+      if (!members.length) continue;
+      for (const category of members) assigned.add(category.id);
+      sections.push({
+        id: `category-group-${section.slug}`,
+        name: locale === "en" ? section.nameEn : section.nameTr,
+        language: locale === "en" || section.englishTitle ? "en" : "tr",
+        categories: members,
+        grouped: true,
+        imageUrl: section.imageUrl || undefined,
+        notesAtEnd: section.notesAtEnd,
+      });
+    }
   }
 
   for (const category of available) {

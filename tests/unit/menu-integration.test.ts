@@ -71,7 +71,7 @@ describe("local menu administration", { concurrent: false }, () => {
     const updated = await actions.saveMenuItemAction(payload({ ...saved, imageUrl }, new File(["legacy"], "dish.png", { type: "image/png" })));
     expect(updated.ok).toBe(true); if (!updated.ok) throw new Error(updated.error);
     expect(updated.menu.items.find(entry => entry.id === itemId)).toMatchObject({ version: saved.version + 1, variants: saved.variants });
-    expect(await readFile(file, "utf8")).not.toContain('"imageUrl"');
+    expect(JSON.stringify(JSON.parse(await readFile(file, "utf8")).menu.items)).not.toContain('"imageUrl"');
     expect(await readdir(directory)).not.toContain("posters");
   });
   it("hides and restores items and categories immediately in public data", async () => {
@@ -95,9 +95,28 @@ describe("local menu administration", { concurrent: false }, () => {
     expect(await actions.menuCommandAction({ type: "delete", entity: "category", id: categoryId, version: 3 })).toMatchObject({ ok: true });
     expect((await repository.publicMenu()).items.some(entry => entry.id === itemId)).toBe(false);
   });
+  it("creates main categories with uploaded images, links subcategories, and protects non-empty deletion", async () => {
+    const pngBytes = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82]);
+    const form = new FormData();
+    form.set("mainCategory", JSON.stringify({ group: "food", nameTr: "Yeni Ana Kategori", nameEn: "New Main Category", imageUrl: "", visible: true }));
+    form.set("image", new File([pngBytes], "hero.png", { type: "image/png" }));
+    const created = await actions.saveMenuMainCategoryAction(form);
+    expect(created.ok).toBe(true); if (!created.ok) throw new Error(created.error);
+    const mainCat = created.menu.mainCategories.find(entry => entry.nameTr === "Yeni Ana Kategori")!;
+    expect(mainCat.imageUrl).toMatch(/^\/api\/local-posters\/[a-f0-9-]+\.png$/);
+
+    const subResult = await actions.saveMenuCategoryAction({ ...category, nameTr: "Bağlı Alt Kategori", mainCategoryId: mainCat.id });
+    expect(subResult.ok).toBe(true); if (!subResult.ok) throw new Error(subResult.error);
+    const subCat = subResult.menu.categories.find(entry => entry.nameTr === "Bağlı Alt Kategori")!;
+    expect(subCat.mainCategoryId).toBe(mainCat.id);
+
+    expect(await actions.menuCommandAction({ type: "delete", entity: "mainCategory", id: mainCat.id, version: mainCat.version })).toMatchObject({ ok: false, error: "mainCategoryNotEmpty" });
+    expect(await actions.menuCommandAction({ type: "delete", entity: "category", id: subCat.id, version: subCat.version })).toMatchObject({ ok: true });
+    expect(await actions.menuCommandAction({ type: "delete", entity: "mainCategory", id: mainCat.id, version: mainCat.version })).toMatchObject({ ok: true });
+  });
   it("imports the source once into an empty store and refuses to overwrite it", async () => {
     expect(await actions.menuCommandAction({ type: "import" })).toMatchObject({ ok: false, error: "notEmpty" });
-    await store.changeLocalStore(data => { data.menu = { categories: [], items: [] }; });
+    await store.changeLocalStore(data => { data.menu = { mainCategories: [], categories: [], items: [] }; });
     expect(await actions.menuCommandAction({ type: "import" })).toMatchObject({ ok: true });
     expect((await repository.adminMenu()).items).toHaveLength(194);
     expect((await repository.publicMenu()).items).toHaveLength(188);

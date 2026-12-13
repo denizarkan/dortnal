@@ -35,14 +35,31 @@ export const events = dortnal.table("events", {
   check("event_type", sql`${table.eventType} in ('longNights', 'filmTherapy', 'karaoke', 'longTable', 'liveMusic', 'special')`),
 ]);
 
+export const menuMainCategories = dortnal.table("menu_main_categories", {
+  id: uuid("id").defaultRandom().primaryKey(), group: text("group").$type<"food" | "drinks">().notNull(),
+  nameTr: text("name_tr").notNull(), nameEn: text("name_en").notNull(),
+  imageUrl: text("image_url").notNull().default(""),
+  visible: boolean("visible").notNull().default(true), sortOrder: integer("sort_order").notNull(), version: integer("version").notNull().default(1),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(), updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+}, table => [
+  check("menu_main_category_group", sql`${table.group} in ('food', 'drinks')`),
+  check("menu_main_category_names", sql`length(trim(${table.nameTr})) between 1 and 180 and length(trim(${table.nameEn})) between 1 and 180`),
+  check("menu_main_category_image", sql`length(${table.imageUrl}) <= 2048`),
+]);
+
 export const menuCategories = dortnal.table("menu_categories", {
   id: uuid("id").defaultRandom().primaryKey(), group: text("group").$type<"food" | "drinks">().notNull(),
+  mainCategoryId: uuid("main_category_id").references(() => menuMainCategories.id, { onDelete: "restrict" }),
   nameTr: text("name_tr").notNull(), nameEn: text("name_en").notNull(),
   descriptionTr: text("description_tr").notNull().default(""), descriptionEn: text("description_en").notNull().default(""),
   noteTr: text("note_tr").notNull().default(""), noteEn: text("note_en").notNull().default(""),
   visible: boolean("visible").notNull().default(true), sortOrder: integer("sort_order").notNull(), version: integer("version").notNull().default(1),
   createdAt: timestamp("created_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(), updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
-}, table => [check("menu_category_group", sql`${table.group} in ('food', 'drinks')`), check("menu_category_names", sql`length(trim(${table.nameTr})) between 1 and 180 and length(trim(${table.nameEn})) between 1 and 180`)]);
+}, table => [
+  index("menu_categories_main_category_idx").on(table.mainCategoryId, table.sortOrder),
+  check("menu_category_group", sql`${table.group} in ('food', 'drinks')`),
+  check("menu_category_names", sql`length(trim(${table.nameTr})) between 1 and 180 and length(trim(${table.nameEn})) between 1 and 180`),
+]);
 
 export const menuItems = dortnal.table("menu_items", {
   id: uuid("id").defaultRandom().primaryKey(), categoryId: uuid("category_id").notNull().references(() => menuCategories.id, { onDelete: "restrict" }),

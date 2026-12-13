@@ -129,7 +129,7 @@ describe("menu mutations", () => {
     expect(applyMenuMutation(empty, { type: "delete", entity: "category", id, version: 1 }, now, id).categories).toHaveLength(menu.categories.length);
   });
   it("imports only into an empty menu, so import cannot overwrite admin changes", () => {
-    expect(applyMenuMutation({ categories: [], items: [] }, { type: "import" }, now, id).items).toHaveLength(194);
+    expect(applyMenuMutation({ mainCategories: [], categories: [], items: [] }, { type: "import" }, now, id).items).toHaveLength(194);
     expect(() => applyMenuMutation(createSourceMenu(), { type: "import" }, now, id)).toThrow("notEmpty");
   });
 });

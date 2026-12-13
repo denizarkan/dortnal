@@ -30,7 +30,7 @@
   --border-divider: #ded0bf;
   --surface-media-control: rgba(13,20,16,.2);
   --surface-media-control-hover: rgba(245,239,229,.15);
-  --border-media-control: rgba(245,239,229,.48);
+  --border-media-control: rgba(255,255,255,1);
   --shadow-elevated: rgba(0,0,0,.22);
   --shadow-text: #0008;
   --shadow-button: rgba(0,0,0,.18);

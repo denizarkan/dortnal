@@ -10,17 +10,6 @@ import { formatPrice } from "@/lib/events/model";
 import styles from "./menu.module.css";
 import { DrinkTable } from "./drink-table";
 
-const categoryPhotos: Partial<Record<string, string>> = {
-  "Soğuk Mezeler": "/assets/images/dortnal_food_07.avif",
-  "Eşlikçiler": "/assets/images/dortnal_food_08.avif",
-  "Atıştırmalık": "/assets/images/dortnal_food_01.avif",
-  "Ara Sıcak": "/assets/images/dortnal_food_09.avif",
-  "Odun Ateşinde": "/assets/images/dortnal_food_02.avif",
-  "Taş Fırında Pizza": "/assets/images/dortnal_food_03.avif",
-  "Tatlı & Meyve": "/assets/images/dortnal_food_10.png",
-  "Kült Kokteyller": "/assets/images/dortnal_main_14.avif",
-};
-
 export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string }) {
   const t = useTranslations("Menu");
   const [group, setGroup] = useState<"food" | "drinks">("food");
@@ -50,8 +39,8 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
   const categoryItems = (categoryId: string) => menu.items.filter(item => item.categoryId === categoryId && `${menuText(item, locale).name} ${menuText(item, locale).description}`.toLocaleLowerCase(locale).includes(query.toLocaleLowerCase(locale)));
   const visibleCategories = menu.categories.filter(category => categoryItems(category.id).length);
   const sections = {
-    food: createMenuSections(visibleCategories, "food", locale),
-    drinks: createMenuSections(visibleCategories, "drinks", locale),
+    food: createMenuSections(visibleCategories, "food", locale, menu.mainCategories),
+    drinks: createMenuSections(visibleCategories, "drinks", locale, menu.mainCategories),
   };
   const navigationItems = sections[group];
   const activeSection = navigationItems.find(entry => entry.id === selectedSection)?.id ?? navigationItems[0]?.id;
@@ -161,16 +150,15 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
     };
   }, [group, query, menu, locale]);
   const options = (prices: PriceOption[], extra = false) => <dl className={styles.prices}>{prices.map((option, index) => <div key={index}><dt>{locale === "en" ? option.labelEn : option.labelTr}</dt><dd>{extra ? "+" : ""}{formatPrice(option.priceKurus, locale)}</dd></div>)}</dl>;
-  function renderCategoryPhoto(category: MenuCategory) {
-    if (query.trim()) return null;
-    const categoryPhoto = categoryPhotos[category.nameTr];
-    if (!categoryPhoto) return null;
+  function renderSectionPhoto(imageUrl: string | undefined, name: string) {
+    if (query.trim() || !imageUrl) return null;
     return <figure className={styles.categoryPhoto}>
       <Image
-        src={categoryPhoto}
-        alt={`${menuCategoryName(category, locale)} — Dörtnal`}
+        src={imageUrl}
+        alt={`${name} — Dörtnal`}
         fill
         sizes={siteContentImageSizes}
+        unoptimized={!imageUrl.startsWith("/assets/")}
       />
     </figure>;
   }
@@ -187,7 +175,6 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
     const ItemHeading = grouped ? "h4" : "h3";
     const isFood = category.group === "food";
     return <section id={`category-${category.id}`} aria-labelledby={headingId} className={styles.category} key={category.id}>
-      {!grouped && renderCategoryPhoto(category)}
       <header className={styles.categoryHeader}>
         <Heading id={headingId} lang={menuCategoryLanguage(category, locale)}>{name}</Heading>
         {description && <p>{description}</p>}
@@ -254,7 +241,7 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
           }
         }
         return <section id={entry.id} aria-labelledby={`${entry.id}-heading`} className={`${styles.category} ${styles.menuSection}`} key={entry.id}>
-          {entry.categories.map(renderCategoryPhoto).find(Boolean)}
+          {renderSectionPhoto(entry.imageUrl, entry.name)}
           <header className={styles.categoryHeader}>
             <h2 id={`${entry.id}-heading`} lang={entry.language}>{entry.name}</h2>
             {entry.categories.map(category => {

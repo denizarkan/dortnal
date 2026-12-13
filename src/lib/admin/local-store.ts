@@ -4,7 +4,7 @@ import path from "node:path";
 import { randomBytes, scryptSync, timingSafeEqual, createHash } from "node:crypto";
 import { normalizeEventRecord, type EventRecord, type LegacyEventRecord } from "../events/model";
 import { adminMode } from "./mode";
-import type { MenuState } from "../menu/model";
+import { normalizeMenuState, type MenuState } from "../menu/model";
 import type { HeroMediaRecord } from "../hero/model";
 import { adminEmailSchema, sendLocalRecoveryEmail } from "./email";
 type LocalStore = {
@@ -21,7 +21,11 @@ type LocalStore = {
 };
 type LegacyLocalStore = Omit<LocalStore, "events" | "menu"> & {
   events: LegacyEventRecord[];
-  menu?: { categories: MenuState["categories"]; items: (MenuState["items"][number] & { imageUrl?: string })[] };
+  menu?: {
+    mainCategories?: MenuState["mainCategories"];
+    categories: (Omit<MenuState["categories"][number], "mainCategoryId"> & { mainCategoryId?: string | null })[];
+    items: (MenuState["items"][number] & { imageUrl?: string })[];
+  };
 };
 // Optional isolated namespace for automated local verification; never leaves .local/.
 const namespace = process.env.DORTNAL_LOCAL_NAMESPACE ?? "";
@@ -35,7 +39,7 @@ export async function readLocalStore(): Promise<LocalStore> {
   try {
     const store = JSON.parse(await readFile(path.join(localDir, "events.json"), "utf8")) as LegacyLocalStore;
     store.menu?.items.forEach(item => { delete item.imageUrl; });
-    return { ...store, events: store.events.map(normalizeEventRecord) };
+    return { ...store, menu: store.menu ? normalizeMenuState(store.menu) : undefined, events: store.events.map(normalizeEventRecord) };
   }
   catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return { events: [] }; throw error; }
 }

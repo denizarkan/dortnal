@@ -16,7 +16,7 @@ const readHosted = unstable_cache(() => withReadDatabase(async (db): Promise<Men
   mainCategories: await db.select().from(menuMainCategories),
   categories: await db.select().from(menuCategories),
   items: await db.select().from(menuItems),
-})), ["menu-v3"], { tags: ["menu"], revalidate: 60 });
+})), ["menu-v4"], { tags: ["menu"], revalidate: 60 });
 export async function publicMenu() {
   await connection();
   const mode = adminMode();

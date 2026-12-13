@@ -38,6 +38,7 @@ export const events = dortnal.table("events", {
 export const menuMainCategories = dortnal.table("menu_main_categories", {
   id: uuid("id").defaultRandom().primaryKey(), group: text("group").$type<"food" | "drinks">().notNull(),
   nameTr: text("name_tr").notNull(), nameEn: text("name_en").notNull(),
+  descriptionTr: text("description_tr").notNull().default(""), descriptionEn: text("description_en").notNull().default(""),
   imageUrl: text("image_url").notNull().default(""),
   visible: boolean("visible").notNull().default(true), sortOrder: integer("sort_order").notNull(), version: integer("version").notNull().default(1),
   createdAt: timestamp("created_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(), updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),

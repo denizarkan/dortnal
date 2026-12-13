@@ -25,6 +25,7 @@ export function menuCategoryLanguage(category: MenuCategory, locale: string) {
 export type MenuSection = {
   id: string;
   name: string;
+  description?: string;
   language: "tr" | "en";
   categories: MenuCategory[];
   grouped: boolean;
@@ -58,6 +59,7 @@ export function createMenuSections(
       sections.push({
         id: `category-group-${defaultMeta?.slug ?? mc.id}`,
         name: locale === "en" ? mc.nameEn : mc.nameTr,
+        description: locale === "en" ? mc.descriptionEn : mc.descriptionTr,
         language: locale === "en" || defaultMeta?.englishTitle ? "en" : "tr",
         categories: members,
         grouped: true,

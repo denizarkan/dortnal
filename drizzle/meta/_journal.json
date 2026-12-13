@@ -92,6 +92,13 @@
       "when": 1797169700000,
       "tag": "0012_menu_main_categories",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797186950000,
+      "tag": "0013_menu_main_category_descriptions",
+      "breakpoints": true
     }
   ]
 }

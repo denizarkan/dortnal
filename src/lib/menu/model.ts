@@ -15,6 +15,8 @@ export const mainCategoryInputSchema = z.object({
   group: menuGroup,
   nameTr: name,
   nameEn: name,
+  descriptionTr: description.default(""),
+  descriptionEn: description.default(""),
   imageUrl: z.string().trim().max(2048).refine(isMainCategoryImageUrl).default(""),
   visible: z.boolean(),
 });
@@ -70,6 +72,8 @@ export function createDefaultMainCategories(createdAt = "2026-10-19T00:00:00.000
     group: entry.group,
     nameTr: entry.nameTr,
     nameEn: entry.nameEn,
+    descriptionTr: "",
+    descriptionEn: "",
     imageUrl: entry.imageUrl,
     visible: true,
     sortOrder: counters[entry.group]++,
@@ -79,27 +83,46 @@ export function createDefaultMainCategories(createdAt = "2026-10-19T00:00:00.000
   }));
 }
 
-export function normalizeMenuState(menu: { mainCategories?: MenuMainCategory[]; categories: (Omit<MenuCategory, "mainCategoryId"> & { mainCategoryId?: string | null })[]; items: MenuItem[] }): MenuState {
-  if (Array.isArray(menu.mainCategories)) {
+function collectDistinctDescriptions(categories: { descriptionTr: string; descriptionEn: string }[], field: "descriptionTr" | "descriptionEn") {
+  const seen = new Set<string>();
+  const parts: string[] = [];
+  for (const category of categories) {
+    const value = category[field].trim();
+    const key = value.replace(/\s+/g, " ");
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    parts.push(value);
+  }
+  return parts.join("\n\n");
+}
+
+export function normalizeMenuState(menu: {
+  mainCategories?: (Omit<MenuMainCategory, "descriptionTr" | "descriptionEn"> & { descriptionTr?: string; descriptionEn?: string })[];
+  categories: (Omit<MenuCategory, "mainCategoryId"> & { mainCategoryId?: string | null })[];
+  items: MenuItem[];
+}): MenuState {
+  const categories = menu.categories.map(category => ({
+    ...category,
+    mainCategoryId: category.mainCategoryId !== undefined
+      ? category.mainCategoryId
+      : (!Array.isArray(menu.mainCategories) ? defaultMainCategoryForCategoryName(category.group, category.nameTr) : null),
+  }));
+  const rawMainCategories = Array.isArray(menu.mainCategories)
+    ? menu.mainCategories
+    : (!menu.categories.length && !menu.items.length ? [] : createDefaultMainCategories());
+
+  const mainCategories: MenuMainCategory[] = rawMainCategories.map(mc => {
+    const linked = categories
+      .filter(category => category.mainCategoryId === mc.id)
+      .sort((a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id));
     return {
-      mainCategories: menu.mainCategories,
-      categories: menu.categories.map(category => ({ ...category, mainCategoryId: category.mainCategoryId ?? null })),
-      items: menu.items,
+      ...mc,
+      descriptionTr: mc.descriptionTr !== undefined ? mc.descriptionTr : collectDistinctDescriptions(linked, "descriptionTr"),
+      descriptionEn: mc.descriptionEn !== undefined ? mc.descriptionEn : collectDistinctDescriptions(linked, "descriptionEn"),
     };
-  }
-  if (!menu.categories.length && !menu.items.length) {
-    return { mainCategories: [], categories: [], items: [] };
-  }
-  return {
-    mainCategories: createDefaultMainCategories(),
-    categories: menu.categories.map(category => ({
-      ...category,
-      mainCategoryId: category.mainCategoryId !== undefined
-        ? category.mainCategoryId
-        : defaultMainCategoryForCategoryName(category.group, category.nameTr),
-    })),
-    items: menu.items,
-  };
+  });
+
+  return { mainCategories, categories, items: menu.items };
 }
 
 export function publicMenuState(menu: MenuState): MenuState {

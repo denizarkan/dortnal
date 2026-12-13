@@ -244,13 +244,15 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
           {renderSectionPhoto(entry.imageUrl, entry.name)}
           <header className={styles.categoryHeader}>
             <h2 id={`${entry.id}-heading`} lang={entry.language}>{entry.name}</h2>
-            {entry.categories.map(category => {
-              const { description } = menuText(category, locale);
-              const key = description.trim().replace(/\s+/g, " ");
-              if (!key || shownDescriptions.has(key)) return null;
-              shownDescriptions.add(key);
-              return <p key={category.id}>{description}</p>;
-            })}
+            {entry.description !== undefined
+              ? (entry.description.trim() ? entry.description.split(/\n{2,}/).map((paragraph, index) => <p key={index}>{paragraph}</p>) : null)
+              : entry.categories.map(category => {
+                  const { description } = menuText(category, locale);
+                  const key = description.trim().replace(/\s+/g, " ");
+                  if (!key || shownDescriptions.has(key)) return null;
+                  shownDescriptions.add(key);
+                  return <p key={category.id}>{description}</p>;
+                })}
           </header>
           {entry.categories.map(category => renderCategory(category, true, !entry.notesAtEnd))}
           {[...sectionNotes].map(([key, note]) => <p className={styles.categoryNote} key={key}>{note}</p>)}

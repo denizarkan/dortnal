@@ -254,6 +254,8 @@ function MainCategoryEditor({ record, pending, submit, close, feedback }: { reco
       group: fields.get("group"),
       nameTr: fields.get("nameTr"),
       nameEn: fields.get("nameEn"),
+      descriptionTr: fields.get("descriptionTr"),
+      descriptionEn: fields.get("descriptionEn"),
       imageUrl,
       visible: fields.get("visible") === "on",
     }));
@@ -280,6 +282,10 @@ function MainCategoryEditor({ record, pending, submit, close, feedback }: { reco
                 <label className={base.field}>
                   {language === "Tr" ? t("mainCategoryName") : english("mainCategoryName")}
                   <input required maxLength={180} name={`name${language}`} defaultValue={record?.[`name${language}`] ?? ""} />
+                </label>
+                <label className={base.field}>
+                  {language === "Tr" ? t("description") : english("description")}
+                  <textarea maxLength={5000} name={`description${language}`} defaultValue={record?.[`description${language}`] ?? ""} />
                 </label>
               </div>
             ))}
@@ -321,7 +327,9 @@ function CategoryEditor({ record, mainCategories, pending, submit, close, feedba
     const selectedMainId = data.get("mainCategoryId");
     void submit(() => saveMenuCategoryAction({
       ...(record ? { id: record.id, version: record.version } : {}),
-      ...Object.fromEntries(["nameTr", "nameEn", "descriptionTr", "descriptionEn", "noteTr", "noteEn", "group"].map(key => [key, data.get(key)])),
+      ...Object.fromEntries(["nameTr", "nameEn", "noteTr", "noteEn", "group"].map(key => [key, data.get(key)])),
+      descriptionTr: record?.descriptionTr ?? "",
+      descriptionEn: record?.descriptionEn ?? "",
       mainCategoryId: typeof selectedMainId === "string" && selectedMainId ? selectedMainId : null,
       visible: data.get("visible") === "on",
     }), true);
@@ -346,7 +354,7 @@ function CategoryEditor({ record, mainCategories, pending, submit, close, feedba
           </select>
         </label>
       </div>
-      <div className={base.languageColumns}>{(["Tr", "En"] as const).map(language => <div key={language} lang={language === "Tr" ? "tr" : "en"}><p className={base.languageLabel}>{language === "Tr" ? "Türkçe" : "English"}</p><label className={base.field}>{language === "Tr" ? t("categoryName") : english("categoryName")}<input required maxLength={180} name={`name${language}`} defaultValue={record?.[`name${language}`] ?? ""} /></label><label className={base.field}>{language === "Tr" ? t("description") : english("description")}<textarea maxLength={5000} name={`description${language}`} defaultValue={record?.[`description${language}`] ?? ""} /></label><label className={base.field}>{language === "Tr" ? t("note") : english("note")}<textarea maxLength={5000} name={`note${language}`} defaultValue={record?.[`note${language}`] ?? ""} /></label></div>)}</div>
+      <div className={base.languageColumns}>{(["Tr", "En"] as const).map(language => <div key={language} lang={language === "Tr" ? "tr" : "en"}><p className={base.languageLabel}>{language === "Tr" ? "Türkçe" : "English"}</p><label className={base.field}>{language === "Tr" ? t("categoryName") : english("categoryName")}<input required maxLength={180} name={`name${language}`} defaultValue={record?.[`name${language}`] ?? ""} /></label><label className={base.field}>{language === "Tr" ? t("note") : english("note")}<textarea maxLength={5000} name={`note${language}`} defaultValue={record?.[`note${language}`] ?? ""} /></label></div>)}</div>
       <label className={base.checkbox}><input type="checkbox" name="visible" defaultChecked={record?.visible ?? true} />{t("visible")}</label>
     </div>
   </EditorFrame>;

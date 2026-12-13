@@ -177,7 +177,7 @@
 .categoryPhoto {
   position: relative;
   margin: 0 0 clamp(22px, 3vw, 42px);
-  aspect-ratio: 4;
+  aspect-ratio: 2;
   background: var(--surface-subtle);
   overflow: hidden;
 }
@@ -502,7 +502,7 @@
   .drinkTableWrap { display: none; }
   .drinkList { display: block; }
   .categoryPhoto {
-    aspect-ratio: 1.65;
+    aspect-ratio: 1.5;
   }
 
   .foodGrid {

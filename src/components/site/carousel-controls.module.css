@@ -27,15 +27,10 @@
   transition: transform 220ms cubic-bezier(.22, 1, .36, 1);
 }
 @media (hover: hover) {
-  .carouselControls button:not(:disabled):hover { transform: translateY(-2.5px) scaleX(1.09); }
-  .carouselControls:has(button:not(:disabled):hover) .carouselDiamond { transform: translate(-50%, -50%) scale(1.14); }
+  .carouselControls button:not(:disabled):hover { transform: translateX(3px); }
 }
 .carouselControls button:not(:disabled):active {
-  transform: translateY(2px) scaleX(1.02);
-  transition-duration: 90ms;
-}
-.carouselControls:has(button:not(:disabled):active) .carouselDiamond {
-  transform: translate(-50%, -50%) scale(0.92);
+  transform: translateX(-3px);
   transition-duration: 90ms;
 }
 .carouselControls button:disabled { opacity: .5; cursor: default; }

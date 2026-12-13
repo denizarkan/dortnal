@@ -92,7 +92,7 @@
   margin: 0 0 6px;
   font-weight: 700;
   text-transform: uppercase;
-  font-size: calc(var(--type-size-subheading) * 1.5);
+  font-size: calc(var(--type-size-subheading) * 0.75);
 }
 
 .admission p { 
@@ -134,6 +134,11 @@
   font-weight: 500;
   text-transform: uppercase;
   color: var(--wine);
+}
+
+.actions .primaryAction svg {
+  width: 1.05em;
+  height: 1.05em;
 }
 
 .actions .primaryAction:hover { text-decoration: underline; }

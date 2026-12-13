@@ -23,12 +23,14 @@ function optimizeStaticAsset(src: string, alt: string, width?: number, height?: 
 export function EventPoster({ src, alt, width, height, video = isVideoPoster(src), thumbnail = false, fallbackPoster }: {
   src: string; alt: string; width?: number; height?: number; video?: boolean; thumbnail?: boolean; fallbackPoster?: string;
 }) {
+  const generatedPoster = video ? (videoPosters as Record<string, string>)[src] : undefined;
   const poster = video
-    ? (videoPosters as Record<string, string>)[src] ?? (fallbackPoster ? optimizeStaticAsset(fallbackPoster, "", width, height).src : undefined)
+    ? generatedPoster ?? (fallbackPoster ? optimizeStaticAsset(fallbackPoster, "", width, height).src : undefined)
     : undefined;
 
   if (video && !thumbnail) {
-    return <video src={src} poster={poster} width={width} height={height} controls muted playsInline preload="none" aria-label={alt}>{alt}</video>;
+    const videoSrc = !generatedPoster && !src.includes("#") ? `${src}#t=0.001` : src;
+    return <video src={videoSrc} poster={generatedPoster} width={width} height={height} controls playsInline preload="metadata" aria-label={alt}>{alt}</video>;
   }
 
   const resolved = video

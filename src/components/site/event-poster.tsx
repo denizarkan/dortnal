@@ -36,7 +36,11 @@ export function EventPoster({ src, alt, width, height, video = isVideoPoster(src
   const resolved = video
     ? (poster ? optimizeStaticAsset(poster, "", width, height) : undefined)
     : optimizeStaticAsset(src, alt, width, height);
-  if (!resolved) return null;
+  if (!resolved) {
+    if (!video) return null;
+    const videoSrc = !src.includes("#") ? `${src}#t=0.001` : src;
+    return <video src={videoSrc} width={width ?? 640} height={height ?? 1138} muted playsInline preload="metadata" aria-hidden="true" />;
+  }
   // Uploaded media can be served from local API routes, blob previews, or Cloudflare R2.
   // Static assets under /assets/ use native Next.js / Cloudflare Images optimization via getImageProps().
   // eslint-disable-next-line @next/next/no-img-element

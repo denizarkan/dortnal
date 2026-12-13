@@ -477,6 +477,11 @@
   color: var(--admin-text-paused);
 }
 
+.badge[data-past="true"] {
+  background: color-mix(in srgb, var(--admin-text-error) 10%, var(--admin-surface-panel));
+  color: var(--admin-text-error);
+}
+
 .statusCell {
   display: flex;
   flex-direction: column;
@@ -1555,22 +1560,38 @@
 
   .eventRow {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px;
+    gap: 8px 12px;
     padding: 16px 14px;
     min-height: auto;
     align-items: start;
   }
 
+  .eventRow:has(.eventIdentity :is(img, video)) {
+    grid-template-columns: 92px minmax(0, 1fr) auto;
+  }
+
   .eventIdentity {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    gap: 12px;
+    display: contents;
   }
 
   .eventIdentity img,
   .eventIdentity video {
-    width: 48px;
-    height: 64px;
+    grid-column: 1;
+    grid-row: 1 / 4;
+    width: 92px;
+    height: 124px;
+    border-radius: 5px;
+    align-self: stretch;
+  }
+
+  .eventIdentity > div {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .eventRow:has(.eventIdentity :is(img, video)) .eventIdentity > div {
+    grid-column: 2 / 4;
   }
 
   .eventTitle {
@@ -1585,6 +1606,10 @@
     gap: 2px;
   }
 
+  .eventRow:has(.eventIdentity :is(img, video)) .rowDate {
+    grid-column: 2 / 4;
+  }
+
   .statusCell {
     grid-column: 1;
     grid-row: 3;
@@ -1592,7 +1617,12 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    align-self: end;
+    gap: 8px;
+  }
+
+  .eventRow:has(.eventIdentity :is(img, video)) .statusCell {
+    grid-column: 2;
   }
 
   .badge {
@@ -1605,8 +1635,18 @@
     grid-row: 3;
     flex-direction: row;
     align-items: center;
-    gap: 6px;
+    align-self: end;
+    gap: 2px;
     justify-self: end;
+  }
+
+  .eventRow:has(.eventIdentity :is(img, video)) .rowActions {
+    grid-column: 3;
+  }
+
+  .rowActions .iconButton {
+    width: 38px;
+    height: 38px;
   }
 
   .iconButton {

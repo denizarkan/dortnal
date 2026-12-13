@@ -31,17 +31,27 @@
   z-index: 2;
   min-width: 0;
 }
-.courtyardStack { --courtyard-peek: clamp(18px, 1.8vw, 28px); position: relative; aspect-ratio: 1; }
+.courtyardStack {
+  --courtyard-peek: clamp(18px, 1.8vw, 28px);
+  position: relative;
+  aspect-ratio: 1;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.courtyardStack[data-dragging="true"] { cursor: grabbing; }
 .courtyardCard {
   position: absolute;
   top: 50%;
   translate: 0 -50%;
   aspect-ratio: 1;
   overflow: hidden;
-  transition: right 520ms ease, width 520ms ease, opacity 420ms ease;
+  transition: right 520ms ease, width 520ms ease, opacity 420ms ease, translate 320ms cubic-bezier(.22, 1, .36, 1);
 }
-.courtyardCard img { object-fit: cover; }
-.courtyardCard[data-depth="0"] { right: 0; width: 100%; opacity: 1; z-index: 4; }
+.courtyardCard img { object-fit: cover; pointer-events: none; }
+.courtyardCard[data-depth="0"] { right: 0; width: 100%; opacity: 1; z-index: 4; translate: var(--drag-x, 0px) -50%; }
+.courtyardStack[data-dragging="true"] .courtyardCard[data-depth="0"] { transition: none; }
 .courtyardCard[data-depth="1"] { right: calc(-1 * var(--courtyard-peek)); width: 92%; opacity: .50; z-index: 3; }
 .courtyardCard[data-depth="2"] { right: calc(-2 * var(--courtyard-peek)); width: 84%; opacity: .25; z-index: 2; }
 .courtyardCard[data-depth="3"] { right: calc(-3 * var(--courtyard-peek)); width: 76%; opacity: .12; z-index: 1; }

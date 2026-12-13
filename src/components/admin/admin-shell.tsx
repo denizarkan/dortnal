@@ -13,7 +13,6 @@ export function AdminShell({ children, locale, mode, signedIn = true }: { childr
   const pathname = usePathname();
   const menuActive = pathname.includes("/admin/menu");
   const heroActive = pathname.includes("/admin/hero");
-  const sectionTitle = menuActive ? "menu" : heroActive ? "hero" : "events";
   return <div className={styles.shell}>
     <aside className={styles.sidebar}>
       <Link href={adminUrl(locale)} className={styles.brand} aria-label={t("panel")}>dörtnal<span>{t("panel")}</span></Link>
@@ -26,7 +25,6 @@ export function AdminShell({ children, locale, mode, signedIn = true }: { childr
     </aside>
     <div className={styles.workspace}>
       <header className={styles.topbar}>
-        <span>{t(sectionTitle)}</span>
         <div className={styles.topActions}>
           <Link href="/" target="_blank" className={styles.textLink}>{t("viewSite")}<ArrowUpRight size={16} /></Link>
           {signedIn && <form action={signOutAction.bind(null, locale)}><button className={styles.iconButton} title={t("signOut")} aria-label={t("signOut")}><LogOut size={18} /></button></form>}

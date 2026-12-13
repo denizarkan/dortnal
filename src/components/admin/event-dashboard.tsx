@@ -3,8 +3,8 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, CalendarDays, Plus, Repeat2, Search, Trash2, Pencil } from "lucide-react";
-import { adminUrl, eventText, formatEventDate, nextOccurrence, upcomingEvents, type EventRecord, type EventResult } from "@/lib/events/model";
+import { CalendarDays, Plus, Search, Trash2, Pencil } from "lucide-react";
+import { adminUrl, eventText, formatEventDate, nextOccurrence, type EventRecord, type EventResult } from "@/lib/events/model";
 import { deleteEventAction, toggleRecurringAction } from "@/lib/events/actions";
 import styles from "./admin.module.css";
 import { EventPoster } from "@/components/site/event-poster";
@@ -21,8 +21,6 @@ export function EventDashboard({ events, locale, now, saved }: { events: EventRe
   const [deleting, setDeleting] = useState<EventRecord | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const current = new Date(now);
-  const next = upcomingEvents(events, current, 1)[0];
-  const upcoming = events.filter(event => nextOccurrence(event, current));
   const visible = events.filter(event => {
     if (![event.titleTr, event.descriptionTr].some(value => value.toLocaleLowerCase(locale).includes(search.toLocaleLowerCase(locale)))) return false;
     if (filter === "weekly") return event.weekly;
@@ -37,19 +35,11 @@ export function EventDashboard({ events, locale, now, saved }: { events: EventRe
     setError(""); setMessage(success); router.refresh();
   }
   return <>
-    <div className={styles.pageHeading}><div><h1>{t("events")}</h1><p>{t("intro")}</p></div><Link href={adminUrl(locale, "/events/new")} className={styles.primary}><Plus size={18} />{t("newEvent")}</Link></div>
-    <div className={styles.summary}>
-      <section className={styles.nextCard}>
-        <div><p className={styles.eyebrow}>{t("nextEvent")}</p><h2>{next ? eventText(next.event).title : t("noNext")}</h2>{next && <p>{formatEventDate(next.start, locale)} · {next.event.startTime}</p>}<small>{t("nextHint")}</small></div>
-        <ArrowUpRight size={28} aria-hidden="true" />
-      </section>
-      <div className={styles.stat}><CalendarDays size={21} /><strong>{upcoming.length.toString().padStart(2, "0")}</strong><span>{t("upcoming")}</span></div>
-      <div className={styles.stat}><Repeat2 size={21} /><strong>{events.filter(event => event.weekly && event.recurrenceEnabled).length.toString().padStart(2, "0")}</strong><span>{t("weekly")}</span></div>
-    </div>
+    <div className={`${styles.pageHeading} ${styles.pageHeadingEnd}`}><Link href={adminUrl(locale, "/events/new")} className={`${styles.primary} ${styles.addAction}`}><Plus size={24} strokeWidth={2.25} aria-hidden="true" />{t("newEvent")}</Link></div>
     <div aria-live="polite">{message && <p className={styles.success}>{message}</p>}{error && <p role="alert" className={styles.error}>{error} <Link href={adminUrl(locale, "/login")}>{t("signIn")}</Link></p>}</div>
     <section className={styles.listPanel}>
       <div className={styles.toolbar}><div className={styles.filters} aria-label={t("status")}>{(["all", "upcoming", "weekly", "paused", "past"] as Filter[]).map(item => <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{t(item)}</button>)}</div><label className={styles.search}><Search size={17} /><input aria-label={t("search")} placeholder={t("search")} value={search} onChange={event => setSearch(event.target.value)} /></label></div>
-      {!events.length ? <div className={styles.empty}><CalendarDays size={36} strokeWidth={1} /><h2>{t("emptyTitle")}</h2><p>{t("emptyBody")}</p><Link href={adminUrl(locale, "/events/new")} className={styles.primary}><Plus size={18} />{t("newEvent")}</Link></div> : !visible.length ? <p className={styles.empty}>{t("noResults")}</p> : <div className={styles.eventList}>
+      {!events.length ? <div className={styles.empty}><CalendarDays size={36} strokeWidth={1} /><h2>{t("emptyTitle")}</h2><p>{t("emptyBody")}</p><Link href={adminUrl(locale, "/events/new")} className={`${styles.primary} ${styles.addAction}`}><Plus size={24} strokeWidth={2.25} aria-hidden="true" />{t("newEvent")}</Link></div> : !visible.length ? <p className={styles.empty}>{t("noResults")}</p> : <div className={styles.eventList}>
         <div className={styles.tableHead}><span>{t("event")}</span><span>{t("schedule")}</span><span>{t("status")}</span><span>{t("actions")}</span></div>
         {visible.map(event => {
           const occurrence = nextOccurrence(event, current);

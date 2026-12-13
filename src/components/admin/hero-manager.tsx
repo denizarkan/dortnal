@@ -112,14 +112,6 @@ export function HeroManager({ initialItems }: { initialItems: HeroMediaRecord[] 
 
   return (
     <div className={styles.manager}>
-      <div className={admin.pageHeading}>
-        <div>
-          <p className={admin.eyebrow}>{t("eyebrow")}</p>
-          <h1>{t("title")}</h1>
-          <p>{t("intro")}</p>
-        </div>
-      </div>
-
       {notice && <p className={admin.success} role="status">{notice}</p>}
       {error && <p className={admin.error} role="alert">{error}</p>}
 

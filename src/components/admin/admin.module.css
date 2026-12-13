@@ -131,7 +131,7 @@
   border-bottom: 1px solid var(--admin-border);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   padding: 0 42px;
   color: var(--admin-text-muted);
@@ -223,6 +223,15 @@
 
 .primary:hover {
   background: color-mix(in srgb, var(--admin-accent) 92%, var(--admin-surface-panel));
+}
+
+.addAction {
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.pageHeadingEnd {
+  justify-content: flex-end;
 }
 
 .secondary {
@@ -425,7 +434,7 @@
 
 .eventTitle {
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 
@@ -1425,6 +1434,11 @@
 
   .pageHeading > .primary {
     width: 100%;
+  }
+
+  .addAction svg {
+    width: 20px;
+    height: 20px;
   }
 
   .primary,

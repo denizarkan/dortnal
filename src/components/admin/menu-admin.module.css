@@ -3,11 +3,6 @@
   min-width: 0;
 }
 
-.addButton {
-  font-weight: 500;
-  text-transform: uppercase;
-}
-
 .tools {
   display: flex;
   align-items: center;
@@ -26,7 +21,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 160px 168px;
+  grid-template-columns: minmax(0, 1fr) auto 168px;
   gap: 20px;
   padding: 12px 24px;
   align-items: center;
@@ -214,7 +209,7 @@
   }
 
   .row {
-    grid-template-columns: minmax(0, 1fr) minmax(125px, auto) 168px;
+    grid-template-columns: minmax(0, 1fr) auto 168px;
     gap: 12px;
   }
 }
@@ -249,14 +244,17 @@
 
 @media (max-width: 800px) {
   .tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
-    flex-wrap: wrap;
     gap: 10px;
   }
 
-  .tools > * {
+  .tools select,
+  .tools > label {
     width: 100%;
     max-width: none;
+    min-width: 0;
   }
 
   .tools select {
@@ -304,9 +302,18 @@
 }
 
 @media (max-width: 650px) {
-  .addButton svg {
-    width: 20px;
-    height: 20px;
+  .tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .tabs button {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    padding: 8px 6px;
+    text-align: center;
   }
 
   .row {

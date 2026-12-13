@@ -78,7 +78,7 @@ export function MenuManager({ initialMenu }: { initialMenu: MenuState }) {
       <div><h1>{t("totalItems", { count: menu.items.length })}</h1></div>
       <button
         type="button"
-        className={`${base.primary} ${styles.addButton}`}
+        className={`${base.primary} ${base.addAction}`}
         onClick={() => open(tab === "mainCategory" ? { entity: "mainCategory" } : tab === "category" ? { entity: "category" } : { entity: "item" })}
         disabled={pending || (tab === "item" && !categories.length)}
       >
@@ -89,7 +89,7 @@ export function MenuManager({ initialMenu }: { initialMenu: MenuState }) {
     {feedback}
     <div className={base.listPanel}>
       <div className={base.toolbar}>
-        <div className={base.filters}>
+        <div className={`${base.filters} ${styles.tabs}`}>
           {(["item", "mainCategory", "category"] as const).map(entity => (
             <button key={entity} type="button" aria-pressed={tab === entity} onClick={() => { setTab(entity); setPage(1); }}>
               {t(entity === "item" ? "items" : entity === "mainCategory" ? "mainCategories" : "categories")}
@@ -126,8 +126,7 @@ export function MenuManager({ initialMenu }: { initialMenu: MenuState }) {
               <small className={styles.price}>{item.variants.map(option => `${option.labelTr ? `${option.labelTr}: ` : ""}${formatPrice(option.priceKurus, "tr")}`).join(" · ")}</small>
             </div>
             <div className={styles.visibility}>
-              <button type="button" role="switch" aria-checked={item.visible} aria-label={t("visibilityLabel", { name: item.nameTr })} className={base.switch} disabled={pending} onClick={() => command({ ...identity, type: "visibility", visible: !item.visible })}><span /></button>
-              <span>{t(item.visible ? "visibleStatus" : "hiddenStatus")}</span>
+              <button type="button" role="switch" aria-checked={item.visible} aria-label={t("visibilityLabel", { name: item.nameTr })} title={t(item.visible ? "visibleStatus" : "hiddenStatus")} className={base.switch} disabled={pending} onClick={() => command({ ...identity, type: "visibility", visible: !item.visible })}><span /></button>
             </div>
             <div className={styles.actions}>
               <button className={base.iconButton} title={t("moveUp")} aria-label={`${item.nameTr}: ${t("moveUp")}`} disabled={pending || index === 0} onClick={() => command({ ...identity, type: "move", direction: -1 })}><ArrowUp size={17} /></button>
@@ -155,8 +154,7 @@ export function MenuManager({ initialMenu }: { initialMenu: MenuState }) {
               </div>
             </div>
             <div className={styles.visibility}>
-              <button type="button" role="switch" aria-checked={mc.visible} aria-label={t("visibilityLabel", { name: mc.nameTr })} className={base.switch} disabled={pending} onClick={() => command({ ...identity, type: "visibility", visible: !mc.visible })}><span /></button>
-              <span>{t(mc.visible ? "visibleStatus" : "hiddenStatus")}</span>
+              <button type="button" role="switch" aria-checked={mc.visible} aria-label={t("visibilityLabel", { name: mc.nameTr })} title={t(mc.visible ? "visibleStatus" : "hiddenStatus")} className={base.switch} disabled={pending} onClick={() => command({ ...identity, type: "visibility", visible: !mc.visible })}><span /></button>
             </div>
             <div className={styles.actions}>
               <button className={base.iconButton} title={t("moveUp")} aria-label={`${mc.nameTr}: ${t("moveUp")}`} disabled={pending || index === 0} onClick={() => command({ ...identity, type: "move", direction: -1 })}><ArrowUp size={17} /></button>
@@ -177,8 +175,7 @@ export function MenuManager({ initialMenu }: { initialMenu: MenuState }) {
             <p>{`${parentMain ? `${parentMain.nameTr} · ` : ""}${t(category.group)} · ${t("count", { count: menu.items.filter(entry => entry.categoryId === category.id).length })}`}</p>
           </div>
           <div className={styles.visibility}>
-            <button type="button" role="switch" aria-checked={category.visible} aria-label={t("visibilityLabel", { name: category.nameTr })} className={base.switch} disabled={pending} onClick={() => command({ ...identity, type: "visibility", visible: !category.visible })}><span /></button>
-            <span>{t(category.visible ? "visibleStatus" : "hiddenStatus")}</span>
+            <button type="button" role="switch" aria-checked={category.visible} aria-label={t("visibilityLabel", { name: category.nameTr })} title={t(category.visible ? "visibleStatus" : "hiddenStatus")} className={base.switch} disabled={pending} onClick={() => command({ ...identity, type: "visibility", visible: !category.visible })}><span /></button>
           </div>
           <div className={styles.actions}>
             <button className={base.iconButton} title={t("moveUp")} aria-label={`${category.nameTr}: ${t("moveUp")}`} disabled={pending || index === 0} onClick={() => command({ ...identity, type: "move", direction: -1 })}><ArrowUp size={17} /></button>

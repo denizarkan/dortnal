@@ -179,7 +179,7 @@
     "local": "Saved on this computer",
     "hosted": "Connected to website",
     "localNote": "Events and posters are stored on this computer. We’ll transfer them when the website launches.",
-    "newEvent": "Add event",
+    "newEvent": "ADD EVENT",
     "editEvent": "Edit event",
     "back": "Back to events",
     "all": "All",

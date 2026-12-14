@@ -1,4 +1,5 @@
 import { ALLERGEN_BY_CODE, ALLERGEN_LIST, ALLERGEN_SECTIONS } from "@/lib/menu/allergens";
+import { AllergenIcon } from "./allergen-icons";
 import styles from "./allergen-guide.module.css";
 
 export function AllergenGuide({
@@ -20,8 +21,11 @@ export function AllergenGuide({
         <ol className={styles.legendGrid}>
           {ALLERGEN_LIST.map(entry => (
             <li key={entry.code} className={styles.legendItem}>
-              <span className={styles.codeBadge} aria-hidden="true">{entry.code}</span>
-              <span>{isEn ? entry.en : entry.tr}</span>
+              <span className={styles.legendVisual}>
+                <AllergenIcon code={entry.code} className={styles.legendIcon} />
+                <span className={styles.codeBadge} aria-hidden="true">{entry.code}</span>
+              </span>
+              <span className={styles.legendLabel}>{isEn ? entry.en : entry.tr}</span>
             </li>
           ))}
         </ol>

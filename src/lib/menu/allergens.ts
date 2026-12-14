@@ -120,8 +120,6 @@ export const ALLERGEN_SECTIONS: AllergenSection[] = [
     id: "tas-firinda-pizza",
     titleTr: "Taş Fırında Pizza",
     titleEn: "Stone-Oven Pizza",
-    noteTr: "Tüm pizzalar alerjen olarak Glüten (1) ve Süt Ürünü (4) içermektedir.",
-    noteEn: "All pizzas contain Gluten (1) and Dairy (4) as allergens.",
     items: [
       { nameTr: "Il Maestro E Margherita", caloriesTr: "800 kcal", allergens: [1, 4] },
       { nameTr: "La Dolce Vita", caloriesTr: "850 kcal", allergens: [1, 4] },

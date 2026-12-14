@@ -21,8 +21,8 @@
 
 .legendGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 28px;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -30,26 +30,52 @@
 
 .legendItem {
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
+  align-items: center;
   gap: 10px;
-  font-size: clamp(.9375rem, .88rem + .2vw, 1.0625rem);
-  line-height: 1.45;
-  color: var(--text-primary);
+  padding: 14px 12px;
+  background: var(--surface-content);
+  border: 1px solid var(--border-divider);
+  text-align: center;
+}
+
+.legendVisual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--sandpaper);
+  color: var(--wine);
+}
+
+.legendIcon {
+  width: 32px;
+  height: 32px;
 }
 
 .codeBadge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
   background: var(--wine);
   color: var(--text-inverse-strong);
-  font-size: .8125rem;
+  font-size: .75rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+.legendLabel {
+  font-size: clamp(.8125rem, .78rem + .15vw, .9375rem);
+  line-height: 1.35;
+  color: var(--text-primary);
 }
 
 .sections {
@@ -94,7 +120,7 @@
 
 .itemName {
   font-size: clamp(1rem, .92rem + .25vw, 1.1875rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
   color: var(--black);
   overflow-wrap: anywhere;
@@ -182,7 +208,22 @@
 
 @media (max-width: 650px) {
   .legendGrid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .legendItem {
+    padding: 12px 8px;
     gap: 8px;
+  }
+
+  .legendVisual {
+    width: 48px;
+    height: 48px;
+  }
+
+  .legendIcon {
+    width: 28px;
+    height: 28px;
   }
 }

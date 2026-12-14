@@ -558,12 +558,20 @@
     },
     "terms": {
       "title": "Terms of Use",
-      "informationHeading": "Menus, events and reservations",
-      "informationBody": "The site presents Dörtnal’s menu and event programme. Contact the business by telephone or email for current information and reservation requests. Reservation and cancellation conditions will be added after confirmation by the business.",
-      "contentHeading": "Content and imagery",
-      "contentBody": "Ownership and permission details for the site’s logo, photography, text and design will be explained in the final terms. Please contact Dörtnal with requests to reuse content.",
-      "externalHeading": "External links and scope",
-      "externalBody": "External services such as Instagram and maps have their own terms. The business’s legal details and the scope of these terms will be completed before final publication."
+      "scopeHeading": "Scope and operator",
+      "scopeBody": "This website is operated by {legalName} (“Dörtnal”), operating under the Dörtnal brand at Dere Sk. No. 20, Urla - İzmir, Türkiye. The site provides information about Dörtnal’s menu, event programme, venue, and contact channels. No direct online food ordering or payment processing takes place on this website. By accessing or using the site, you agree to these Terms of Use.",
+      "menuHeading": "Menu, pricing and allergen information",
+      "menuBody": "All prices displayed on the site are in Turkish lira (₺), and Dörtnal does not add service or cover charges to your bill. Stated weights reflect raw weight before cooking, and no pork or pork derivatives are used in any of our products. Menu items, seasonal availability, and prices may change without prior notice; in the event of any discrepancy, the current menu and prices at the venue prevail. The allergen and nutritional guide on the site is provided for information only; guests with allergies or dietary sensitivities must inform our staff before ordering. Under Turkish Law No. 4250 and applicable regulations, alcoholic beverages are not sold or served to anyone under 18 years of age.",
+      "reservationsHeading": "Reservations and event programme",
+      "reservationsBody": "Table reservation requests are made by telephone, WhatsApp, or email and become confirmed only upon confirmation by Dörtnal. Event dates, times, performers, seating arrangements, and admission details published on the site may be modified or cancelled due to operational requirements or force majeure. Where an event links to an external ticketing platform, ticket purchases, cancellations, and refunds are governed by that platform’s terms and applicable Turkish consumer protection law (Law No. 6502).",
+      "usageHeading": "Acceptable use and security",
+      "usageBody": "You may use the site only for lawful purposes and in good faith. Attempting unauthorized access to the site’s infrastructure, servers, or administration panel, using automated scraping tools to harvest content, introducing malicious code, or interfering with the site’s operation is prohibited.",
+      "contentHeading": "Intellectual property rights",
+      "contentBody": "The Dörtnal brand, logo, original illustrations, photographs, videos, menu copy, graphic designs, and software components on this site are owned by {legalName} or used under license, and are protected under Turkish Law No. 5846 on Intellectual and Artistic Works and Law No. 6769 on Industrial Property. No content may be copied, reproduced, modified, distributed, or used commercially without Dörtnal’s prior written consent. Press or reuse enquiries may be sent by email.",
+      "externalHeading": "External links and limitation of liability",
+      "externalBody": "The site may include links to external services such as WhatsApp, Instagram, Google Maps, and third-party ticketing platforms. Those services are governed by their own terms and privacy policies, and Dörtnal is not responsible for their content or availability. The site is provided “as is”; while Dörtnal takes care to keep information accurate and accessible, it does not guarantee uninterrupted or error-free operation and, to the extent permitted by law, is not liable for indirect damages resulting from technical outages or third-party services.",
+      "governingHeading": "Privacy, changes and governing law",
+      "governingBody": "Personal data and cookies processed in connection with your visit or enquiries are governed by our Privacy and Cookie Policy in accordance with Turkish Law No. 6698 on the Protection of Personal Data (KVKK). Dörtnal may update these Terms of Use at any time by publishing the revised version on this page; updates take effect upon publication. These terms are governed by the laws of the Republic of Türkiye. Consumer disputes fall within the jurisdiction of the competent Consumer Arbitration Committees and Consumer Courts within statutory monetary thresholds, and all other disputes fall within the jurisdiction of the courts and enforcement offices of Urla and İzmir."
     }
   },
   "Homepage": {

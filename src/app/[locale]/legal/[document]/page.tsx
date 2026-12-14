@@ -60,7 +60,7 @@ export default async function LegalPage({ params }: Props) {
                   {group.sections.map(section => (
                     <section className={styles.policySection} key={section.heading}>
                       <Heading>{t(section.heading)}</Heading>
-                      <p>{t(section.body)}</p>
+                      <p>{t(section.body, { legalName: siteContact.legalName })}</p>
                     </section>
                   ))}
                 </div>

@@ -16,9 +16,13 @@ export const legalDocuments = [
   ] },
   { key: "terms", href: "/legal/terms", groups: [
     { id: "terms", title: null, sections: [
-      { heading: "terms.informationHeading", body: "terms.informationBody" },
+      { heading: "terms.scopeHeading", body: "terms.scopeBody" },
+      { heading: "terms.menuHeading", body: "terms.menuBody" },
+      { heading: "terms.reservationsHeading", body: "terms.reservationsBody" },
+      { heading: "terms.usageHeading", body: "terms.usageBody" },
       { heading: "terms.contentHeading", body: "terms.contentBody" },
       { heading: "terms.externalHeading", body: "terms.externalBody" },
+      { heading: "terms.governingHeading", body: "terms.governingBody" },
     ] },
   ] },
 ] as const;

@@ -558,12 +558,20 @@
     },
     "terms": {
       "title": "Kullanım Koşulları",
-      "informationHeading": "Menü, etkinlik ve rezervasyon bilgileri",
-      "informationBody": "Sitede Dörtnal’ın menüsü ve etkinlik programı yer alır. Güncel bilgi ve rezervasyon talepleri için işletmeyle telefon veya e-posta yoluyla iletişim kurabilirsiniz. Rezervasyon ve iptal koşulları işletme tarafından doğrulanarak ayrıca eklenecektir.",
-      "contentHeading": "İçerik ve görseller",
-      "contentBody": "Sitedeki logo, fotoğraf, metin ve tasarımlara ilişkin hak sahipliği ve izin koşulları nihai metinde açıklanacaktır. İçerikleri yeniden kullanma taleplerinizi Dörtnal’a iletebilirsiniz.",
-      "externalHeading": "Dış bağlantılar ve kapsam",
-      "externalBody": "Instagram ve harita gibi dış hizmetler kendi kullanım koşullarına tabidir. İşletmenin resmî bilgileri ve bu metnin kapsamı nihai yayımdan önce tamamlanacaktır."
+      "scopeHeading": "Kapsam ve işletme bilgileri",
+      "scopeBody": "Bu internet sitesi, Dere Sk. No.20, Urla - İzmir adresinde Dörtnal markasıyla faaliyet gösteren {legalName} (“Dörtnal”) tarafından işletilmektedir. Site; Dörtnal’ın menüsünü, etkinlik programını, mekân bilgilerini ve iletişim kanallarını tanıtmak amacıyla bilgilendirme hizmeti sunar. Site üzerinden doğrudan çevrimiçi yemek siparişi veya ödeme işlemi gerçekleştirilmemektedir. Siteyi ziyaret ederek ve kullanarak bu Kullanım Koşulları’nı kabul etmiş sayılırsınız.",
+      "menuHeading": "Menü, fiyatlar ve alerjen bilgilendirmesi",
+      "menuBody": "Sitede yer alan tüm fiyatlar Türk lirası (₺) cinsindendir; hesabınıza servis veya kuver bedeli eklenmez. Gramajlar pişirme öncesi çiğ ağırlığı belirtir ve hiçbir ürünümüzde domuz eti ile türevleri kullanılmaz. Menü içerikleri, mevsimsel ürün bulunabilirliği ve fiyatlar önceden bildirim yapılmaksızın güncellenebilir; olası bir farklılık hâlinde işletmedeki güncel menü ve fiyatlar geçerlidir. Sitede paylaşılan alerjen ve besin değerleri tablosu bilgilendirme amaçlıdır; alerji veya gıda hassasiyetleriniz için sipariş öncesinde ekibimizi mutlaka bilgilendirmeniz gerekir. 4250 sayılı Kanun ve ilgili mevzuat uyarınca 18 yaşından küçüklere alkollü içki satışı ve servisi yapılmaz.",
+      "reservationsHeading": "Rezervasyonlar ve etkinlik programı",
+      "reservationsBody": "Masa rezervasyonu talepleri telefon, WhatsApp veya e-posta üzerinden iletilir ve Dörtnal tarafından onaylandığında kesinleşir. Sitede duyurulan etkinliklerin tarih, saat, sanatçı, oturma düzeni ve katılım koşulları operasyonel nedenlerle veya mücbir sebeplerle güncellenebilir ya da iptal edilebilir. Üçüncü taraf biletleme platformlarına yönlendirilen etkinliklerde bilet satışı, iade ve iptal süreçleri ilgili platformun kendi sözleşme koşullarına ve 6502 sayılı Tüketicinin Korunması Hakkında Kanun hükümlerine tabidir.",
+      "usageHeading": "Site kullanımı ve güvenlik",
+      "usageBody": "Site yalnızca hukuka uygun amaçlarla ve dürüstlük kuralına uygun şekilde kullanılabilir. Sitenin teknik altyapısına, sunucularına veya yönetim paneline yetkisiz erişim girişiminde bulunulması, otomatik veri çekme (scraping) araçlarıyla içeriğin toplanması, zararlı yazılım yayılması veya site hizmetlerini aksatacak eylemlerde bulunulması yasaktır.",
+      "contentHeading": "Fikri ve sınai mülkiyet hakları",
+      "contentBody": "Sitede yer alan Dörtnal markası, logosu, özgün illüstrasyonlar, fotoğraf ve videolar, menü metinleri, grafik tasarımlar ve yazılım bileşenleri {legalName} mülkiyetindedir veya yasal lisans kapsamında kullanılmaktadır. Bu içerikler 5846 sayılı Fikir ve Sanat Eserleri Kanunu ile 6769 sayılı Sınai Mülkiyet Kanunu kapsamında korunur. Dörtnal’ın önceden yazılı izni olmaksızın kopyalanamaz, çoğaltılamaz, değiştirilemez, dağıtılamaz veya ticari amaçla kullanılamaz. Basın veya içerik kullanım taleplerinizi e-posta üzerinden iletebilirsiniz.",
+      "externalHeading": "Dış bağlantılar ve sorumluluk sınırı",
+      "externalBody": "Sitede WhatsApp, Instagram, Google Haritalar ve üçüncü taraf bilet platformları gibi dış hizmetlere bağlantılar yer alabilir. Bu bağlantılar üzerinden erişilen hizmetlerin içeriği, güvenliği ve kullanım koşulları ilgili üçüncü tarafların sorumluluğundadır. Site “olduğu gibi” sunulur; Dörtnal bilgilerin güncel ve erişilebilir olması için özen göstermekle birlikte kesintisiz veya hatasız çalışmayı taahhüt etmez ve kanunen izin verilen ölçüde teknik aksaklıklardan doğabilecek dolaylı zararlardan sorumlu tutulamaz.",
+      "governingHeading": "Kişisel veriler, değişiklikler ve yetkili hukuk",
+      "governingBody": "Site ziyaretiniz ve iletişim süreçleriniz kapsamındaki kişisel veriler, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca Gizlilik ve Çerez Politikası’na uygun olarak işlenir. Dörtnal, bu Kullanım Koşulları’nı dilediği zaman sitede yayımlayarak güncelleyebilir; değişiklikler yayımlandığı tarihte yürürlüğe girer. Bu koşulların uygulanmasında ve yorumlanmasında Türkiye Cumhuriyeti hukuku geçerlidir. Tüketici uyuşmazlıklarında yasal parasal sınırlar dâhilinde Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri, diğer uyuşmazlıklarda ise Urla ve İzmir mahkemeleri ile icra daireleri yetkilidir."
     }
   },
   "Homepage": {

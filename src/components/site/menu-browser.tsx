@@ -2,13 +2,12 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { menuText, type MenuCategory, type MenuState, type PriceOption } from "@/lib/menu/model";
 import { createMenuSections, menuCategoryLanguage, menuCategoryName } from "@/lib/menu/navigation";
 import { siteContentImageSizes } from "@/lib/site-layout";
 import { formatPrice } from "@/lib/events/model";
 import styles from "./menu.module.css";
-import { AllergenGuide } from "./allergen-guide";
 import { DrinkTable } from "./drink-table";
 
 export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string }) {
@@ -259,23 +258,6 @@ export function MenuBrowser({ menu, locale }: { menu: MenuState; locale: string 
           {[...sectionNotes].map(([key, note]) => <p className={styles.categoryNote} key={key}>{note}</p>)}
         </section>;
       })}
-      {section === "food" && (
-        <details className={styles.allergenDetails}>
-          <summary className={styles.allergenSummary}>
-            <span>{t("allergenGuide")}</span>
-            <ChevronDown size={24} aria-hidden="true" />
-          </summary>
-          <div className={styles.allergenDetailsBody}>
-            <AllergenGuide locale={locale} headingLevel="h3" />
-            <p className={styles.allergenPageCta}>
-              <a href={locale === "en" ? "/en/menu/allergens" : "/menu/alerjen-besin-degerleri"} className={styles.allergenLink}>
-                <span>{t("allergenOpenPage")}</span>
-                <ArrowUpRight size={20} aria-hidden="true" />
-              </a>
-            </p>
-          </div>
-        </details>
-      )}
     </div>)}
     <footer className={styles.footer}>
       <p>{t("note")}</p>

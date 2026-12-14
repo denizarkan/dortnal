@@ -1,17 +1,17 @@
 .guide {
   display: grid;
-  gap: clamp(28px, 4vw, 52px);
+  gap: clamp(24px, 3.5vw, 44px);
 }
 
 .legend {
-  padding: clamp(18px, 2.5vw, 32px);
+  padding: clamp(16px, 2vw, 28px);
   background: var(--sandpaper);
   border: 1px solid var(--border-divider);
 }
 
-.sectionHeading {
-  margin: 0 0 16px;
-  font-size: clamp(1.125rem, .95rem + .6vw, 1.5rem);
+.guide .sectionHeading {
+  margin: 0 0 14px;
+  font-size: clamp(1.0625rem, .95rem + .4vw, 1.375rem);
   font-weight: 700;
   line-height: var(--type-leading-heading);
   letter-spacing: .02em;
@@ -55,7 +55,7 @@
 .sections {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 64px);
+  gap: clamp(24px, 3.5vw, 44px) clamp(24px, 4vw, 56px);
   align-items: start;
 }
 
@@ -81,7 +81,7 @@
 .itemRow {
   display: grid;
   gap: 6px;
-  padding-block: 12px;
+  padding-block: 10px;
   border-bottom: 1px solid var(--border-divider);
 }
 
@@ -149,7 +149,7 @@
 }
 
 .callout {
-  padding: clamp(18px, 2.5vw, 28px);
+  padding: clamp(16px, 2vw, 24px);
   background: var(--sandpaper);
   border-inline-start: 3px solid var(--wine);
 }

@@ -6,6 +6,7 @@ export type AllergenDefinition = {
   en: string;
   shortTr: string;
   shortEn: string;
+  image: string;
 };
 
 export type AllergenItem = {
@@ -26,20 +27,20 @@ export type AllergenSection = {
 };
 
 export const ALLERGEN_LIST: AllergenDefinition[] = [
-  { code: 1, tr: "Gluten içeren tahıllar ve bunların ürünleri", en: "Cereals containing gluten and products thereof", shortTr: "Gluten", shortEn: "Gluten" },
-  { code: 2, tr: "Kabuklular (Crustacea) ve bunların ürünleri", en: "Crustaceans and products thereof", shortTr: "Kabuklular", shortEn: "Crustaceans" },
-  { code: 3, tr: "Yumurta ve yumurta ürünleri", en: "Eggs and products thereof", shortTr: "Yumurta", shortEn: "Eggs" },
-  { code: 4, tr: "Süt ve süt ürünleri", en: "Milk and dairy products", shortTr: "Süt ürünü", shortEn: "Dairy" },
-  { code: 5, tr: "Balık ve balık ürünleri", en: "Fish and products thereof", shortTr: "Balık", shortEn: "Fish" },
-  { code: 6, tr: "Hardal ve hardal ürünleri", en: "Mustard and products thereof", shortTr: "Hardal", shortEn: "Mustard" },
-  { code: 7, tr: "Yerfıstığı ve yerfıstığı ürünleri", en: "Peanuts and products thereof", shortTr: "Yerfıstığı", shortEn: "Peanuts" },
-  { code: 8, tr: "Soya fasulyesi ve soya fasulyesi ürünleri", en: "Soybeans and products thereof", shortTr: "Soya", shortEn: "Soy" },
-  { code: 9, tr: "Kereviz ve kereviz ürünleri", en: "Celery and products thereof", shortTr: "Kereviz", shortEn: "Celery" },
-  { code: 10, tr: "Acı bakla ve acı bakla ürünleri", en: "Lupin and products thereof", shortTr: "Acı bakla", shortEn: "Lupin" },
-  { code: 11, tr: "Sert kabuklu meyveler ve bunların ürünleri", en: "Tree nuts and products thereof", shortTr: "Kuruyemiş", shortEn: "Tree nuts" },
-  { code: 12, tr: "Kükürt dioksit ve sülfitler", en: "Sulphur dioxide and sulphites", shortTr: "Sülfitler", shortEn: "Sulphites" },
-  { code: 13, tr: "Yumuşakçalar ve ürünleri", en: "Molluscs and products thereof", shortTr: "Yumuşakçalar", shortEn: "Molluscs" },
-  { code: 14, tr: "Susam tohumu ve susam tohumu ürünleri", en: "Sesame seeds and products thereof", shortTr: "Susam", shortEn: "Sesame" },
+  { code: 1, tr: "Gluten içeren tahıllar ve bunların ürünleri", en: "Cereals containing gluten and products thereof", shortTr: "Gluten", shortEn: "Gluten", image: "/assets/images/allergens/01-gluten.jpg" },
+  { code: 2, tr: "Kabuklular (Crustacea) ve bunların ürünleri", en: "Crustaceans and products thereof", shortTr: "Kabuklular", shortEn: "Crustaceans", image: "/assets/images/allergens/02-crustaceans.jpg" },
+  { code: 3, tr: "Yumurta ve yumurta ürünleri", en: "Eggs and products thereof", shortTr: "Yumurta", shortEn: "Eggs", image: "/assets/images/allergens/03-eggs.jpg" },
+  { code: 4, tr: "Süt ve süt ürünleri", en: "Milk and dairy products", shortTr: "Süt ürünü", shortEn: "Dairy", image: "/assets/images/allergens/04-dairy.jpg" },
+  { code: 5, tr: "Balık ve balık ürünleri", en: "Fish and products thereof", shortTr: "Balık", shortEn: "Fish", image: "/assets/images/allergens/05-fish.jpg" },
+  { code: 6, tr: "Hardal ve hardal ürünleri", en: "Mustard and products thereof", shortTr: "Hardal", shortEn: "Mustard", image: "/assets/images/allergens/06-mustard.jpg" },
+  { code: 7, tr: "Yerfıstığı ve yerfıstığı ürünleri", en: "Peanuts and products thereof", shortTr: "Yerfıstığı", shortEn: "Peanuts", image: "/assets/images/allergens/07-peanuts.jpg" },
+  { code: 8, tr: "Soya fasulyesi ve soya fasulyesi ürünleri", en: "Soybeans and products thereof", shortTr: "Soya", shortEn: "Soy", image: "/assets/images/allergens/08-soy.jpg" },
+  { code: 9, tr: "Kereviz ve kereviz ürünleri", en: "Celery and products thereof", shortTr: "Kereviz", shortEn: "Celery", image: "/assets/images/allergens/09-celery.jpg" },
+  { code: 10, tr: "Acı bakla ve acı bakla ürünleri", en: "Lupin and products thereof", shortTr: "Acı bakla", shortEn: "Lupin", image: "/assets/images/allergens/10-lupin.jpg" },
+  { code: 11, tr: "Sert kabuklu meyveler ve bunların ürünleri", en: "Tree nuts and products thereof", shortTr: "Kuruyemiş", shortEn: "Tree nuts", image: "/assets/images/allergens/11-tree-nuts.jpg" },
+  { code: 12, tr: "Kükürt dioksit ve sülfitler", en: "Sulphur dioxide and sulphites", shortTr: "Sülfitler", shortEn: "Sulphites", image: "/assets/images/allergens/12-sulphites.jpg" },
+  { code: 13, tr: "Yumuşakçalar ve ürünleri", en: "Molluscs and products thereof", shortTr: "Yumuşakçalar", shortEn: "Molluscs", image: "/assets/images/allergens/13-molluscs.jpg" },
+  { code: 14, tr: "Susam tohumu ve susam tohumu ürünleri", en: "Sesame seeds and products thereof", shortTr: "Susam", shortEn: "Sesame", image: "/assets/images/allergens/14-sesame.jpg" },
 ];
 
 export const ALLERGEN_BY_CODE = new Map<AllergenCode, AllergenDefinition>(

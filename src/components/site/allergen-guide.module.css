@@ -22,48 +22,48 @@
 .legendGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 12px;
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .legendItem {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 14px 12px;
+  padding: 12px 12px 14px;
   background: var(--surface-content);
   border: 1px solid var(--border-divider);
   text-align: center;
 }
 
-.legendVisual {
+.legendPhoto {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 999px;
-  background: var(--sandpaper);
-  color: var(--wine);
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-content);
 }
 
-.legendIcon {
-  width: 32px;
-  height: 32px;
+.legendPhoto img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .codeBadge {
   position: absolute;
-  top: -3px;
-  right: -3px;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
   background: var(--wine);
   color: var(--text-inverse-strong);
@@ -213,17 +213,14 @@
   }
 
   .legendItem {
-    padding: 12px 8px;
+    padding: 10px 8px 12px;
     gap: 8px;
   }
 
-  .legendVisual {
-    width: 48px;
-    height: 48px;
-  }
-
-  .legendIcon {
-    width: 28px;
-    height: 28px;
+  .codeBadge {
+    top: 6px;
+    left: 6px;
+    width: 22px;
+    height: 22px;
   }
 }

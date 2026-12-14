@@ -493,7 +493,11 @@
     "note": "Tüm fiyatlar Türk lirasıdır. Hesabınıza servis, kuver veya etkinlik bedeli eklemiyoruz.",
     "sourceNote": "Gramajlar pişirme öncesi çiğ ağırlığı belirtir. Hiçbir ürünümüzde domuz eti ve türevleri kullanılmamaktadır.",
     "allergyNote": "Alerjileriniz ve hassasiyetleriniz için lütfen sipariş öncesi ekibimizi bilgilendiriniz. 18 yaşından küçüklere alkollü içki satışı yapılamaz.",
-    "allergenGuide": "Alerjen ve besin değerleri tablosu (PDF)"
+    "allergenGuide": "Alerjen ve Besin Değerleri Tablosu",
+    "allergenOpenPage": "Tam sayfada görüntüle",
+    "allergenPageTitle": "Besin Değerleri ve Alerjen Rehberi",
+    "allergenPageIntro": "Menümüzdeki ürünlerin ortalama kalori değerleri ve 14 temel alerjen bilgilendirmesi.",
+    "backToMenu": "Menüye dön"
   },
   "Footer": {
     "invitation": "Urla’da buluşalım.",

@@ -10,6 +10,7 @@ export const routing = defineRouting({
     "/": "/",
     "/restaurant": "/restaurant",
     "/menu": "/menu",
+    "/menu/allergens": { tr: "/menu/alerjen-besin-degerleri", en: "/menu/allergens" },
     "/events": { tr: "/etkinlikler", en: "/events" },
     "/events/[id]": { tr: "/etkinlikler/[id]", en: "/events/[id]" },
     "/venue": { tr: "/mekan", en: "/venue" },

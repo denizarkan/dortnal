@@ -92,7 +92,7 @@ describe("menu content and validation", () => {
     const headings = [...output.matchAll(/<h3\b[^>]*>(.*?)<\/h3>/g)].map(match => match[1]);
     expect(headings).toEqual(expect.arrayContaining(titles));
     expect(output).toContain("500");
-    expect(output).toContain("/assets/menus/menu-allergens-nutrition.pdf");
+    expect(output).toContain(locale === "en" ? "/en/menu/allergens" : "/menu/alerjen-besin-degerleri");
     expect(output).toContain(locale === "en" ? "allergies" : "Alerjileriniz");
   });
 });

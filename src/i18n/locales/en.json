@@ -493,7 +493,11 @@
     "note": "All prices are in Turkish lira. We add no service, cover or event charge to your bill.",
     "sourceNote": "Stated weights are raw weights before cooking. No pork or pork derivatives are used in our products.",
     "allergyNote": "Please tell our team about any allergies or sensitivities before ordering. Alcohol cannot be sold to anyone under 18.",
-    "allergenGuide": "Allergen and nutritional information (PDF, Turkish)"
+    "allergenGuide": "Allergen & Nutritional Guide",
+    "allergenOpenPage": "Open full page",
+    "allergenPageTitle": "Allergen & Nutritional Guide",
+    "allergenPageIntro": "Approximate calorie values and 14 major allergen information for dishes and drinks on our menu.",
+    "backToMenu": "Back to menu"
   },
   "Footer": {
     "invitation": "Meet us in Urla.",

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { detectMedia, inspectMedia, isVideoPoster, mediaRange, IMAGE_LIMIT, VIDEO_LIMIT } from "../../src/lib/events/media";
+import { detectMedia, inspectMedia, isVideoPoster, mediaRange, videoPosterImageUrl, IMAGE_LIMIT, VIDEO_LIMIT } from "../../src/lib/events/media";
+import { posterCandidateTimes, scorePosterPixels } from "../../src/lib/events/video-poster";
 import { isPosterUrl } from "../../src/lib/events/model";
 
 const mp4 = Uint8Array.from([0, 0, 0, 24, ...Buffer.from("ftypisom"), 0, 0, 0, 0, ...Buffer.from("isommp42")]);
@@ -32,6 +33,33 @@ describe("event media", () => {
     expect(isPosterUrl("/api/event-media/../../passwords.mp4")).toBe(false);
     expect(isVideoPoster("/api/event-media/8a5a16c2-8798-4f98-8642-6e6aa0064271.mp4?download=1")).toBe(true);
     expect(isVideoPoster("/assets/images/poster.png")).toBe(false);
+  });
+  it("derives companion JPEG poster URLs only for uploaded video endpoints", () => {
+    expect(videoPosterImageUrl("/api/event-media/8a5a16c2-8798-4f98-8642-6e6aa0064271.mp4")).toBe("/api/event-media/8a5a16c2-8798-4f98-8642-6e6aa0064271.jpg");
+    expect(videoPosterImageUrl("/api/event-media/8a5a16c2-8798-4f98-8642-6e6aa0064271.webm?v=1")).toBe("/api/event-media/8a5a16c2-8798-4f98-8642-6e6aa0064271.jpg");
+    expect(videoPosterImageUrl("/api/local-posters/8a5a16c2-8798-4f98-8642-6e6aa0064271.mp4")).toBe("/api/local-posters/8a5a16c2-8798-4f98-8642-6e6aa0064271.jpg");
+    expect(videoPosterImageUrl("/api/event-media/8a5a16c2-8798-4f98-8642-6e6aa0064271.png")).toBeNull();
+    expect(videoPosterImageUrl("/assets/videos/hero_temp.webm")).toBeNull();
+    expect(videoPosterImageUrl("/api/event-media/../../passwords.mp4")).toBeNull();
+  });
+  it("chooses safe video seek timestamps and prefers visible frames over black or empty frames", () => {
+    expect(posterCandidateTimes(12)).toEqual([1, 3, 0.25, 0]);
+    expect(posterCandidateTimes(0.5)).toEqual([0.1, 0.225, 0.05, 0]);
+    expect(posterCandidateTimes(NaN)).toEqual([0]);
+
+    const transparent = new Uint8ClampedArray(16 * 4);
+    const black = new Uint8ClampedArray(16 * 4);
+    const brightScene = new Uint8ClampedArray(16 * 4);
+    for (let i = 0; i < 16; i++) {
+      black[i * 4 + 3] = 255;
+      const shade = i % 2 === 0 ? 40 : 200;
+      brightScene[i * 4] = shade;
+      brightScene[i * 4 + 1] = shade;
+      brightScene[i * 4 + 2] = shade;
+      brightScene[i * 4 + 3] = 255;
+    }
+    expect(scorePosterPixels(transparent).score).toBe(0);
+    expect(scorePosterPixels(brightScene).score).toBeGreaterThan(scorePosterPixels(black).score);
   });
 });
 describe("video byte ranges", () => {

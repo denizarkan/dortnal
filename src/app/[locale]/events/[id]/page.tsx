@@ -10,7 +10,7 @@ import { eventCatalog } from "@/i18n/event-catalog";
 import { eventText, formatEventDate, formatPrice, nextOccurrence, occurrenceForDate, upcomingEvents, type EventRecord } from "@/lib/events/model";
 import { publicEvents } from "@/lib/events/repository";
 import { SiteFrame, SiteShell } from "@/components/site/site-shell";
-import { EventPoster, eventFallbackPhoto } from "@/components/site/event-poster";
+import { EventPoster } from "@/components/site/event-poster";
 import { RichTextContent } from "@/components/site/rich-text-content";
 import { RelatedEvents } from "@/components/site/upcoming-events";
 import { JsonLd } from "@/components/site/json-ld";
@@ -98,7 +98,7 @@ export default async function EventPage({ params, searchParams }: Props) {
             </div>
           </div>
           <div className={styles.poster}>
-            <EventPoster src={event.posterUrl} alt={text.alt} fallbackPoster={eventFallbackPhoto(event.eventType)} />
+            <EventPoster src={event.posterUrl} alt={text.alt} />
           </div>
           <div className={styles.copy}>
             <div lang="tr">

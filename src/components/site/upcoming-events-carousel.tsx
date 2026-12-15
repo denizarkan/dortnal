@@ -4,7 +4,7 @@ import { eventText, formatEventDate, upcomingEvents } from "@/lib/events/model";
 import { publicEvents } from "@/lib/events/repository";
 import { eventHref } from "@/lib/structured-data";
 import { EventCarousel } from "./event-carousel";
-import { EventPoster, eventFallbackPhoto } from "./event-poster";
+import { EventPoster } from "./event-poster";
 import { RefreshEvents } from "./refresh-events";
 import { SiteContent } from "./site-shell";
 import styles from "./upcoming-events-carousel.module.css";
@@ -36,7 +36,7 @@ export async function UpcomingEventsCarousel({ locale, fullBleed = true, beforeF
           return <article key={event.id + start} className={styles.event}>
             <Link prefetch={false} href={eventHref(occurrence)} className={styles.eventLink}>
               <div className={styles.eventMedia}>
-                <EventPoster src={event.posterUrl} alt={text.alt} fallbackPoster={eventFallbackPhoto(event.eventType)} thumbnail />
+                <EventPoster src={event.posterUrl} alt={text.alt} thumbnail />
               </div>
               <div className={styles.eventCopy}>
                 <time dateTime={start}>{formatEventDate(start, locale)}<span> · {event.startTime}</span></time>

@@ -24,13 +24,6 @@ type NavigationEvent = {
   ticketUrl: string;
 };
 
-const eventFallbacks: Record<string, string> = {
-  longNights: "dortnal_venue_01.jpg",
-  filmTherapy: "dortnal_venue_09.png",
-  karaoke: "dortnal_venue_11.png",
-  longTable: "dortnal_venue_10.jpg",
-};
-
 function hasLightBackground(element: Element | null): boolean {
   const composite = [0, 0, 0];
   let remaining = 1;
@@ -336,7 +329,7 @@ export function SiteHeader() {
                 </div>
                 <div className="navigation-event-media">
                   <Link prefetch={false} href={{ pathname: "/events/[id]", params: { id: event.id }, query: { date: occurrenceDate(event.start) } }} className="navigation-event-image" onClick={closeMenuImmediately} aria-label={`${event.title} · ${eventsText("eventDetails")}`}>
-                    <EventPoster src={event.posterUrl} alt="" thumbnail fallbackPoster={`/assets/images/${eventFallbacks[event.eventType] ?? "dortnal_venue_01.jpg"}`} />
+                    <EventPoster src={event.posterUrl} alt="" thumbnail />
                   </Link>
                 </div>
               </article>

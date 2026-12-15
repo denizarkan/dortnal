@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 import videoPosters from "@/generated/video-posters.json";
 import { eventText, occurrenceDate, type Occurrence } from "./events/model";
-import { isVideoPoster } from "./events/media";
+import { isVideoPoster, videoPosterImageUrl } from "./events/media";
 import { imageUrl, siteOrigin, siteUrl } from "./seo";
 import { siteContact } from "./site-contact";
 
@@ -106,7 +106,7 @@ export function isIndexableOccurrence({ event, end }: Occurrence, now: Date) {
 
 export function eventImage({ event }: Occurrence) {
   const poster = isVideoPoster(event.posterUrl)
-    ? (videoPosters as Record<string, string>)[event.posterUrl]
+    ? (videoPosters as Record<string, string>)[event.posterUrl] ?? videoPosterImageUrl(event.posterUrl)
     : event.posterUrl;
   return poster || "/assets/images/dortnal_venue_12.jpg";
 }

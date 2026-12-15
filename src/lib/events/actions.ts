@@ -16,12 +16,13 @@ export async function saveEventAction(data: FormData): Promise<EventResult> {
     if (typeof raw !== "string" || raw.length > 512000) return { ok: false, error: "invalid" };
     const input = JSON.parse(raw);
     const file = data.get("poster");
+    const posterImage = data.get("posterImage");
     const candidate = { ...input, posterUrl: file instanceof File && file.size ? "/assets/images/upload.png" : input.posterUrl };
     const checked = eventInputSchema.safeParse(candidate);
     if (!checked.success) return { ok: false, error: "invalid", fields: checked.error.issues.map(issue => String(issue.path[0])) };
     const recordId = input.id ? identity.safeParse(input) : null;
     if (recordId && !recordId.success) return { ok: false, error: "invalid" };
-    if (file instanceof File && file.size) uploaded = await savePoster(file);
+    if (file instanceof File && file.size) uploaded = await savePoster(file, posterImage instanceof File && posterImage.size ? posterImage : undefined);
     const value = eventInputSchema.parse({ ...checked.data, posterUrl: uploaded?.url ?? input.posterUrl });
     if (!value.weekly) value.recurrenceEnabled = true;
     const event = await persistEvent(value, recordId?.success ? recordId.data.id : undefined, recordId?.success ? recordId.data.version : undefined);

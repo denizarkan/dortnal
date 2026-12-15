@@ -167,6 +167,33 @@ describe("local event administration", { concurrent: false }, () => {
     expect(invalid.status).toBe(416);
     expect(await actions.deleteEventAction(saved.event.id, saved.event.version)).toMatchObject({ ok: true });
   });
+  it("stores and serves a captured companion JPEG poster alongside an uploaded video and rejects spoofed stills", async () => {
+    const { POST } = await import("../../src/app/api/admin/event-media/route");
+    const { GET } = await import("../../src/app/api/local-posters/[name]/route");
+    const videoBytes = Uint8Array.from([0, 0, 0, 24, ...Buffer.from("ftypisom"), 0, 0, 0, 0, ...Buffer.from("isommp42")]);
+    const jpegBytes = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, ...Buffer.from("JFIF"), 0x00, 0x01, 0xff, 0xd9]);
+
+    const badBody = new FormData();
+    badBody.set("poster", new File([videoBytes], "clip.mp4", { type: "video/mp4" }));
+    badBody.set("posterImage", new File(["<svg onload='alert(1)'></svg>"], "poster.jpg", { type: "image/jpeg" }));
+    const rejected = await POST(new Request("http://localhost:3000/api/admin/event-media", { method: "POST", headers: { host: "localhost:3000", origin: "http://localhost:3000" }, body: badBody }));
+    expect(rejected.status).toBe(400);
+
+    const body = new FormData();
+    body.set("poster", new File([videoBytes], "clip.mp4", { type: "video/mp4" }));
+    body.set("posterImage", new File([jpegBytes], "poster.jpg", { type: "image/jpeg" }));
+    const response = await POST(new Request("http://localhost:3000/api/admin/event-media", { method: "POST", headers: { host: "localhost:3000", origin: "http://localhost:3000" }, body }));
+    expect(response.status).toBe(200);
+    const { url, posterImageUrl } = await response.json();
+    expect(url).toMatch(/^\/api\/local-posters\/[a-f0-9-]{36}\.mp4$/);
+    expect(posterImageUrl).toBe(url.replace(/\.mp4$/, ".jpg"));
+
+    const posterName = posterImageUrl.split("/").pop()!;
+    const stillResponse = await GET(new Request(`http://localhost:3000${posterImageUrl}`), { params: Promise.resolve({ name: posterName }) });
+    expect(stillResponse.status).toBe(200);
+    expect(stillResponse.headers.get("content-type")).toBe("image/jpeg");
+    expect(new Uint8Array(await stillResponse.arrayBuffer())).toEqual(jpegBytes);
+  });
   it("rejects a non-loopback host and invalidates the cookie on sign-out", async () => {
     state.host = "attacker.example"; await expect(access.requireAdmin()).rejects.toThrow("unauthorized"); state.host = "localhost:3000";
     await expect(auth.signOutAction("tr")).rejects.toThrow("redirect:/admin/login");

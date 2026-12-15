@@ -7,7 +7,8 @@ import { ArrowLeft, Check, ChevronDown, ImagePlus, Repeat2 } from "lucide-react"
 import { adminUrl, eventInputSchema, parsePrice, type EventRecord } from "@/lib/events/model";
 import { EVENT_TYPES, eventCatalog, type EventType } from "@/i18n/event-catalog";
 import { saveEventAction } from "@/lib/events/actions";
-import { inspectMedia, isVideoPoster, MEDIA_ACCEPT } from "@/lib/events/media";
+import { inspectMedia, isVideoFile, isVideoPoster, MEDIA_ACCEPT } from "@/lib/events/media";
+import { captureVideoPoster } from "@/lib/events/video-poster";
 import { EventPoster } from "@/components/site/event-poster";
 import { RichTextEditor } from "./rich-text-editor";
 import { plainTextToRichText, richTextToPlain } from "@/lib/events/rich-text";
@@ -25,10 +26,13 @@ export function EventForm({ event, locale }: { event?: EventRecord; locale: stri
   const [badFields, setBadFields] = useState<string[]>([]);
   const [file, setFile] = useState<File>();
   const [preview, setPreview] = useState(event?.posterUrl ?? "");
+  const [capturedPosterPreview, setCapturedPosterPreview] = useState("");
   const [pending, startTransition] = useTransition();
   const uploadedMedia = useRef<{ file: File; url: string } | null>(null);
+  const posterCapture = useRef<{ file: File; promise: Promise<File | null> } | null>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => () => { if (preview.startsWith("blob:")) URL.revokeObjectURL(preview); }, [preview]);
+  useEffect(() => () => { if (capturedPosterPreview.startsWith("blob:")) URL.revokeObjectURL(capturedPosterPreview); }, [capturedPosterPreview]);
   useEffect(() => {
     if (!dirty) return;
     const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); };
@@ -67,7 +71,14 @@ export function EventForm({ event, locale }: { event?: EventRecord; locale: stri
           const media = await inspectMedia(file);
           if (!media) { setError(t("errors.upload")); return; }
           if (uploadedMedia.current?.file !== file) {
-            const body = new FormData(); body.set("poster", file);
+            const body = new FormData();
+            body.set("poster", file);
+            if (media.video) {
+              const still = posterCapture.current?.file === file
+                ? await posterCapture.current.promise
+                : await captureVideoPoster(file).catch(() => null);
+              if (still) body.set("posterImage", still);
+            }
             const response = await fetch("/api/admin/event-media", { method: "POST", body });
             const uploaded = await response.json();
             if (!response.ok) {
@@ -107,8 +118,8 @@ export function EventForm({ event, locale }: { event?: EventRecord; locale: stri
           </div>
           <aside className={styles.formAside}>
             <section className={styles.formCard}><header><span className={styles.step}>03</span><h2>{t("posterTitle")}</h2></header>
-              <div className={styles.posterPreview}>{preview ? <EventPoster src={preview} alt={event?.posterAltTr ?? t("posterTitle")} video={file ? file.type.startsWith("video/") || /\.(mp4|webm)$/i.test(file.name) : isVideoPoster(preview)} /> : <ImagePlus size={44} strokeWidth={1} />}</div>
-              <label className={styles.field}>{t(preview ? "replacePoster" : "choosePoster")}<input type="file" accept={MEDIA_ACCEPT} required={!event?.posterUrl} onChange={e => { const chosen = e.target.files?.[0]; uploadedMedia.current = null; setFile(chosen); setPreview(chosen ? URL.createObjectURL(chosen) : event?.posterUrl ?? ""); }} aria-invalid={fieldInvalid("posterUrl")} /><small>{t("posterHint")}</small></label>
+              <div className={styles.posterPreview}>{preview ? <EventPoster src={preview} poster={capturedPosterPreview || undefined} alt={event?.posterAltTr ?? t("posterTitle")} video={file ? isVideoFile(file) : isVideoPoster(preview)} /> : <ImagePlus size={44} strokeWidth={1} />}</div>
+              <label className={styles.field}>{t(preview ? "replacePoster" : "choosePoster")}<input type="file" accept={MEDIA_ACCEPT} required={!event?.posterUrl} onChange={e => { const chosen = e.target.files?.[0]; uploadedMedia.current = null; posterCapture.current = null; setFile(chosen); setPreview(chosen ? URL.createObjectURL(chosen) : event?.posterUrl ?? ""); setCapturedPosterPreview(""); if (chosen && isVideoFile(chosen)) { const promise = captureVideoPoster(chosen).catch(() => null); posterCapture.current = { file: chosen, promise }; promise.then(still => { if (posterCapture.current?.file === chosen && still) setCapturedPosterPreview(URL.createObjectURL(still)); }); } }} aria-invalid={fieldInvalid("posterUrl")} /><small>{t("posterHint")}</small></label>
               <label className={styles.field}>{t("posterAlt")}<input name="posterAltTr" required maxLength={300} defaultValue={event?.posterAltTr} aria-invalid={fieldInvalid("posterAltTr")} /></label>
             </section>
             <section className={styles.formCard}>

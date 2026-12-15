@@ -6,6 +6,18 @@ export type MediaExtension = keyof typeof mediaTypes;
 export function isVideoPoster(url: string) {
   try { return /\.(mp4|webm)$/i.test(new URL(url, "https://local.invalid").pathname); } catch { return false; }
 }
+export function isVideoFile(file: Pick<File, "name" | "type">) {
+  return file.type.startsWith("video/") || /\.(mp4|webm)$/i.test(file.name);
+}
+export function videoPosterImageUrl(url: string): string | null {
+  try {
+    const pathname = new URL(url, "https://local.invalid").pathname;
+    const match = /^(\/api\/(?:local-posters|event-media)\/[a-f0-9-]{36})\.(?:mp4|webm)$/i.exec(pathname);
+    return match ? `${match[1]}.jpg` : null;
+  } catch {
+    return null;
+  }
+}
 export function detectMedia(bytes: Uint8Array): MediaExtension | null {
   const text = (start: number, end: number) => String.fromCharCode(...bytes.subarray(start, end));
   if (bytes.length < 12) return null;

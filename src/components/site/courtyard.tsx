@@ -5,10 +5,7 @@ import { SiteContent } from "./site-shell";
 import styles from "./courtyard.module.css";
 
 const courtyardPhotos = [
-  ["dortnal_main_01.jpg", "venuePhotoAlt"],
-  ["dortnal_main_19.jpg", "venueTableAlt"],
   ["dortnal_venue_02.png", "venueSingerAlt"],
-  ["dortnal_main_02.jpg", "venuePavementAlt"],
   ["dortnal_venue_04.avif", "venueGuestsAtTableAlt"],
   ["dortnal_main_04.jpg", "venueBarWindowAlt"],
   ["dortnal_venue_06.avif", "venueMusicGuestAlt"],

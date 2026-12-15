@@ -6,10 +6,7 @@ const locales = [
 ] as const;
 
 const photoOrder = [
-  "dortnal_main_01",
-  "dortnal_main_19",
   "dortnal_venue_02",
-  "dortnal_main_02",
   "dortnal_venue_04",
   "dortnal_main_04",
   "dortnal_venue_06",

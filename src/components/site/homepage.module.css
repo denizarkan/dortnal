@@ -10,7 +10,8 @@
   display: grid;
   place-items: center;
   isolation: isolate;
-  width: 100%;
+  width: calc(100cqi - 2 * var(--frame-rail-width));
+  margin-inline: calc((100% - (100cqi - 2 * var(--frame-rail-width))) / 2);
   aspect-ratio: 21 / 10;
   max-height: 85svh;
   min-height: 360px;

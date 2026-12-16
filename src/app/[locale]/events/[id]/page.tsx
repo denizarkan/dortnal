@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { eventCatalog } from "@/i18n/event-catalog";
-import { eventText, formatEventDate, formatPrice, nextOccurrence, occurrenceForDate, upcomingEvents, type EventRecord } from "@/lib/events/model";
+import { eventSlug, eventText, findEventByParam, formatEventDate, formatPrice, nextOccurrence, occurrenceForDate, upcomingEvents, type EventRecord } from "@/lib/events/model";
 import { publicEvents } from "@/lib/events/repository";
 import { SiteFrame, SiteShell } from "@/components/site/site-shell";
 import { EventPoster } from "@/components/site/event-poster";
@@ -43,7 +43,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { id, locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const [{ events, now }, { date }] = await Promise.all([getProgramme(), searchParams]);
-  const event = events.find(item => item.id === id);
+  const event = findEventByParam(events, id);
   const occurrence = event && eventOccurrence(event, date, now);
   if (!occurrence) notFound();
   const text = eventText(occurrence.event);
@@ -60,10 +60,13 @@ export default async function EventPage({ params, searchParams }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const [{ events, now }, { date }] = await Promise.all([getProgramme(), searchParams]);
-  const event = events.find(item => item.id === id);
+  const event = findEventByParam(events, id);
   if (!event) notFound();
   const occurrence = eventOccurrence(event, date, now);
   if (!occurrence) notFound();
+  if (id !== eventSlug(event)) {
+    permanentRedirect(getPathname({ href: eventHref(occurrence), locale }));
+  }
   const [t, nav] = await Promise.all([getTranslations("Events"), getTranslations("Navigation")]);
   const text = eventText(event);
   const category = eventCatalog[event.eventType];

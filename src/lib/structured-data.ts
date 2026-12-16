@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/routing";
 import videoPosters from "@/generated/video-posters.json";
-import { eventText, occurrenceDate, type Occurrence } from "./events/model";
+import { eventSlug, eventText, occurrenceDate, type Occurrence } from "./events/model";
 import { isVideoPoster, videoPosterImageUrl } from "./events/media";
 import { menuText, type MenuState } from "./menu/model";
 import { imageUrl, siteOrigin, siteUrl } from "./seo";
@@ -92,15 +92,16 @@ export function homeData(locale: Locale, description: string) {
 }
 
 export function eventHref(occurrence: Occurrence) {
+  const slug = eventSlug(occurrence.event);
   if (!occurrence.event.weekly) {
     return {
       pathname: "/events/[id]",
-      params: { id: occurrence.event.id },
+      params: { id: slug },
     } as const;
   }
   return {
     pathname: "/events/[id]",
-    params: { id: occurrence.event.id },
+    params: { id: slug },
     query: { date: occurrenceDate(occurrence.start) },
   } as const;
 }

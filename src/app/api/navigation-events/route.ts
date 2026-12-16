@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { eventText, upcomingEvents } from "@/lib/events/model";
+import { eventSlug, eventText, upcomingEvents } from "@/lib/events/model";
 import { publicEvents } from "@/lib/events/repository";
 
 export async function GET() {
@@ -7,6 +7,7 @@ export async function GET() {
     const events = upcomingEvents(await publicEvents(), new Date(), 4, { weeklyOccurrences: 4 })
       .map(({ event, start }) => ({
         id: event.id,
+        slug: eventSlug(event),
         start,
         time: event.startTime,
         title: eventText(event).title,

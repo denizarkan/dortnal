@@ -149,6 +149,35 @@ export function upcomingEvents(events: EventRecord[], now = new Date(), limit = 
 export function eventText(event: EventInput) {
   return { title: event.titleTr, description: event.descriptionTr, alt: event.posterAltTr };
 }
+const turkishSlugMap: Record<string, string> = {
+  ç: "c", Ç: "c", ğ: "g", Ğ: "g", ı: "i", I: "i", İ: "i", ö: "o", Ö: "o", ş: "s", Ş: "s", ü: "u", Ü: "u",
+};
+export function slugifyEventTitle(title: string) {
+  return title
+    .replace(/[çÇğĞıIİöÖşŞüÜ]/g, char => turkishSlugMap[char] ?? char)
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60)
+    .replace(/-+$/, "");
+}
+export function eventSlug(event: Pick<EventRecord, "id" | "titleTr">) {
+  const shortId = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(event.id)
+    ? event.id.slice(0, 8).toLowerCase()
+    : event.id;
+  const base = slugifyEventTitle(event.titleTr);
+  return base ? `${base}-${shortId}` : event.id;
+}
+export function findEventByParam(events: EventRecord[], param: string): EventRecord | undefined {
+  const exact = events.find(item => item.id === param || eventSlug(item) === param);
+  if (exact) return exact;
+  const suffix = /(?:^|-)([a-f0-9]{8})$/i.exec(param)?.[1]?.toLowerCase();
+  if (!suffix) return undefined;
+  const matches = events.filter(item => item.id.toLowerCase().startsWith(suffix));
+  return matches.length === 1 ? matches[0] : undefined;
+}
 export function formatEventDate(instant: string, locale: string) {
   return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "tr-TR", { timeZone: VENUE_TIMEZONE, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(instant));
 }

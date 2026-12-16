@@ -1,10 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import { renderToReadableStream } from "react-dom/server";
 import type { ComponentProps } from "react";
-import { eventInputSchema, type EventRecord } from "../../src/lib/events/model";
+import { eventInputSchema, eventSlug, type EventRecord } from "../../src/lib/events/model";
 import EventPage from "../../src/app/[locale]/events/[id]/page";
 
 const state = vi.hoisted(() => ({ events: [] as EventRecord[] }));
+vi.mock("next/navigation", () => ({
+  notFound: () => { throw new Error("notFound"); },
+  permanentRedirect: (url: string) => { throw new Error(`permanentRedirect:${url}`); },
+}));
 vi.mock("@/lib/events/repository", () => ({ publicEvents: async () => state.events }));
 vi.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) => key, setRequestLocale: () => {} }));
 vi.mock("@/components/site/site-shell", () => ({
@@ -41,8 +45,9 @@ describe("public admission notes", () => {
       id: "8a5a16c2-8798-4f98-8642-6e6aa0064271", version: 1,
       createdAt: "2026-10-19T00:00:00Z", updatedAt: "2026-10-19T00:00:00Z",
     }];
+    const slug = eventSlug(state.events[0]);
     const stream = await renderToReadableStream(await EventPage({
-      params: Promise.resolve({ locale, id: state.events[0].id }),
+      params: Promise.resolve({ locale, id: slug }),
       searchParams: Promise.resolve({ date: "2090-10-17" }),
     }));
     const html = await new Response(stream).text();
@@ -53,7 +58,7 @@ describe("public admission notes", () => {
     expect(structured).toMatchObject({
       "@type": "Event",
       name: title,
-      url: `https://www.dortnalurla.com${eventPath}/${state.events[0].id}`,
+      url: `https://www.dortnalurla.com${eventPath}/${slug}`,
       startDate: "2090-10-17T19:00:00+03:00",
       endDate: "2090-10-17T23:00:00+03:00",
       location: { address: { streetAddress: "Dere Sk. No.20", postalCode: "35430" } },
@@ -76,5 +81,10 @@ describe("public admission notes", () => {
     expect(html).toContain('href="/reservations"');
     expect(html).toContain("Bir içecek dahildir.\n&lt;script&gt;");
     expect(html).not.toContain('<script>alert("test")</script>');
+
+    await expect(EventPage({
+      params: Promise.resolve({ locale, id: state.events[0].id }),
+      searchParams: Promise.resolve({}),
+    })).rejects.toThrow(`permanentRedirect:${eventPath}/${slug}`);
   });
 });

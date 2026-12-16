@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, eventInputSchema, eventText, nextOccurrence, normalizeEventRecord, occurrenceDate, occurrenceForDate, parsePrice, upcomingEvents, venueInstant, type EventRecord, type LegacyEventRecord } from "../../src/lib/events/model";
+import { addDays, eventInputSchema, eventSlug, eventText, findEventByParam, nextOccurrence, normalizeEventRecord, occurrenceDate, occurrenceForDate, parsePrice, slugifyEventTitle, upcomingEvents, venueInstant, type EventRecord, type LegacyEventRecord } from "../../src/lib/events/model";
 import { EVENT_TYPES, eventCatalog } from "../../src/i18n/event-catalog";
 const event: EventRecord = {
   id: "8a5a16c2-8798-4f98-8642-6e6aa0064271", version: 1, createdAt: "2026-10-10T00:00:00Z", updatedAt: "2026-10-10T00:00:00Z",
@@ -125,5 +125,13 @@ describe("event validation", () => {
     expect(eventInputSchema.parse({ ...event, priceNotes: "  Bir içecek dahildir.\nÖdeme kapıda.  " }).priceNotes).toBe("Bir içecek dahildir.\nÖdeme kapıda.");
     expect(eventInputSchema.safeParse({ ...event, priceNotes: "x".repeat(2000) }).success).toBe(true);
     expect(eventInputSchema.safeParse({ ...event, priceNotes: "x".repeat(2001) }).success).toBe(false);
+  });
+  it("builds readable Turkish-safe event slugs and resolves canonical, legacy UUID, and renamed slug params", () => {
+    expect(slugifyEventTitle("Yılbaşı Gecesi & Canlı Müzik — Şafak'la!")).toBe("yilbasi-gecesi-canli-muzik-safak-la");
+    expect(eventSlug(event)).toBe("test-bulusmasi-8a5a16c2");
+    expect(findEventByParam([event], "test-bulusmasi-8a5a16c2")).toBe(event);
+    expect(findEventByParam([event], event.id)).toBe(event);
+    expect(findEventByParam([event], "eski-baslik-8a5a16c2")).toBe(event);
+    expect(findEventByParam([event], "missing-event-deadbeef")).toBeUndefined();
   });
 });

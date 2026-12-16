@@ -15,6 +15,7 @@ import "./site-header.css";
 
 type NavigationEvent = {
   id: string;
+  slug?: string;
   start: string;
   time: string;
   title: string;
@@ -323,9 +324,10 @@ export function SiteHeader() {
             {eventsFailed && <p className="navigation-events-message">{eventsText("unavailable")}</p>}
             {events?.length === 0 && <p className="navigation-events-message">{eventsText("empty")}</p>}
             {events?.map(event => {
+              const eventId = event.slug ?? event.id;
               const eventLink = event.weekly
-                ? { pathname: "/events/[id]" as const, params: { id: event.id }, query: { date: occurrenceDate(event.start) } }
-                : { pathname: "/events/[id]" as const, params: { id: event.id } };
+                ? { pathname: "/events/[id]" as const, params: { id: eventId }, query: { date: occurrenceDate(event.start) } }
+                : { pathname: "/events/[id]" as const, params: { id: eventId } };
               return (
               <article className="navigation-event" key={event.id + event.start}>
                 <div className="navigation-event-copy">

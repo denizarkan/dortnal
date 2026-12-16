@@ -7,7 +7,9 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SiteFrame, SiteShell } from "@/components/site/site-shell";
 import { AllergenGuide } from "@/components/site/allergen-guide";
-import { publicMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { publicMetadata, siteUrl } from "@/lib/seo";
+import { breadcrumbData } from "@/lib/structured-data";
 import styles from "./page.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -26,10 +28,15 @@ export default async function AllergensPage({ params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations("Menu");
+  const [t, nav] = await Promise.all([getTranslations("Menu"), getTranslations("Navigation")]);
 
   return (
     <SiteShell contentId="allergens-content">
+      <JsonLd value={breadcrumbData([
+        { name: nav("home"), url: siteUrl("/", locale) },
+        { name: nav("menu"), url: siteUrl("/menu", locale) },
+        { name: t("allergenPageTitle"), url: siteUrl("/menu/allergens", locale) },
+      ])} />
       <SiteFrame>
         <article className={styles.page} aria-labelledby="allergens-heading">
           <Link href="/menu" className={styles.back}>

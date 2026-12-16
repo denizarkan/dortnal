@@ -13,6 +13,7 @@ export async function GET() {
         posterUrl: event.posterUrl,
         posterAlt: eventText(event).alt,
         eventType: event.eventType,
+        weekly: event.weekly,
         ticketUrl: event.ticketUrl,
       }));
     return NextResponse.json(events, { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });

@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/routing";
 import videoPosters from "@/generated/video-posters.json";
 import { eventText, occurrenceDate, type Occurrence } from "./events/model";
 import { isVideoPoster, videoPosterImageUrl } from "./events/media";
+import { menuText, type MenuState } from "./menu/model";
 import { imageUrl, siteOrigin, siteUrl } from "./seo";
 import { siteContact } from "./site-contact";
 
@@ -52,11 +53,15 @@ export function homeData(locale: Locale, description: string) {
         "@type": "Restaurant",
         "@id": restaurantId,
         name: "Dörtnal",
+        alternateName: "Dörtnal Urla",
+        additionalType: ["https://schema.org/BarOrPub", "https://schema.org/EventVenue"],
+        logo: imageUrl("/assets/logos/logo.png"),
         description,
         url: siteUrl("/", locale),
         telephone: siteContact.telephone.slice("tel:".length),
         email: siteContact.email,
         priceRange: "₺₺",
+        smokingAllowed: false,
         address: venueAddress(),
         geo: {
           "@type": "GeoCoordinates",
@@ -137,7 +142,80 @@ export function eventData(occurrence: Occurrence, locale: Locale) {
         price: event.priceKurus / 100,
         priceCurrency: "TRY",
         availability: "https://schema.org/InStock",
+        validFrom: istanbulIso(event.createdAt),
       },
     } : {}),
+  };
+}
+
+export function breadcrumbData(items: Array<{ name: string; url: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+export function menuData(menu: MenuState, locale: Locale) {
+  const url = siteUrl("/menu", locale);
+  const itemsByCategory = new Map<string, MenuState["items"]>();
+  for (const item of menu.items) {
+    const list = itemsByCategory.get(item.categoryId);
+    if (list) list.push(item);
+    else itemsByCategory.set(item.categoryId, [item]);
+  }
+
+  const sections = menu.categories
+    .map(category => {
+      const categoryItems = itemsByCategory.get(category.id) ?? [];
+      if (!categoryItems.length) return null;
+      const categoryCopy = menuText(category, locale);
+      return {
+        "@type": "MenuSection",
+        name: categoryCopy.name,
+        ...(categoryCopy.description ? { description: categoryCopy.description } : {}),
+        hasMenuItem: categoryItems.map(item => {
+          const itemCopy = menuText(item, locale);
+          const prices = item.variants.map(variant => variant.priceKurus / 100);
+          const minPrice = Math.min(...prices);
+          const maxPrice = Math.max(...prices);
+          const offers = prices.length > 1 && minPrice !== maxPrice
+            ? {
+                "@type": "AggregateOffer",
+                lowPrice: minPrice,
+                highPrice: maxPrice,
+                priceCurrency: "TRY",
+                offerCount: prices.length,
+              }
+            : {
+                "@type": "Offer",
+                price: minPrice,
+                priceCurrency: "TRY",
+              };
+          return {
+            "@type": "MenuItem",
+            name: itemCopy.name,
+            ...(itemCopy.description ? { description: itemCopy.description } : {}),
+            offers,
+          };
+        }),
+      };
+    })
+    .filter((section): section is NonNullable<typeof section> => section !== null);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "@id": new URL("#menu", url).href,
+    name: locale === "en" ? "Dörtnal Urla Food & Drinks Menu" : "Dörtnal Urla Yemek ve İçecek Menüsü",
+    url,
+    inLanguage: locale,
+    mainEntityOfPage: url,
+    hasMenuSection: sections,
   };
 }

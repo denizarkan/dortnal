@@ -1,7 +1,9 @@
 import handler from "vinext/server/fetch-handler";
 import { publicResponseCache } from "../src/lib/public-response-cache";
 
-const PRODUCTION_HOSTS = new Set(["www.dortnalurla.com", "dortnalurla.com"]);
+const CANONICAL_HOST = "www.dortnalurla.com";
+const APEX_HOST = "dortnalurla.com";
+const PRODUCTION_HOSTS = new Set([CANONICAL_HOST]);
 
 function applySecurityHeaders(headers: Headers, isHttps: boolean) {
   if (!headers.has("X-Content-Type-Options")) headers.set("X-Content-Type-Options", "nosniff");
@@ -16,8 +18,22 @@ function applySecurityHeaders(headers: Headers, isHttps: boolean) {
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
     const url = new URL(request.url);
-    const isProductionHost = PRODUCTION_HOSTS.has(url.hostname.toLowerCase());
+    const hostname = url.hostname.toLowerCase();
     const isHttps = url.protocol === "https:";
+
+    if (hostname === APEX_HOST) {
+      const target = new URL(url.href);
+      target.protocol = "https:";
+      target.hostname = CANONICAL_HOST;
+      const headers = new Headers({
+        Location: target.href,
+        "Cache-Control": "public, max-age=3600",
+      });
+      applySecurityHeaders(headers, true);
+      return new Response(null, { status: 308, headers });
+    }
+
+    const isProductionHost = PRODUCTION_HOSTS.has(hostname);
 
     if (!isProductionHost && url.pathname === "/robots.txt") {
       const headers = new Headers({

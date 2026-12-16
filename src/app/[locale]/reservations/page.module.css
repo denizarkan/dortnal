@@ -48,6 +48,62 @@
   height: auto;
 }
 
+.address {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: clamp(12px, 2vw, 24px);
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.address a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hoursGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  width: min(100%, 720px);
+  margin-top: clamp(24px, 4vw, 48px);
+  padding-top: clamp(24px, 3vw, 40px);
+  border-top: 1px solid var(--border-divider);
+  text-align: start;
+}
+
+.hoursGrid h2 {
+  margin: 0 0 14px;
+  font-size: var(--type-size-subheading);
+}
+
+.hoursList {
+  margin: 0;
+}
+
+.hoursList > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding-block: 5px;
+  font-size: var(--type-size-small);
+}
+
+.hoursList dd {
+  margin: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 @media (width < 620px) {
   .contacts { flex-direction: column; }
+  .hoursGrid { grid-template-columns: minmax(0, 1fr); }
 }

@@ -14,8 +14,8 @@ import { EventPoster } from "@/components/site/event-poster";
 import { RichTextContent } from "@/components/site/rich-text-content";
 import { RelatedEvents } from "@/components/site/upcoming-events";
 import { JsonLd } from "@/components/site/json-ld";
-import { publicMetadata } from "@/lib/seo";
-import { eventData, eventHref, eventImage, isIndexableOccurrence } from "@/lib/structured-data";
+import { publicMetadata, siteUrl } from "@/lib/seo";
+import { breadcrumbData, eventData, eventHref, eventImage, isIndexableOccurrence } from "@/lib/structured-data";
 import styles from "./page.module.css";
 
 type Props = {
@@ -64,13 +64,18 @@ export default async function EventPage({ params, searchParams }: Props) {
   if (!event) notFound();
   const occurrence = eventOccurrence(event, date, now);
   if (!occurrence) notFound();
-  const t = await getTranslations("Events");
+  const [t, nav] = await Promise.all([getTranslations("Events"), getTranslations("Navigation")]);
   const text = eventText(event);
   const category = eventCatalog[event.eventType];
   const related = upcomingEvents(events.filter(item => item.id !== event.id), now, 3);
 
   return <SiteShell contentId="event-content">
     {isIndexableOccurrence(occurrence, now) && <JsonLd value={eventData(occurrence, locale)} />}
+    <JsonLd value={breadcrumbData([
+      { name: nav("home"), url: siteUrl("/", locale) },
+      { name: nav("events"), url: siteUrl("/events", locale) },
+      { name: text.title, url: siteUrl(eventHref(occurrence), locale) },
+    ])} />
     <SiteFrame>
       <div className={styles.detail}>
         <Link href="/events" className={styles.back}><ArrowLeft size={20} aria-hidden="true" />{t("all")}</Link>

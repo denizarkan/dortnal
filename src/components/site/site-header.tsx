@@ -21,6 +21,7 @@ type NavigationEvent = {
   posterUrl: string;
   posterAlt: string;
   eventType: string;
+  weekly?: boolean;
   ticketUrl: string;
 };
 
@@ -276,7 +277,9 @@ export function SiteHeader() {
       {(["tr", "en"] as const).map((value) => (
         <Link prefetch={false} key={value} href={pathname === "/events/[id]" && params.id
           ? { pathname: "/events/[id]", params: { id: params.id }, ...(eventDate ? { query: { date: eventDate } } : {}) }
-          : navigationItems.find(item => item.href === pathname)?.href ?? legalDocuments.find(item => item.href === pathname)?.href ?? "/"} locale={value} lang={value} aria-label={language(value)} aria-current={locale === value ? "true" : undefined} onClick={closeMenuImmediately}>
+          : pathname === "/menu/allergens"
+            ? "/menu/allergens"
+            : navigationItems.find(item => item.href === pathname)?.href ?? legalDocuments.find(item => item.href === pathname)?.href ?? "/"} locale={value} lang={value} aria-label={language(value)} aria-current={locale === value ? "true" : undefined} onClick={closeMenuImmediately}>
           {language(value === "tr" ? "trShort" : "enShort")}
         </Link>
       ))}
@@ -319,21 +322,26 @@ export function SiteHeader() {
           <section className="navigation-events" aria-label={eventsText("title")}>
             {eventsFailed && <p className="navigation-events-message">{eventsText("unavailable")}</p>}
             {events?.length === 0 && <p className="navigation-events-message">{eventsText("empty")}</p>}
-            {events?.map(event => (
+            {events?.map(event => {
+              const eventLink = event.weekly
+                ? { pathname: "/events/[id]" as const, params: { id: event.id }, query: { date: occurrenceDate(event.start) } }
+                : { pathname: "/events/[id]" as const, params: { id: event.id } };
+              return (
               <article className="navigation-event" key={event.id + event.start}>
                 <div className="navigation-event-copy">
                   <h3 lang="tr">{event.title}</h3>
                   <time dateTime={event.start}>{formatEventDate(event.start, locale)} · {event.time}</time>
-                  <Link prefetch={false} href={{ pathname: "/events/[id]", params: { id: event.id }, query: { date: occurrenceDate(event.start) } }} onClick={closeMenuImmediately}>{eventsText("eventDetails")}</Link>
+                  <Link prefetch={false} href={eventLink} onClick={closeMenuImmediately}>{eventsText("eventDetails")}</Link>
                   {event.ticketUrl && <a href={event.ticketUrl} target="_blank" rel="noopener noreferrer">{eventsText("buyTicket")}</a>}
                 </div>
                 <div className="navigation-event-media">
-                  <Link prefetch={false} href={{ pathname: "/events/[id]", params: { id: event.id }, query: { date: occurrenceDate(event.start) } }} className="navigation-event-image" onClick={closeMenuImmediately} aria-label={`${event.title} · ${eventsText("eventDetails")}`}>
+                  <Link prefetch={false} href={eventLink} className="navigation-event-image" onClick={closeMenuImmediately} aria-label={`${event.title} · ${eventsText("eventDetails")}`}>
                     <EventPoster src={event.posterUrl} alt="" thumbnail />
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </section>
         </div>
       </dialog>

@@ -2,7 +2,9 @@ import { metadataBots } from "./metadata-bots";
 
 // Only these reviewed, unpersonalized routes may enter the shared edge cache.
 const publicPaths = new Set([
-  "/", "/en", "/menu", "/en/menu", "/etkinlikler", "/en/events",
+  "/", "/en", "/menu", "/en/menu",
+  "/menu/alerjen-besin-degerleri", "/en/menu/allergens",
+  "/etkinlikler", "/en/events",
   "/restaurant", "/en/restaurant", "/mekan", "/en/venue",
   "/hikayemiz", "/en/our-story",
   "/rezervasyon", "/en/reservations",

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { publicPageMetadata } from "@/lib/seo";
+import { publicPageMetadata, siteUrl } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { SiteFrame, SiteShell } from "@/components/site/site-shell";
 import { UpcomingEventsCarousel } from "@/components/site/upcoming-events-carousel";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbData } from "@/lib/structured-data";
 import styles from "./page.module.css";
 
 const spaces = [
@@ -29,9 +31,13 @@ export default async function VenuePage({ params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations("VenuePage");
+  const [t, nav] = await Promise.all([getTranslations("VenuePage"), getTranslations("Navigation")]);
 
   return <SiteShell contentId="venue-content">
+    <JsonLd value={breadcrumbData([
+      { name: nav("home"), url: siteUrl("/", locale) },
+      { name: nav("venue"), url: siteUrl("/venue", locale) },
+    ])} />
     <SiteFrame>
       <header className={styles.heading}>
         <h1>{t("title")}</h1>

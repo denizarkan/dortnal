@@ -8,8 +8,10 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SiteFrame, SiteShell } from "@/components/site/site-shell";
 import { UpcomingEventsCarousel } from "@/components/site/upcoming-events-carousel";
+import { JsonLd } from "@/components/site/json-ld";
 import { siteContentImageSizes } from "@/lib/site-layout";
-import { publicPageMetadata } from "@/lib/seo";
+import { publicPageMetadata, siteUrl } from "@/lib/seo";
+import { breadcrumbData } from "@/lib/structured-data";
 import styles from "./page.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -30,6 +32,10 @@ export default async function RestaurantPage({ params }: Props) {
   ]);
 
   return <SiteShell contentId="restaurant-content">
+    <JsonLd value={breadcrumbData([
+      { name: nav("home"), url: siteUrl("/", locale) },
+      { name: nav("restaurant"), url: siteUrl("/restaurant", locale) },
+    ])} />
     <SiteFrame>
       <header className={styles.heading}>
         <h1>{t("title")}</h1>

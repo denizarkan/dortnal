@@ -9,6 +9,7 @@ export const publicPages = {
   home: "/",
   restaurant: "/restaurant",
   menu: "/menu",
+  allergens: "/menu/allergens",
   events: "/events",
   venue: "/venue",
   story: "/our-story",
@@ -58,7 +59,7 @@ export function publicMetadata(
   };
 }
 
-export async function publicPageMetadata(page: keyof typeof publicPages, locale: Locale) {
+export async function publicPageMetadata(page: Exclude<keyof typeof publicPages, "allergens">, locale: Locale) {
   const t = await getTranslations({ locale, namespace: "Seo" });
   return publicMetadata(publicPages[page], locale, {
     title: t(`${page}.title`),

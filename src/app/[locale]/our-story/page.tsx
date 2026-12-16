@@ -6,8 +6,10 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { SiteFrame, SiteShell } from "@/components/site/site-shell";
 import { UpcomingEventsCarousel } from "@/components/site/upcoming-events-carousel";
+import { JsonLd } from "@/components/site/json-ld";
 import { siteContentImageSizes } from "@/lib/site-layout";
-import { publicPageMetadata } from "@/lib/seo";
+import { publicPageMetadata, siteUrl } from "@/lib/seo";
+import { breadcrumbData } from "@/lib/structured-data";
 import { BeforeAfter } from "./before-after";
 import styles from "./page.module.css";
 
@@ -23,9 +25,13 @@ export default async function StoryPage({ params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations("StoryPage");
+  const [t, nav] = await Promise.all([getTranslations("StoryPage"), getTranslations("Navigation")]);
 
   return <SiteShell contentId="story-content">
+    <JsonLd value={breadcrumbData([
+      { name: nav("home"), url: siteUrl("/", locale) },
+      { name: nav("story"), url: siteUrl("/our-story", locale) },
+    ])} />
     <SiteFrame>
       <header className={styles.heading}>
         <h1>{t("title")}</h1>

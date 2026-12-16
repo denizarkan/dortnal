@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { eventText, formatEventDate, occurrenceDate, upcomingEvents, VENUE_TIMEZONE, type Occurrence } from "@/lib/events/model";
 import { publicEvents } from "@/lib/events/repository";
+import { eventHref } from "@/lib/structured-data";
 import { EventPoster } from "./event-poster";
 import { RefreshEvents } from "./refresh-events";
 import styles from "./upcoming-events.module.css";
@@ -12,9 +13,7 @@ function EventCard({ occurrence, locale }: { occurrence: Occurrence; locale: str
   const text = eventText(event);
 
   return <article>
-    <Link prefetch={false} className={styles.card} href={{
-      pathname: "/events/[id]", params: { id: event.id }, query: { date: occurrenceDate(start) },
-    }}>
+    <Link prefetch={false} className={styles.card} href={eventHref(occurrence)}>
       <div className={styles.poster}>
         <EventPoster src={event.posterUrl} alt="" width={640} thumbnail />
       </div>
